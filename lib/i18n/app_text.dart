@@ -449,12 +449,6 @@ class AppText {
       _('TRHI · $min min Lesezeit', 'TRHI · $min min read');
   String cardMeta(int min, String date) => '$min min · $date';
   String get blogRelatedHeading => _('Weitere Artikel', 'More articles');
-  String get blogCtaHeading => _('Bereit loszulegen?', 'Ready to start?');
-  String get blogCtaSub => _(
-        'Erstgespräch kostenlos. Kein Druck. Kein Verkauf.',
-        'Free intro call. No pressure. No sales.',
-      );
-  String get blogCtaButton => _('Erstgespräch buchen', 'Book a free call');
   String get blogNotFound => _('Artikel nicht gefunden.', 'Article not found.');
   String get blogBackToJournal =>
       _('Zurück zum Journal', 'Back to the journal');

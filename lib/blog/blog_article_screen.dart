@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -11,6 +10,7 @@ import '../i18n/app_lang.dart';
 import '../i18n/language_scope.dart';
 import 'blog_data.dart';
 import 'blog_card.dart';
+import 'blog_link.dart';
 import 'article_body.dart';
 
 class BlogArticleScreen extends StatelessWidget {
@@ -161,43 +161,6 @@ class BlogArticleScreen extends StatelessWidget {
                     ),
                   ),
 
-                // CTA band
-                Container(
-                  color: AppColors.canvasDark,
-                  width: double.infinity,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isMobile ? AppSpacing.xl : AppSpacing.band,
-                    vertical: AppSpacing.band,
-                  ),
-                  child: Column(
-                    children: [
-                      Text(t.blogCtaHeading,
-                          style: AppTextStyles.displayLG.copyWith(
-                              color: AppColors.onDark),
-                          textAlign: TextAlign.center),
-                      const SizedBox(height: AppSpacing.lg),
-                      Text(t.blogCtaSub,
-                          style: AppTextStyles.bodyLG.copyWith(
-                              color: AppColors.onDarkMuted),
-                          textAlign: TextAlign.center),
-                      const SizedBox(height: AppSpacing.xxl),
-                      FilledButton(
-                        onPressed: () => context.go('/booking'),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.canvasLight,
-                          foregroundColor: AppColors.canvasDark,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.xxl,
-                              vertical: AppSpacing.md),
-                          shape: const StadiumBorder(),
-                          textStyle: AppTextStyles.buttonLG,
-                        ),
-                        child: Text(t.blogCtaButton),
-                      ),
-                    ],
-                  ),
-                ),
-
                 const FooterWidget(),
               ],
             ),
@@ -272,7 +235,7 @@ class _NotFound extends StatelessWidget {
                     color: AppColors.onDark)),
             const SizedBox(height: AppSpacing.xl),
             FilledButton(
-              onPressed: () => context.go('/blog'),
+              onPressed: openBlogIndex,
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.brand,
                 shape: const StadiumBorder(),

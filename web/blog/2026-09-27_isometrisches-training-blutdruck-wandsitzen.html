@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wandsitzen schlägt Joggen: Was 270 Studien über Blutdrucksenkung zeigen | TRHI</title>
+  <meta name="description" content="Eine Netzwerk-Meta-Analyse aus dem British Journal of Sports Medicine mit 15.827 Teilnehmenden zeigt: Isometrisches Training wie der Wandsitz senkt den systolischen Blutdruck um 8,24 mmHg – stärker als Joggen, Krafttraining oder HIIT. Was das 4×2-Minuten-Protokoll dahinter genau bewirkt." />
+  <meta name="keywords" content="Isometrisches Training, Blutdruck senken, Wandsitzen, Wall Sit, Hypertonie, Herzgesundheit, Handgrip-Training, Blutdrucksenkung, Krafttraining, Prävention" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --orange: #f4a261;
+      --orange-dark: #e76f51;
+      --text: #1a1a2e;
+      --text-light: #555;
+      --bg: #f8fdf9;
+      --white: #ffffff;
+      --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--green-pale);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-category {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 620px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 1.5rem;
+    }
+    .stat-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--orange); }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .article-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .article-card { padding: 1.5rem; }
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .article-card p {
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .article-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      border-left: 4px solid var(--green-dark);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .highlight strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .highlight p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--green-dark);
+    }
+    .highlight-orange {
+      background: linear-gradient(135deg, #fdebd0, #fad7a0);
+      border-left-color: var(--orange-dark);
+    }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    /* Praxistipps */
+    .praxis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .praxis-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--green-pale);
+      font-size: 0.97rem;
+    }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--green-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Tabelle */
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .food-table .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-high { background: #d8f3dc; color: var(--green-dark); }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #ffe5d9; color: #9d2c00; }
+
+    /* Wochenplan / Tagesplan */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .plan-day {
+      border: 2px solid var(--green-pale);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: #f8fdf9;
+    }
+    .plan-day-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 0.25rem;
+    }
+    .plan-day-title { font-weight: 700; color: var(--green-dark); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .plan-day-desc { font-size: 0.8rem; color: var(--text-light); }
+
+
+    /* Sources */
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    .disclaimer {
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .sidebar-card h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-dark);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .key-fact {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .key-fact-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      background: var(--green-light);
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+    .target-box {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+
+    /* Dosis-Balken */
+    .dose-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.8rem; }
+    .dose-label { width: 110px; flex-shrink:0; color: var(--text-light); }
+    .dose-track { flex:1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow:hidden; }
+    .dose-fill { height:100%; background: linear-gradient(90deg, var(--green-light), var(--green-dark)); border-radius:6px; }
+    .dose-val { width: 60px; flex-shrink:0; text-align:right; font-weight:700; color: var(--green-dark); }
+
+    /* ── QUIZ ── */
+    .quiz-section {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%);
+      padding: 4rem 1.5rem;
+      color: white;
+    }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .quiz-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .quiz-progress-bar-wrap {
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .quiz-progress-bar {
+      background: var(--orange);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-question-num {
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: white;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: rgba(82,183,136,0.25);
+      border-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .quiz-feedback .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+
+    .quiz-next-btn {
+      margin-top: 1.2rem;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 5px solid var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.83rem;
+    }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry {
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f17;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">🫀 Blutdruck im Check</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Herzgesundheit &amp; Prävention</span>
+    <h1>Wandsitzen schlägt Joggen: Was <em>270 Studien</em><br>über Blutdrucksenkung durch<br>Training wirklich zeigen</h1>
+    <p class="hero-sub">15.827 Teilnehmende, 270 randomisiert-kontrollierte Studien – und ein Ergebnis, das gängige Trainingsempfehlungen auf den Kopf stellt. Eine große Netzwerk-Meta-Analyse aus dem British Journal of Sports Medicine zeigt: Vier Minuten Wandsitzen senken den Blutdruck stärker als eine Laufeinheit. Was hinter dem sogenannten isometrischen Training steckt – und wie du es sicher in deinen Alltag einbaust.</p>
+    <div class="hero-meta">
+      <span>📅 27. September 2026</span>
+      <span>🕑 ca. 7 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<!-- Stat Bar -->
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">8,24</div>
+      <div class="stat-label">mmHg Senkung des systolischen Blutdrucks durch isometrisches Training (Ø aller Studien)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">270</div>
+      <div class="stat-label">randomisiert-kontrollierte Studien mit 15.827 Teilnehmenden in der Meta-Analyse</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">4<span>×2</span></div>
+      <div class="stat-label">Minuten Halten – das in Studien am häufigsten getestete Wandsitz-Protokoll</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2023<span> / 2025</span></div>
+      <div class="stat-label">Jahre der zentralen Meta-Analysen zu isometrischem Training und Blutdruck</div>
+    </div>
+  </div>
+</div>
+
+<!-- Article + Sidebar -->
+<div class="article-wrap">
+
+  <!-- Main Article -->
+  <article class="article-card">
+
+    <p>Wer seinen Blutdruck senken will, denkt zuerst an Joggen, Radfahren oder Schwimmen. Genau diese Annahme hat ein Forschungsteam der Canterbury Christ Church University 2023 im <em>British Journal of Sports Medicine</em> systematisch geprüft – mit einem Ergebnis, das selbst erfahrene Sportmediziner überrascht hat. In der bislang größten Netzwerk-Meta-Analyse zu diesem Thema werteten Jamie Edwards und Kollegen 270 randomisiert-kontrollierte Studien mit insgesamt 15.827 Teilnehmenden aus. Das Resultat: Nicht Ausdauertraining, nicht klassisches Krafttraining und nicht HIIT senkten den Blutdruck am stärksten, sondern isometrisches Training – simple, statische Halteübungen wie der Wandsitz.</p>
+
+    <h2>Die überraschende Rangliste: Welche Trainingsform wirkt am stärksten?</h2>
+
+    <p>Isometrische Übungen unterscheiden sich grundlegend von klassischem Training: Der Muskel spannt sich an, ohne dass sich die Gelenkwinkel verändern – kein Heben, kein Senken, nur Halten. Genau dieses Halten zeigte in der Analyse von Edwards und Kollegen die stärksten Effekte auf den Ruheblutdruck. Systolischer und diastolischer Wert sanken im Schnitt um 8,24 beziehungsweise 4,00 mmHg. Zum Vergleich: Ausdauertraining senkte die Werte um 4,49/2,53 mmHg, dynamisches Krafttraining um 4,55/3,04 mmHg, kombiniertes Training um 6,04/2,54 mmHg und hochintensives Intervalltraining (HIIT) um 4,08/2,50 mmHg.</p>
+
+    <div class="highlight">
+      <strong>Kernbefund der Netzwerk-Meta-Analyse (2023)</strong>
+      <p>Nach dem SUCRA-Ranking – einem statistischen Maß dafür, wie wahrscheinlich eine Methode die wirksamste ist – lag isometrisches Training mit 98,3 % klar vorn, gefolgt von kombiniertem Training (75,7 %), dynamischem Krafttraining (46,1 %), Ausdauertraining (40,5 %) und HIIT (39,4 %). Innerhalb der isometrischen Übungen war der Wandsitz (Wall Squat) mit 90,4 % die wirksamste Einzelübung für den systolischen Wert.</p>
+    </div>
+
+    <table class="food-table">
+      <thead>
+        <tr><th>Trainingsform</th><th>Systolisch</th><th>Diastolisch</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Isometrisches Training</td><td><span class="badge badge-high">−8,24 mmHg</span></td><td><span class="badge badge-high">−4,00 mmHg</span></td></tr>
+        <tr><td>Kombiniertes Training</td><td><span class="badge badge-mid">−6,04 mmHg</span></td><td><span class="badge badge-mid">−2,54 mmHg</span></td></tr>
+        <tr><td>Dynamisches Krafttraining</td><td><span class="badge badge-mid">−4,55 mmHg</span></td><td><span class="badge badge-mid">−3,04 mmHg</span></td></tr>
+        <tr><td>Ausdauertraining</td><td><span class="badge badge-low">−4,49 mmHg</span></td><td><span class="badge badge-low">−2,53 mmHg</span></td></tr>
+        <tr><td>HIIT</td><td><span class="badge badge-low">−4,08 mmHg</span></td><td><span class="badge badge-low">−2,50 mmHg</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Was beim Wandsitzen im Körper wirklich passiert</h2>
+
+    <p>Die genauen Mechanismen sind noch Gegenstand aktiver Forschung, doch mehrere Erklärungsansätze verdichten sich. Während der Muskel bei einer anhaltenden Kontraktion angespannt bleibt, drosselt er vorübergehend die eigene Durchblutung – die Gefäße werden regelrecht abgeklemmt. Löst sich die Spannung, strömt das Blut mit einem kurzen Schub zurück, ein Phänomen namens reaktive Hyperämie. Wiederholt sich dieser Wechsel aus Drosselung und Rückstrom über Wochen, wird eine Anpassung der Gefäßinnenwand (Endothelfunktion) sowie eine Reduktion des peripheren Gesamtwiderstands diskutiert. Zusätzlich scheint sich die Balance des autonomen Nervensystems zwischen Sympathikus und Parasympathikus zu verschieben – ähnlich wie bei anderen Formen der kardiovaskulären Anpassung.</p>
+
+    <p>Eine aktuellere Arbeit von Zhou und Kolleg:innen der Beijing Sports University, veröffentlicht 2025 in <em>BMC Sports Science, Medicine &amp; Rehabilitation</em>, bestätigte den Effekt gezielt bei Menschen mit Prähypertonie bis manifestem Bluthochdruck: In 30 ausgewerteten Studien sank der systolische Blutdruck im Schnitt um 7,31 mmHg, der diastolische um 3,90 mmHg und der mittlere arterielle Druck um 5,94 mmHg – allesamt statistisch hoch signifikant.</p>
+
+    <h2>Das 4×2-Minuten-Protokoll: Was die Studien als wirksame Dosis zeigen</h2>
+
+    <p>Besonders praktisch: Die Meta-Regression von Zhou et al. (2025) identifizierte auch, wie stark die Dosis den Effekt beeinflusst. Jede Erhöhung der Trainingsintensität um 10 Prozent der maximalen willkürlichen Kontraktionskraft (MVC) im Bereich zwischen 10 und 60 Prozent MVC war mit einer zusätzlichen Senkung des systolischen Blutdrucks um rund 2 mmHg verbunden. Das am häufigsten untersuchte und empfohlene Protokoll besteht aus vier Haltephasen von je zwei Minuten mit zwei Minuten Pause dazwischen – bei Handgriff-Training mit 30 bis 60 Prozent MVC, beim Wandsitz mit einer Intensität von etwa 85 bis 95 Prozent der Spitzenherzfrequenz. Insgesamt kommen die Studien so auf drei bis fünf Trainingseinheiten pro Woche à rund 14 Minuten.</p>
+
+    <div class="highlight highlight-orange">
+      <strong>Wichtiger Sicherheitshinweis</strong>
+      <p>Während einer isometrischen Kontraktion steigt der Blutdruck akut kurzfristig an – das ist normal und Teil des Trainingsreizes. Entscheidend ist, während des Haltens ruhig weiterzuatmen und niemals die Luft anzuhalten (Valsalva-Manöver), da dies den Blutdruck zusätzlich unkontrolliert nach oben treiben kann. Menschen mit unbehandeltem oder stark erhöhtem Blutdruck, Herz-Kreislauf-Vorerkrankungen oder in der Schwangerschaft sollten vor Beginn ärztlichen Rat einholen.</p>
+    </div>
+
+    <h2>So baust du isometrisches Training sinnvoll in deine Woche ein</h2>
+
+    <div class="plan-grid">
+      <div class="plan-day">
+        <div class="plan-day-name">Übung</div>
+        <div class="plan-day-title">Wandsitz oder Handgriff</div>
+        <div class="plan-day-desc">Wandsitz zeigte in Studien die stärkste Wirkung auf den systolischen Wert, Handgriff-Training ist eine gelenkschonende Alternative.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Protokoll</div>
+        <div class="plan-day-title">4 × 2 Min. Halten</div>
+        <div class="plan-day-desc">Mit jeweils 2 Minuten Pause zwischen den Wiederholungen – insgesamt rund 14 Minuten pro Einheit.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Frequenz</div>
+        <div class="plan-day-title">3–5 × pro Woche</div>
+        <div class="plan-day-desc">Erste Effekte zeigten sich in Studien bereits nach wenigen Wochen konsequenter Anwendung.</div>
+      </div>
+    </div>
+
+    <h3>Fünf Praxistipps für den Einstieg</h3>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><div><strong>Starte mit kürzeren Haltezeiten.</strong> 30 bis 60 Sekunden pro Satz reichen zu Beginn völlig aus – die Dauer kannst du über Wochen langsam steigern.</div></li>
+      <li><span class="praxis-icon">2</span><div><strong>Atme durchgehend weiter.</strong> Ruhige, gleichmäßige Atmung statt Luftanhalten verhindert unnötige Blutdruckspitzen während der Übung.</div></li>
+      <li><span class="praxis-icon">3</span><div><strong>Kombiniere isometrisches Training mit Ausdauereinheiten.</strong> Laut SUCRA-Ranking war kombiniertes Training die zweitwirksamste Methode – die Effekte scheinen sich zu ergänzen.</div></li>
+      <li><span class="praxis-icon">4</span><div><strong>Miss deinen Blutdruck regelmäßig zu Hause.</strong> Ein einfaches Oberarm-Messgerät macht Fortschritte über mehrere Wochen sichtbar und objektiv.</div></li>
+      <li><span class="praxis-icon">5</span><div><strong>Sprich mit deiner Ärztin oder deinem Arzt, wenn du Medikamente nimmst.</strong> Isometrisches Training kann eine bestehende Blutdrucktherapie sinnvoll ergänzen, ersetzt sie aber nicht eigenständig.</div></li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Das Fazit in einem Satz</strong>
+      <p>Vier Minuten Wandsitzen, drei- bis fünfmal pro Woche, senken den Blutdruck in der Studienlage stärker als eine vergleichbare Portion Joggen oder HIIT – ein einfaches, zeitsparendes Werkzeug, das Ausdauertraining sinnvoll ergänzt, aber nicht ersetzt.</p>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Alle Inhalte dieses Artikels dienen ausschließlich der allgemeinen Information und ersetzen keine individuelle medizinische Beratung. Blutdruckwerte und deren Behandlung sind individuell sehr unterschiedlich. Bei bestehendem Bluthochdruck, Herz-Kreislauf-Erkrankungen, in der Schwangerschaft oder bei Einnahme von Medikamenten sprich vor Beginn eines neuen Trainingsprogramms mit einer Ärztin oder einem Arzt.
+    </div>
+
+    <!-- Sources -->
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://doi.org/10.1136/bjsports-2022-106503" target="_blank" rel="noopener">Edwards, J.J., Deenmamode, A.H.P., Griffiths, M., Arnold, O., Cooper, N.J., Wiles, J.D., O'Driscoll, J.M.: Exercise training and resting blood pressure: a large-scale pairwise and network meta-analysis of randomised controlled trials. Br J Sports Med (2023), 57(20):1317–1326, doi: 10.1136/bjsports-2022-106503</a></li>
+        <li><a href="https://doi.org/10.1186/s13102-025-01286-0" target="_blank" rel="noopener">Zhou, C., Li, S., Zhang, Z., Chen, J., Song, J., Xie, Y., Tang, Z., Zhou, A.: Efficacy and moderators of isometric resistance training (IRT) on resting blood pressure among patients with pre- to established hypertension: a multilevel meta-review and regression analysis. BMC Sports Sci Med Rehabil (2025), 17:243, doi: 10.1186/s13102-025-01286-0</a></li>
+        <li><a href="https://www.eurekalert.org/news-releases/996409" target="_blank" rel="noopener">Static isometric exercise, such as wall sits, best for lowering blood pressure – EurekAlert! Pressemitteilung zur Edwards-Studie (2023)</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Isometrisches Training senkte in 270 RCTs den Blutdruck stärker als Ausdauer-, Kraft- oder HIIT-Training</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Systolisch −8,24 mmHg, diastolisch −4,00 mmHg im Schnitt (Edwards et al., 2023)</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Wandsitz war die wirksamste Einzelübung für den systolischen Wert (SUCRA 90,4 %)</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Protokoll: 4 × 2 Minuten Halten, 2 Minuten Pause, 3–5 ×/Woche</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Beim Halten niemals die Luft anhalten – ruhig weiteratmen</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 SUCRA-Ranking (Systolisch)</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Wahrscheinlichkeit, die wirksamste Trainingsform zu sein:</p>
+      <div class="dose-row">
+        <span class="dose-label">Isometrisch</span>
+        <span class="dose-track"><span class="dose-fill" style="width:98%"></span></span>
+        <span class="dose-val">98,3 %</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">Kombiniert</span>
+        <span class="dose-track"><span class="dose-fill" style="width:76%"></span></span>
+        <span class="dose-val">75,7 %</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">Krafttraining</span>
+        <span class="dose-track"><span class="dose-fill" style="width:46%"></span></span>
+        <span class="dose-val">46,1 %</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">Ausdauer</span>
+        <span class="dose-track"><span class="dose-fill" style="width:40%"></span></span>
+        <span class="dose-val">40,5 %</span>
+      </div>
+      <div class="target-box">
+        <div class="target-val">4×2 Min.</div>
+        <div class="target-label">Wandsitz-Protokoll pro Einheit</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über isometrisches Training, Wandsitzen und Blutdrucksenkung in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:background 0.2s;"
+         onmouseover="this.style.background='#40916c'" onmouseout="this.style.background='#2d6a4f'">
+        Jetzt Quiz starten →
+      </a>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Quiz Section -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>🫀 Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu isometrischem Training, Wandsitzen und Blutdrucksenkung</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  // ─── QUIZ DATA ───────────────────────────────────────────────────
+  const questions = [
+    {
+      q: "Welche Trainingsform senkte in der Netzwerk-Meta-Analyse von Edwards et al. (2023) den systolischen Blutdruck am stärksten?",
+      options: [
+        "Ausdauertraining",
+        "Hochintensives Intervalltraining (HIIT)",
+        "Isometrisches Training",
+        "Dynamisches Krafttraining"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "Isometrisches Training – statische Halteübungen wie der Wandsitz – zeigte mit einer SUCRA-Wahrscheinlichkeit von 98,3 % den stärksten Effekt auf den systolischen Blutdruck, deutlich vor allen anderen Trainingsformen."
+      }
+    },
+    {
+      q: "Um wie viel mmHg sank der systolische Blutdruck im Schnitt durch isometrisches Training laut der Meta-Analyse mit 15.827 Teilnehmenden?",
+      options: [
+        "Um 1,50 mmHg",
+        "Um 8,24 mmHg",
+        "Um 20,00 mmHg",
+        "Es zeigte sich kein messbarer Effekt"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Genau!",
+        wrong: "❌ Das trifft es nicht.",
+        body: "Isometrisches Training senkte den systolischen Blutdruck im Mittel um 8,24 mmHg und den diastolischen um 4,00 mmHg – stärker als Ausdauer-, Kraft- oder HIIT-Training in derselben Analyse."
+      }
+    },
+    {
+      q: "Welche Einzelübung war laut der Studie am wirksamsten zur Senkung des systolischen Blutdrucks?",
+      options: [
+        "Bankdrücken",
+        "Wandsitz (Wall Squat)",
+        "Seilspringen",
+        "Klassisches Bauchmuskeltraining"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Das war es nicht.",
+        body: "Der Wandsitz erreichte mit 90,4 % die höchste SUCRA-Wahrscheinlichkeit unter allen untersuchten Einzelübungen für die Senkung des systolischen Blutdrucks."
+      }
+    },
+    {
+      q: "Wie sieht das in Studien am häufigsten verwendete isometrische Trainingsprotokoll aus?",
+      options: [
+        "1 × 30 Sekunden Halten pro Woche",
+        "4 × 2 Minuten Halten mit 2 Minuten Pause, 3–5 ×/Woche",
+        "Tägliches Training über 60 Minuten",
+        "Einmalig 10 Minuten Halten pro Monat"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Gut erkannt!",
+        wrong: "❌ Nicht ganz.",
+        body: "Das am häufigsten untersuchte Protokoll besteht aus vier Haltephasen von je zwei Minuten mit zwei Minuten Pause dazwischen, durchgeführt an drei bis fünf Tagen pro Woche – insgesamt rund 14 Minuten pro Einheit."
+      }
+    },
+    {
+      q: "Was solltest du während einer isometrischen Halteübung laut Sicherheitshinweis unbedingt vermeiden?",
+      options: [
+        "Die Übung im Stehen auszuführen",
+        "Die Luft anzuhalten (Valsalva-Manöver)",
+        "Länger als 30 Sekunden zu halten",
+        "Die Übung mehrmals pro Woche zu wiederholen"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Genau richtig!",
+        wrong: "❌ Das ist nicht der zentrale Sicherheitshinweis.",
+        body: "Während des Haltens sollte durchgehend ruhig weitergeatmet werden. Wer die Luft anhält (Valsalva-Manöver), riskiert einen zusätzlichen, unkontrollierten Blutdruckanstieg während der Übung."
+      }
+    }
+  ];
+
+  // ─── QUIZ STATE ────────────────────────────────────────────────
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    const resultEl = document.getElementById('quiz-result');
+    resultEl.style.display = 'block';
+
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Blutdruck-Experte!';
+      subtitle = 'Perfekt. Du kennst die Studienlage zum isometrischen Training und weißt, wie du den Wandsitz sicher und wirksam einsetzt.';
+      badges = ['🎯 100 % korrekt', '🫀 Herzgesundheits-Profi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem – scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b =>
+      `<span class="result-badge">${b}</span>`
+    ).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI Blutdruck-Quiz erreicht! 🫀 Wusstest du, dass Wandsitzen laut Meta-Analyse den Blutdruck stärker senkt als Joggen? Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Isometrisches Training & Blutdruck – TRHI Quiz', text, url: window.location.href });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        alert('Link in die Zwischenablage kopiert! 📋');
+      });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

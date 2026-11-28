@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warum Abwechslung beim Sport wichtiger ist als die bloße Menge | TRHI</title>
+  <meta name="description" content="Eine Auswertung in BMJ Medicine mit über 111.000 Erwachsenen über drei Jahrzehnte zeigt: Die Vielfalt der Bewegung senkt das Sterberisiko unabhängig vom Gesamtumfang. Was das für deine Trainingswoche bedeutet." />
+  <meta name="keywords" content="Immunsystem, Erkältung, Sport, Training, Infekt, Schlaf, Nacken-Regel, Vitamin C, Impfung, BJSM, Prävention" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #2d6a4f; --green-mid: #40916c; --green-light: #52b788; --green-pale: #d8f3dc;
+      --orange: #f4a261; --orange-dark: #e76f51; --text: #1a1a2e; --text-light: #555;
+      --bg: #f8fdf9; --white: #ffffff; --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    nav { background: var(--white); border-bottom: 2px solid var(--green-pale); padding: 0 1.5rem; position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .nav-logo { font-size: 1.2rem; font-weight: 800; color: var(--green-dark); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag { background: var(--green-pale); color: var(--green-dark); padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .hero { background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%); color: var(--white); padding: 4rem 1.5rem 5rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%); pointer-events: none; }
+    .hero-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-category { display: inline-block; background: var(--orange); color: var(--white); padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.2rem; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+    .hero h1 em { font-style: normal; color: var(--green-light); }
+    .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 620px; margin-bottom: 1.8rem; }
+    .hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.83rem; color: rgba(255,255,255,0.65); }
+
+    .stat-bar { background: var(--white); border-bottom: 1px solid var(--green-pale); padding: 1.5rem; }
+    .stat-bar-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .stat-item { text-align: center; max-width: 190px; }
+    .stat-number { font-size: 2rem; font-weight: 800; color: var(--green-dark); line-height: 1; }
+    .stat-number span { color: var(--orange); }
+    .stat-label { font-size: 0.78rem; color: var(--text-light); margin-top: 3px; }
+
+    .article-wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem; display: grid; grid-template-columns: 1fr 280px; gap: 2.5rem; align-items: start; }
+    @media (max-width: 720px) { .article-wrap { grid-template-columns: 1fr; } .sidebar { order: -1; } .article-card { padding: 1.5rem; } }
+    .article-card { background: var(--white); border-radius: 20px; padding: 2.5rem; box-shadow: var(--card-shadow); }
+    .article-card p { margin-bottom: 1.2rem; font-size: 1rem; }
+    .article-card h2 { font-size: 1.4rem; font-weight: 700; color: var(--green-dark); margin: 2rem 0 0.8rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--green-pale); }
+    .article-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--green-mid); margin: 1.2rem 0 0.5rem; }
+
+    .highlight { background: linear-gradient(135deg, #d8f3dc, #b7e4c7); border-left: 4px solid var(--green-dark); border-radius: 0 12px 12px 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; }
+    .highlight strong { display: block; color: var(--green-dark); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+    .highlight p { margin: 0; font-size: 0.97rem; color: var(--green-dark); }
+    .highlight-orange { background: linear-gradient(135deg, #fdebd0, #fad7a0); border-left-color: var(--orange-dark); }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    .praxis-list { list-style: none; padding: 0; margin: 0.8rem 0 1.2rem; }
+    .praxis-list li { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--green-pale); font-size: 0.97rem; }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon { flex-shrink: 0; width: 28px; height: 28px; background: var(--green-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; margin-top: 1px; }
+
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th { background: var(--green-dark); color: white; padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .badge-high { background: #ffe5d9; color: #9d2c00; }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #d8f3dc; color: var(--green-dark); }
+
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+    .disclaimer { background: #f1f3f4; border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.8rem; color: var(--text-light); margin-top: 1.5rem; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card { background: var(--white); border-radius: 16px; padding: 1.4rem; box-shadow: var(--card-shadow); }
+    .sidebar-card h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--green-dark); font-weight: 700; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--green-pale); }
+    .key-fact { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.8rem; font-size: 0.85rem; }
+    .key-fact-dot { flex-shrink: 0; width: 8px; height: 8px; background: var(--green-light); border-radius: 50%; margin-top: 7px; }
+    .target-box { background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); color: white; border-radius: 12px; padding: 1rem; text-align: center; margin-top: 0.5rem; }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+    .dose-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; font-size: 0.8rem; }
+    .dose-label { width: 100px; flex-shrink: 0; color: var(--text-light); }
+    .dose-track { flex: 1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow: hidden; }
+    .dose-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--orange-dark)); border-radius: 6px; }
+    .dose-val { width: 52px; flex-shrink: 0; text-align: right; font-weight: 700; color: var(--green-dark); }
+
+    .quiz-section { background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%); padding: 4rem 1.5rem; color: white; }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 0.5rem; text-align: center; }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+    .quiz-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; }
+    .quiz-progress-bar-wrap { background: rgba(255,255,255,0.15); border-radius: 10px; height: 6px; margin-bottom: 1.5rem; overflow: hidden; }
+    .quiz-progress-bar { background: var(--orange); height: 100%; border-radius: 10px; transition: width 0.4s ease; }
+    .quiz-progress-text { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-bottom: 0.4rem; }
+    .quiz-question-num { font-size: 0.8rem; color: var(--orange); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .quiz-question-text { font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: 1.5rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 0.9rem 1.1rem; cursor: pointer; font-size: 0.95rem; color: white; transition: all 0.2s; display: flex; align-items: center; gap: 0.8rem; text-align: left; width: 100%; font-family: inherit; }
+    .quiz-option:hover:not(:disabled) { background: rgba(82,183,136,0.25); border-color: var(--green-light); transform: translateY(-1px); }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+    .quiz-feedback { margin-top: 1.2rem; padding: 1rem; border-radius: 12px; font-size: 0.9rem; display: none; }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+    .quiz-next-btn { margin-top: 1.2rem; background: var(--orange); color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 700; cursor: pointer; display: none; font-family: inherit; transition: background 0.2s, transform 0.2s; }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle { width: 120px; height: 120px; border-radius: 50%; border: 5px solid var(--green-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.5rem; font-weight: 800; }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 14px; font-size: 0.83rem; }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry { padding: 0.75rem 1.8rem; border-radius: 50px; font-size: 0.95rem; font-weight: 700; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s; }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    footer { background: #0d1f17; color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 1rem; font-size: 0.8rem; }
+    footer a { color: var(--green-light); text-decoration: none; }
+      .dose-label { width: 112px; }
+  </style>
+  <style>.article-wrap{grid-template-columns:1fr;max-width:760px}</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">🏃 Fitness &amp; Gesundheit</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Fitness &amp; Gesundheit</span>
+    <h1>Warum Abwechslung beim Sport <em>wichtiger ist als die bloße Menge</em></h1>
+    <p class="hero-sub">Eine Auswertung in <em>BMJ Medicine</em> mit über 111.000 Erwachsenen über mehr als drei Jahrzehnte zeigt: Die Vielfalt der Bewegung ist ein eigenständiger Schutzfaktor – unabhängig vom Gesamtumfang.</p>
+    <div class="hero-meta">
+      <span>📅 1. Juni 2026</span>
+      <span>🕑 ca. 6 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<div class="article-wrap">
+  <article class="article-card">
+
+    <p>Wer Sport treibt, denkt meist in einer Dimension: Wie viel? Dreimal die Woche, 150 Minuten moderat, 10.000 Schritte täglich. Diese Zahlen sind seit Jahren die Messlatte – und sie sind nicht falsch. Aber sie erzählen nur einen Teil der Geschichte.</p>
+    <p>Eine Studie, die Anfang 2026 in <em>BMJ Medicine</em> veröffentlicht wurde und Gesundheitsdaten von über 111.000 Erwachsenen über mehr als drei Jahrzehnte ausgewertet hat, kommt zu einem überraschend klaren Ergebnis: <strong>Die Vielfalt der Bewegung ist ein eigenständiger Schutzfaktor</strong> – unabhängig vom Gesamtumfang. Menschen, die mehrere verschiedene Sportarten kombinierten, hatten ein deutlich niedrigeres Risiko für vorzeitigen Tod als jene, die dieselbe Zeit mit immer derselben Aktivität verbrachten.</p>
+    <h2>Was die Studie konkret zeigt</h2>
+    <p>Die Daten stammen aus einer der größten und am längsten laufenden Gesundheitskohortenstudien. Über 30 Jahre wurden Teilnehmende regelmäßig zu ihren Bewegungsgewohnheiten befragt, parallel dazu wurden Sterblichkeitsdaten erfasst.</p>
+    <p>Das Ergebnis: Wer drei oder mehr verschiedene Sportarten oder Bewegungsformen in seinen Alltag integrierte – zum Beispiel Laufen, Schwimmen und Krafttraining – lebte im Schnitt länger als jemand, der ausschließlich eine Sportart betrieb, selbst wenn die Gesamtbelastung vergleichbar war.</p>
+    <p>Warum ist das so? Die Forschenden sehen mehrere Erklärungen:</p>
+    <ul>
+      <li><strong>Physiologische Breite:</strong> Verschiedene Sportarten beanspruchen unterschiedliche Muskeln, Gelenke, kardiovaskuläre und neurologische Systeme. Wer nur läuft, trainiert sein Herz-Kreislauf-System gut – aber vernachlässigt möglicherweise Kraft, Koordination und Mobilität.</li>
+      <li><strong>Verletzungsschutz:</strong> Einseitige Belastungsmuster erhöhen langfristig das Überlastungsrisiko. Abwechslung verteilt den Stress auf mehr Strukturen.</li>
+      <li><strong>Mentale Nachhaltigkeit:</strong> Abwechslung verhindert Monotonie – und damit den häufigsten Grund für das Aufhören.</li>
+    </ul>
+    <h2>Was bedeutet das für deinen Alltag?</h2>
+    <p>Du musst kein Triathlet werden. Es geht nicht darum, jede Woche sechs verschiedene Sportarten zu absolvieren. Die Botschaft ist deutlich pragmatischer:</p>
+    <p><strong>Kombiniere Ausdauer, Kraft und Beweglichkeit.</strong> Das reicht bereits, um von diesem Effekt zu profitieren. Konkret könnte das so aussehen:</p>
+    <ul>
+      <li>2× pro Woche Krafttraining (Körpergewicht, Freihanteln oder Maschinen)</li>
+      <li>1–2× Ausdauer (Laufen, Radfahren, Schwimmen, schnelles Gehen)</li>
+      <li>1× Mobilität oder Koordination (Yoga, Pilates, Klettern, Tanzen)</li>
+    </ul>
+    <p>Selbst wer dreimal die Woche Zeit hat, kann diese Grundstruktur abdecken.</p>
+    <h2>Was Fitness wirklich mit deinem Gehirn macht</h2>
+    <p>Parallel dazu erschienen 2025/2026 weitere bemerkenswerte Befunde: Eine Auswertung der UK Biobank – einer der größten genetisch-medizinischen Datenbanken der Welt – zeigt, dass schlechte körperliche Fitness für rund <strong>26 % der Demenzfälle</strong> mitverantwortlich sein könnte. Der Mechanismus läuft über neuroinflammatorische und neurovaskuläre Pfade – vereinfacht gesagt: wer sich regelmäßig bewegt, hält Entzündungsprozesse im Gehirn in Schach und versorgt das Nervengewebe besser mit Blut und Sauerstoff.</p>
+    <p>Das ist keine Kleinigkeit. Demenz betrifft weltweit über 55 Millionen Menschen, Tendenz steigend. Prävention durch Bewegung ist eine der wenigen Strategien, für die die Datenlage wirklich überzeugend ist.</p>
+    <h2>Was du zusätzlich tun kannst</h2>
+    <p>Neben dem strukturierten Training gibt es einige gut belegte Begleiter, die die körperliche Leistungsfähigkeit und Erholung unterstützen:</p>
+    <p><strong>Omega-3-Fettsäuren</strong> gehören zu den meistuntersuchten Nahrungsergänzungsmitteln überhaupt. Sie wirken entzündungsmodulierend, unterstützen die Herzgesundheit und spielen eine dokumentierte Rolle bei der kognitiven Funktion. Besonders für Menschen, die wenig fettreichen Fisch essen, ist eine Supplementierung sinnvoll. Achte auf Produkte mit hohem EPA- und DHA-Gehalt und guter Reinheit.</p>
+    <p><strong>Magnesium</strong> wird im Zusammenhang mit Sport häufig vergessen, obwohl es an über 300 enzymatischen Prozessen beteiligt ist – darunter Muskelkontraktion, Energiestoffwechsel und Schlaf. Viele Menschen in Europa haben eine suboptimale Versorgung, besonders bei hoher körperlicher Belastung.</p>
+    <p>Und beim Thema Ernährung: <strong>Nüsse, fettreicher Fisch und Hülsenfrüchte</strong> gehören zu den Lebensmitteln, für die der Zusammenhang mit Herzgesundheit und Entzündungsmodulation am besten belegt ist. Wer regelmäßig eine Handvoll Walnüsse, Lachs zweimal pro Woche und Linsen in der Woche einbaut, trifft fast alle wichtigen Mikronährstoffe für Herz und Gehirn.</p>
+    <h2>Das Fazit</h2>
+    <p>Die neue Forschung gibt uns ein klar umsetzbares Signal: Nicht Maximieren, sondern Diversifizieren. Wer Bewegung in sein Leben integriert und dabei verschiedene Körpersysteme anspricht – Herz, Muskeln, Koordination – lebt nicht nur gesünder, sondern mit großer Wahrscheinlichkeit auch länger.</p>
+    <p>Das erfordert kein Hochleistungsprogramm. Es erfordert Regelmäßigkeit und ein bisschen Abwechslung.</p>
+    <p class="sources-note" style="font-size:0.85rem;color:var(--text-light);border-top:1px solid var(--green-pale);padding-top:1rem;margin-top:2rem;">Quellen: BMJ Medicine (2026); UK Biobank Cohort Study, Preprint arXiv:2604.03952; British Journal of Sports Medicine (2025/2026)</p>
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Alle Inhalte dieses Artikels dienen ausschließlich der allgemeinen Information und ersetzen keine individuelle medizinische Beratung. Bei bestehenden Erkrankungen oder vor Beginn einer Supplementation wende dich an eine Ärztin oder einen Arzt. Nahrungsergänzungsmittel ersetzen keine ausgewogene Ernährung.
+    </div>
+
+  </article>
+</div>
+
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Wie viel weniger Tage mit Atemwegsinfekten hatten Erwachsene in der BJSM-Studie (2011), die an mindestens fünf Tagen pro Woche aerob aktiv waren?",
+      options: ["Etwa 10 %", "Etwa 25 %", "Etwa 43 %", "Etwa 80 %"],
+      correct: 2,
+      feedback: { correct: "✅ Richtig!", wrong: "❌ Nicht ganz.", body: "43 % weniger Krankheitstage im Vergleich zu Menschen, die sich höchstens einmal pro Woche bewegten. Und die Symptome fielen um 32–41 % milder aus." }
+    },
+    {
+      q: "Was passiert laut aktueller Forschung mit den Abwehrzellen, deren Zahl im Blut nach intensivem Training sinkt?",
+      options: [
+        "Sie sterben durch die Belastung ab",
+        "Sie wandern in Gewebe wie Lunge und Darmschleimhaut",
+        "Sie werden über die Nieren ausgeschieden",
+        "Sie schalten in einen Ruhemodus"
+      ],
+      correct: 1,
+      feedback: { correct: "✅ Genau!", wrong: "❌ Das trifft es nicht.", body: "Campbell & Turner (2018) zeigten: Die Zellen verschwinden nicht, sie werden gezielt dorthin verteilt, wo Erreger am ehesten eindringen. Das „offene Fenster“ ist weitgehend ein Mythos." }
+    },
+    {
+      q: "Wie stark stieg das Erkältungsrisiko in der Sleep-Studie (2015) bei weniger als sechs Stunden Schlaf pro Nacht?",
+      options: ["Gar nicht", "Um etwa 20 %", "Auf das Doppelte", "Auf das 4,2-Fache"],
+      correct: 3,
+      feedback: { correct: "✅ Korrekt!", wrong: "❌ Das war es nicht.", body: "Kurzschläfer erkrankten nach Kontakt mit Erkältungsviren 4,2-mal so häufig wie Menschen mit mehr als sieben Stunden Schlaf. Kein anderer Faktor war so aussagekräftig." }
+    },
+    {
+      q: "Du hast Schnupfen, Gliederschmerzen und 38,3 °C Fieber. Was empfiehlt die Nacken-Regel?",
+      options: [
+        "Lockeres Training mit halber Intensität",
+        "Normal trainieren, um das Fieber „auszuschwitzen“",
+        "Pause, erst nach mindestens einem fieberfreien Tag langsam wieder einsteigen",
+        "Nur Krafttraining statt Ausdauer"
+      ],
+      correct: 2,
+      feedback: { correct: "✅ Gut erkannt!", wrong: "❌ Lieber nicht.", body: "Fieber und Symptome unterhalb des Halses bedeuten Pause. Ein Infekt kann den Herzmuskel betreffen, intensive Belastung erhöht dann das Risiko einer Herzmuskelentzündung." }
+    },
+    {
+      q: "Für welche Gruppe halbierte regelmäßig eingenommenes Vitamin C laut Cochrane-Review das Erkältungsrisiko?",
+      options: [
+        "Für die gesamte Bevölkerung",
+        "Für Menschen unter starker körperlicher Belastung, z. B. Marathonläufer",
+        "Nur für Kinder unter 6 Jahren",
+        "Für niemanden, Vitamin C wirkt gar nicht"
+      ],
+      correct: 1,
+      feedback: { correct: "✅ Genau richtig!", wrong: "❌ Das ist nicht der Punkt.", body: "In der Allgemeinbevölkerung senkte Vitamin C das Erkältungsrisiko kaum, verkürzte Erkältungen aber leicht. Bei starker körperlicher Belastung halbierte sich das Risiko." }
+    }
+  ];
+
+  let currentQ = 0, score = 0, answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      const l = document.createElement('span'); l.className = 'option-letter'; l.textContent = letters[i];
+      const t = document.createElement('span'); t.textContent = opt;
+      btn.appendChild(l); btn.appendChild(t);
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'none'; fb.className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+    btns.forEach(b => b.disabled = true);
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) renderQuestion(); else showResult();
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+    document.getElementById('quiz-result').style.display = 'block';
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Immun-Profi!';
+      subtitle = 'Perfekt. Du weißt, wie Training, Schlaf und Erholung dein Immunsystem stärken und wann Pause angesagt ist.';
+      badges = ['🎯 100 % korrekt', '🛡️ Immun-Profi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem: Scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b => `<span class="result-badge">${b}</span>`).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0; score = 0; answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI-Quiz zu Sport und Immunsystem erreicht! 🛡️ Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Sport & Immunsystem – TRHI Quiz', text, url: window.location.href }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        const b = document.querySelector('.btn-share'); b.textContent = '✅ Link kopiert'; setTimeout(() => b.textContent = '📤 Ergebnis teilen', 2000);
+      });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

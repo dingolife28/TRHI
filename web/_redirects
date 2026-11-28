@@ -1,0 +1,13 @@
+# Der Blog liegt jetzt als statisches HTML unter /blog/.
+# Die alten In-App-Blogartikel zu denselben Themen zeigen dauerhaft (301)
+# auf die ausfuehrlichere statische Fassung, damit nicht zwei Seiten zum
+# gleichen Thema gegeneinander konkurrieren.
+
+/blog/vo2max-langlebigkeit            /blog/2026-07-27_vo2max-fitness-lebenserwartung.html      301
+/blog/sauna-herzgesundheit            /blog/2026-07-19_sauna-herzgesundheit-hitzetherapie.html  301
+/blog/griffkraft-langlebigkeit        /blog/2026-07-13_griffkraft-biomarker-langlebigkeit.html  301
+/blog/magnesium-schlaf-regeneration   /blog/2026-07-05_magnesium-schlaf-muskelregeneration.html 301
+/blog/kreatin-gehirn-kognition        /blog/2026-06-28_kreatin-gehirn-kognition.html            301
+/blog/omega-3-demenz                  /blog/2026-06-22_omega-3-gehirn-demenzpraevention.html    301
+/blog/zucker-fasten-autophagie        /blog/2026-07-27_zucker-fasten-insulin-autophagie.html    301
+/blog/protein-mythen                  /blog/2026-08-03_protein-muskelerhalt-anabole-resistenz.html 301

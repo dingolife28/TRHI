@@ -4,12 +4,25 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:trhi_app/screens/home_screen.dart';
+import 'package:trhi_app/blog/blog_link.dart';
 import 'lang_test_util.dart';
 
 // Hero-Verlinkungen zum Blog: der relabelte „TRHI Blog"-CTA und die
-// „Weiterlesen →"-Artikelvorschau müssen beide zu /blog führen.
+// „Weiterlesen →"-Artikelvorschau müssen beide zum statischen Blog unter
+// /blog/ führen. Das ist bewusst KEIN go_router-Ziel mehr: der Blog besteht
+// aus echten HTML-Seiten, clientseitiges Routing würde sie nie laden.
 void main() {
   GoogleFonts.config.allowRuntimeFetching = false;
+
+  late List<String> opened;
+  final realOpener = openBlogPath;
+
+  setUp(() {
+    opened = [];
+    openBlogPath = (path) async => opened.add(path);
+  });
+
+  tearDown(() => openBlogPath = realOpener);
 
   GoRouter buildRouter() => GoRouter(
         routes: [
@@ -49,16 +62,19 @@ void main() {
     expect(tester.widget<OutlinedButton>(btn).onPressed, isNotNull);
   });
 
-  testWidgets('Hero-Artikelvorschau (Karte) führt zu /blog', (tester) async {
+  testWidgets('Hero-Artikelvorschau (Karte) führt zum statischen Blog',
+      (tester) async {
     await pumpHome(tester);
 
     // Eindeutiger Anker in der klickbaren Vorschaukarte (deren ganze Fläche
-    // jetzt zur /blog-Übersicht verlinkt; „Weiterlesen →" kommt mehrfach vor).
+    // zur Blog-Übersicht verlinkt; „Weiterlesen →" kommt mehrfach vor).
     final cardTag = find.text('Gut Health & Mikrobiom');
     expect(cardTag, findsOneWidget);
     await tester.tap(cardTag);
-    await tester.pumpAndSettle();
+    // Kein pumpAndSettle: die Startseite animiert dauerhaft (Mandala,
+    // Partikel) und kommt nie zur Ruhe.
+    await tester.pump();
 
-    expect(find.text('BLOG-INDEX'), findsOneWidget);
+    expect(opened, ['/blog/']);
   });
 }

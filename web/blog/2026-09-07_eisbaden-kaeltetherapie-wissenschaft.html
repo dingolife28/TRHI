@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eisbaden im Wissenschafts-Check: Was Kältetherapie wirklich bringt | TRHI</title>
+  <meta name="description" content="Die bislang größte Übersichtsstudie zu Kaltwasser-Immersion (PLOS One, 2025, 3.177 Teilnehmer) zeigt: Der Stress-Effekt von Eisbädern tritt nicht sofort ein, sondern erst nach 12 Stunden. Und wer direkt nach dem Krafttraining ins kalte Wasser springt, bremst seinen Muskelaufbau aus." />
+  <meta name="keywords" content="Eisbaden, Kältetherapie, Cold Plunge, Kaltwasser-Immersion, PLOS One, Autophagie, Muskelaufbau, Entzündung, Stressreduktion, Regeneration" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --orange: #f4a261;
+      --orange-dark: #e76f51;
+      --text: #1a1a2e;
+      --text-light: #555;
+      --bg: #f8fdf9;
+      --white: #ffffff;
+      --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--green-pale);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-category {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 620px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 1.5rem;
+    }
+    .stat-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--orange); }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .article-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .article-card { padding: 1.5rem; }
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .article-card p {
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .article-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      border-left: 4px solid var(--green-dark);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .highlight strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .highlight p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--green-dark);
+    }
+    .highlight-orange {
+      background: linear-gradient(135deg, #fdebd0, #fad7a0);
+      border-left-color: var(--orange-dark);
+    }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    /* Praxistipps */
+    .praxis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .praxis-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--green-pale);
+      font-size: 0.97rem;
+    }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--green-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Tabelle */
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .food-table .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-high { background: #d8f3dc; color: var(--green-dark); }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #ffe5d9; color: #9d2c00; }
+
+    /* Wochenplan / Tagesplan */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .plan-day {
+      border: 2px solid var(--green-pale);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: #f8fdf9;
+    }
+    .plan-day-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 0.25rem;
+    }
+    .plan-day-title { font-weight: 700; color: var(--green-dark); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .plan-day-desc { font-size: 0.8rem; color: var(--text-light); }
+
+
+    /* Sources */
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    .disclaimer {
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .sidebar-card h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-dark);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .key-fact {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .key-fact-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      background: var(--green-light);
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+    .target-box {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+
+    /* Dosis-Balken */
+    .dose-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.8rem; }
+    .dose-label { width: 92px; flex-shrink:0; color: var(--text-light); }
+    .dose-track { flex:1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow:hidden; }
+    .dose-fill { height:100%; background: linear-gradient(90deg, var(--green-light), var(--green-dark)); border-radius:6px; }
+    .dose-val { width: 46px; flex-shrink:0; text-align:right; font-weight:700; color: var(--green-dark); }
+
+    /* ── QUIZ ── */
+    .quiz-section {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%);
+      padding: 4rem 1.5rem;
+      color: white;
+    }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .quiz-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .quiz-progress-bar-wrap {
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .quiz-progress-bar {
+      background: var(--orange);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-question-num {
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: white;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: rgba(82,183,136,0.25);
+      border-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .quiz-feedback .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+
+    .quiz-next-btn {
+      margin-top: 1.2rem;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 5px solid var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.83rem;
+    }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry {
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f17;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">🧊 Eisbaden im Check</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Regeneration &amp; Wissenschaft</span>
+    <h1>Eisbaden im <em>Wissenschafts-Check:</em><br>Was Kältetherapie 2025<br>wirklich bringt</h1>
+    <p class="hero-sub">Cold Plunges sind in jedem zweiten Fitnessstudio und auf jeder zweiten Wellness-Terrasse angekommen. Die bislang größte Übersichtsstudie zeigt: Der beruhigende Effekt setzt nicht sofort ein – sondern erst zwölf Stunden später. Und wer direkt nach dem Krafttraining ins kalte Becken springt, bremst seinen Muskelaufbau aus.</p>
+    <div class="hero-meta">
+      <span>📅 7. September 2026</span>
+      <span>🕑 ca. 7 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<!-- Stat Bar -->
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">3.177</div>
+      <div class="stat-label">Teilnehmer in der PLOS-One-Meta­analyse (2025)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">12<span>h</span></div>
+      <div class="stat-label">Zeitpunkt, ab dem Stress messbar sinkt – nicht sofort</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">10–15<span>°C</span></div>
+      <div class="stat-label">Empfohlene Wassertemperatur laut Studienlage</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">7<span> Tage</span></div>
+      <div class="stat-label">Bis zu messbar verbesserter Zellresilienz</div>
+    </div>
+  </div>
+</div>
+
+<!-- Article + Sidebar -->
+<div class="article-wrap">
+
+  <!-- Main Article -->
+  <article class="article-card">
+
+    <p>Ein Becken voller Eiswürfel auf Instagram, ein Nachbar, der morgens vor der Arbeit in die kalte Ostsee steigt, ein Cold-Plunge-Tank im örtlichen Fitnessstudio – Kältetherapie hat sich vom Extremsport-Ritual zum Mainstream-Wellness-Tool entwickelt. Die Versprechen reichen von weniger Stress über besseren Schlaf bis zu einem stärkeren Immunsystem. Im Januar 2025 hat ein Team um Tara Cain von der University of South Australia im Fachjournal <em>PLOS One</em> die bislang umfassendste Übersichtsarbeit zu diesem Thema veröffentlicht – mit einem Ergebnis, das deutlich nuancierter ausfällt als der Social-Media-Hype.</p>
+
+    <p>Die Forscherinnen und Forscher werteten elf randomisiert-kontrollierte Studien mit insgesamt 3.177 Teilnehmenden aus und prüften systematisch, was Kaltwasser-Immersion – definiert als Wasser von 15 °C oder kälter für mindestens 30 Sekunden bis mindestens Brusthöhe – tatsächlich mit Körper und Psyche macht.</p>
+
+    <h2>Der Stress-Effekt kommt später als gedacht</h2>
+
+    <p>Die vielleicht überraschendste Erkenntnis der Meta­analyse betrifft das Timing: Kaltwasser-Immersion senkte in den ausgewerteten Studien das Stressniveau signifikant – aber nicht unmittelbar nach dem Eintauchen, nicht nach einer Stunde, nicht nach 24 Stunden und auch nicht nach zwei Tagen. Der einzige Messzeitpunkt mit einem statistisch belastbaren Effekt lag bei zwölf Stunden nach der Exposition. Wer sich also ein sofortiges Gefühl von Ruhe erhofft, verwechselt womöglich den kurzfristigen Adrenalin- und Endorphin-Kick – das subjektive „Wachgefühl" direkt nach dem Bad – mit einer tatsächlichen physiologischen Stressreduktion, die sich erst Stunden später einstellt.</p>
+
+    <div class="highlight">
+      <strong>Kernbefund der Meta­analyse</strong>
+      <p>Kaltwasser-Immersion erhöhte Entzündungsmarker unmittelbar und eine Stunde nach der Anwendung messbar. Erst nach zwölf Stunden zeigte sich eine signifikante Stressreduktion. Eine Einzelstudie fand 29 % weniger krankheitsbedingte Fehltage – der Unterschied zur Kontrollgruppe blieb dabei jedoch statistisch nicht eindeutig.</p>
+    </div>
+
+    <p>Studienautorin Tara Cain ordnet den kurzfristigen Anstieg der Entzündungswerte so ein: Der Körper nimmt Kälte als Stressor wahr und aktiviert eine Immunantwort, ganz ähnlich wie Training zunächst kleine Muskelschäden verursacht, bevor daraus Kraftzuwachs entsteht. Über wiederholte Anwendung hinweg könnte sich die Gesamtentzündung im Körper reduzieren – weshalb die Methode trotz des anfänglichen Reizes bei Athletinnen und Athleten beliebt bleibt. Bewiesen ist dieser Langzeiteffekt bislang allerdings nicht zweifelsfrei; die Autoren fordern ausdrücklich mehr Forschung zu Langzeitwirkungen und Dosis-Wirkungs-Beziehungen.</p>
+
+    <h2>Was auf Zellebene tatsächlich passiert</h2>
+
+    <p>Während die PLOS-One-Analyse den Blick auf Psyche und Immunsystem richtet, hat ein Team um Kelli King und Glen Kenny von der University of Ottawa 2024/2025 untersucht, was Kälte in den Zellen selbst verändert. Zehn gesunde junge Männer tauchten sieben Tage in Folge jeweils eine Stunde lang in 14 °C kaltes Wasser ein. Ergebnis: Direkt nach den ersten, hochintensiven Kältereizen war die Autophagie – das zelluläre Recyclingsystem, das beschädigte Bestandteile abbaut – zunächst gestört. Über die einwöchige Akklimatisierung hinweg verbesserte sich diese Funktion jedoch deutlich, während gleichzeitig Marker für Zellschäden zurückgingen.</p>
+
+    <div class="highlight highlight-orange">
+      <strong>Was das bedeutet</strong>
+      <p>Regelmäßige, moderate Kälteexposition scheint die Fähigkeit der Zellen zu verbessern, mit Stress umzugehen – ein Mechanismus, der theoretisch zu besserer Langlebigkeit und Krankheitsresistenz beitragen könnte. Die Studie umfasste allerdings nur zehn junge Männer; ob sich der Effekt auf andere Gruppen übertragen lässt, ist noch offen.</p>
+    </div>
+
+    <h2>Die Kehrseite: Wenn Kälte den Muskelaufbau bremst</h2>
+
+    <p>Für alle, die Krafttraining betreiben, ist ein anderer Forschungsstrang relevanter – und wird in der Cold-Plunge-Werbung meist verschwiegen. Bereits 2019 zeigte eine Studie im <em>Journal of Applied Physiology</em>, dass Kaltwasser-Immersion direkt nach Krafttraining die anabole Signalübertragung und das Wachstum der Muskelfasern dämpft, während die reine Kraftzunahme davon kaum betroffen war. Ein systematisches Review mit Meta­analyse aus dem Jahr 2024 in der <em>European Journal of Sport Science</em>, das acht kontrollierte Studien zusammenfasst, bestätigt dieses Bild: Kälte direkt nach dem Training unterdrückt vermutlich Durchblutung, anabole Signalwege und die trainingsbedingte Entzündungsreaktion – und genau diese Prozesse braucht die Muskelproteinsynthese, um Wachstumsreize in tatsächliche Hypertrophie umzusetzen.</p>
+
+    <table class="food-table">
+      <thead>
+        <tr><th>Zeitpunkt der Kälteanwendung</th><th>Effekt auf Muskelaufbau</th><th>Effekt auf Maximalkraft</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Direkt nach Krafttraining (&lt; 1 h)</td><td><span class="badge badge-low">Gedämpft</span></td><td>Kaum beeinträchtigt</td></tr>
+        <tr><td>Mehrere Stunden nach dem Training</td><td><span class="badge badge-mid">Unklar / vermutlich gering</span></td><td>Kaum beeinträchtigt</td></tr>
+        <tr><td>An trainingsfreien Tagen</td><td><span class="badge badge-high">Kein bekannter Konflikt</span></td><td>Kein bekannter Konflikt</td></tr>
+        <tr><td>Zur Erholung nach Ausdauereinheiten</td><td><span class="badge badge-high">Nicht relevant</span></td><td>Möglicher Erholungsvorteil</td></tr>
+      </tbody>
+    </table>
+
+    <p>Wichtig für die Einordnung: Die Zielgröße Kraft blieb in den meisten Studien weitgehend unbeeinflusst – betroffen ist vor allem der Muskelfaserzuwachs. Wer primär auf maximale Kraftwerte trainiert, etwa im Kraftdreikampf, muss sich also weniger Sorgen machen als jemand, dessen Priorität sichtbarer Muskelaufbau ist.</p>
+
+    <h2>So nutzt du Kälte, ohne dir selbst im Weg zu stehen</h2>
+
+    <div class="plan-grid">
+      <div class="plan-day">
+        <div class="plan-day-name">Temperatur</div>
+        <div class="plan-day-title">10–15 °C</div>
+        <div class="plan-day-desc">Kälter ist laut aktueller Studienlage nicht nachweislich besser – nur unangenehmer.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Dauer</div>
+        <div class="plan-day-title">Bis zu 12 Min.</div>
+        <div class="plan-day-desc">Für erfahrene Anwender; Einsteiger beginnen mit 1–3 Minuten und steigern langsam.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Eintauchtiefe</div>
+        <div class="plan-day-title">Bis Halshöhe</div>
+        <div class="plan-day-desc">Kopf über Wasser lassen – vollständiges Untertauchen bringt keinen belegten Zusatznutzen.</div>
+      </div>
+    </div>
+
+    <h3>Fünf Praxisregeln für Kälteexposition</h3>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><div><strong>Trenne Kälte und Krafttraining zeitlich.</strong> Wer Muskelaufbau priorisiert, verschiebt Eisbäder auf trainingsfreie Tage oder mindestens mehrere Stunden nach dem Workout.</div></li>
+      <li><span class="praxis-icon">2</span><div><strong>Erwarte den Ruhe-Effekt nicht sofort.</strong> Laut Studienlage zeigt sich die stressreduzierende Wirkung erst rund zwölf Stunden später – nicht direkt nach dem Bad.</div></li>
+      <li><span class="praxis-icon">3</span><div><strong>Baue die Dauer langsam auf.</strong> Regelmäßige, moderate Exposition über mehrere Tage hinweg verbesserte in Studien die zelluläre Stressresistenz spürbar.</div></li>
+      <li><span class="praxis-icon">4</span><div><strong>Bleib bei 10–15 °C.</strong> Extremkälte ist nicht durch bessere Ergebnisse belegt, erhöht aber das Risiko für Kälteschock und Unterkühlung.</div></li>
+      <li><span class="praxis-icon">5</span><div><strong>Beobachte deine eigene Reaktion.</strong> Menschen mit Herz-Kreislauf-Vorerkrankungen sollten Kälteexposition nur nach ärztlicher Rücksprache beginnen.</div></li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Das Fazit in einem Satz</strong>
+      <p>Eisbaden ist kein Wundermittel und kein Placebo, sondern ein Werkzeug mit echtem, aber zeitversetztem Nutzen – das seine Wirkung nur entfaltet, wenn Timing und Trainingsziel zusammenpassen.</p>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Alle Inhalte dieses Artikels dienen ausschließlich der allgemeinen Information und ersetzen keine individuelle medizinische Beratung. Kälteexposition kann bei Herz-Kreislauf-Erkrankungen, Bluthochdruck oder in der Schwangerschaft riskant sein – sprich vor dem Einstieg mit einer Ärztin oder einem Arzt.
+    </div>
+
+    <!-- Sources -->
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0317615" target="_blank" rel="noopener">Cain, T., Brinsley, J., Bennett, H., Nelson, M., Maher, C., Singh, B.: Effects of cold-water immersion on health and wellbeing: A systematic review and meta-analysis. PLOS ONE (2025), doi: 10.1371/journal.pone.0317615</a></li>
+        <li><a href="https://www.medicalnewstoday.com/articles/benefits-of-cold-plunges-sleep-stress-may-be-short-lived-review-finds" target="_blank" rel="noopener">Medical News Today: Benefits of cold plunges may be short-lived, review finds (Februar 2025)</a></li>
+        <li><a href="https://www.sciencedaily.com/releases/2025/03/250328173516.htm" target="_blank" rel="noopener">University of Ottawa / ScienceDaily: Cold plunges actually change your cells – King, McCormick, Kenny, Advanced Biology (2024)</a></li>
+        <li><a href="https://journals.physiology.org/doi/full/10.1152/japplphysiol.00127.2019" target="_blank" rel="noopener">Fyfe, J.J. et al.: Cold water immersion attenuates anabolic signaling and skeletal muscle fiber hypertrophy, but not strength gain. Journal of Applied Physiology (2019)</a></li>
+        <li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/ejsc.12074" target="_blank" rel="noopener">Piñero, A. et al.: Throwing cold water on muscle growth: A systematic review with meta-analysis of post-exercise cold water immersion effects on hypertrophy. European Journal of Sport Science (2024)</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>3.177 Teilnehmer, 11 Studien in der PLOS-One-Meta­analyse (2025)</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Stressreduktion signifikant erst nach 12 Stunden – nicht sofort</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Entzündungsmarker steigen unmittelbar und nach 1 h zunächst an</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>7 Tage Kälteakklimatisierung verbessern Zellresilienz (Uni Ottawa)</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Direkt nach Krafttraining: gedämpfter Muskelfaserzuwachs, Kraft bleibt meist unberührt</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 Timing-Konflikt mit Krafttraining</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Geschätzte Beeinträchtigung des Muskelaufbaus je nach Zeitpunkt:</p>
+      <div class="dose-row">
+        <span class="dose-label">Direkt danach</span>
+        <span class="dose-track"><span class="dose-fill" style="width:85%"></span></span>
+        <span class="dose-val">Hoch</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">Stunden später</span>
+        <span class="dose-track"><span class="dose-fill" style="width:35%"></span></span>
+        <span class="dose-val">Gering</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">Trainingsfrei</span>
+        <span class="dose-track"><span class="dose-fill" style="width:5%"></span></span>
+        <span class="dose-val">Kaum</span>
+      </div>
+      <div class="target-box">
+        <div class="target-val">10–15°C</div>
+        <div class="target-label">Empfohlener Temperaturbereich</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über Kältetherapie, Zellresilienz und den richtigen Zeitpunkt für dein Training in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:background 0.2s;"
+         onmouseover="this.style.background='#40916c'" onmouseout="this.style.background='#2d6a4f'">
+        Jetzt Quiz starten →
+      </a>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Quiz Section -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>🧊 Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu Eisbaden, Kältetherapie und Regeneration</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  // ─── QUIZ DATA ───────────────────────────────────────────────────
+  const questions = [
+    {
+      q: "Wie viele Teilnehmende wertete die PLOS-One-Meta­analyse von 2025 zu Kaltwasser-Immersion aus?",
+      options: [
+        "Etwa 300 Teilnehmende aus 3 Studien",
+        "3.177 Teilnehmende aus 11 Studien",
+        "Über 20.000 Teilnehmende aus 50 Studien",
+        "Nur eine einzelne Fallstudie"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "Die Übersichtsarbeit von Cain, Brinsley und Kollegen wertete 11 randomisiert-kontrollierte Studien mit insgesamt 3.177 Teilnehmenden aus – die bislang umfassendste Analyse zu diesem Thema."
+      }
+    },
+    {
+      q: "Zu welchem Zeitpunkt zeigte sich in der Meta­analyse eine signifikante Stressreduktion durch Kaltwasser-Immersion?",
+      options: [
+        "Unmittelbar nach dem Eintauchen",
+        "Nach einer Stunde",
+        "Nach zwölf Stunden",
+        "Erst nach zwei Wochen"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Genau!",
+        wrong: "❌ Das trifft es nicht.",
+        body: "Signifikant reduzierten Stress fanden die Forscher erst zwölf Stunden nach der Kälteexposition – nicht sofort, nicht nach einer Stunde und auch nicht nach 24 Stunden oder zwei Tagen."
+      }
+    },
+    {
+      q: "Was passiert laut Studien mit dem Muskelaufbau, wenn direkt nach Krafttraining ein Eisbad folgt?",
+      options: [
+        "Der Muskelfaserzuwachs wird gedämpft, die Maximalkraft bleibt meist unbeeinträchtigt",
+        "Sowohl Muskelaufbau als auch Kraft verbessern sich deutlich",
+        "Es gibt keinerlei nachweisbaren Effekt auf irgendetwas",
+        "Nur die Kraft leidet, der Muskelaufbau bleibt unberührt"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Das ist nicht der belegte Zusammenhang.",
+        body: "Studien wie die von Fyfe et al. (2019) und die Meta­analyse von Piñero et al. (2024) zeigen: Kälte direkt nach dem Krafttraining dämpft das Wachstum der Muskelfasern, beeinträchtigt die reine Kraftzunahme aber meist kaum."
+      }
+    },
+    {
+      q: "Welche Wassertemperatur gilt laut aktueller Studienlage als sinnvoller Bereich für Kälteexposition?",
+      options: [
+        "0 °C, je kälter desto besser",
+        "10–15 °C",
+        "20–25 °C",
+        "Temperatur spielt keine Rolle"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Gut erkannt!",
+        wrong: "❌ Nicht ganz.",
+        body: "Experten und die zugrunde liegenden Studien nennen 10–15 °C als sinnvollen Bereich. Kälter als das ist nicht nachweislich wirksamer, erhöht aber das Risiko für Kälteschock."
+      }
+    },
+    {
+      q: "Was verbesserte sich laut der Ottawa-Studie nach sieben Tagen wiederholter Kälteexposition auf Zellebene?",
+      options: [
+        "Die Anzahl der roten Blutkörperchen verdoppelte sich",
+        "Die Autophagie (zelluläres Recyclingsystem) und die Zellresilienz",
+        "Die Muskelmasse nahm sichtbar zu",
+        "Der Blutzuckerspiegel sank dauerhaft um 50 %"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Genau richtig!",
+        wrong: "❌ Das passt nicht zur Studie.",
+        body: "Nach sieben Tagen täglicher Kälteexposition verbesserte sich bei den Teilnehmern die Autophagie deutlich, während Marker für Zellschäden zurückgingen – ein Hinweis auf bessere zelluläre Stressresistenz."
+      }
+    }
+  ];
+
+  // ─── QUIZ STATE ────────────────────────────────────────────────
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    const resultEl = document.getElementById('quiz-result');
+    resultEl.style.display = 'block';
+
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Kälte-Experte!';
+      subtitle = 'Perfekt. Du kennst die Studienlage zu Eisbaden und weißt, wann Kälte hilft – und wann sie deinem Training im Weg steht.';
+      badges = ['🎯 100 % korrekt', '🧊 Regenerationsprofi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem – scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b =>
+      `<span class="result-badge">${b}</span>`
+    ).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI Eisbaden-Quiz erreicht! 🧊 Wusstest du, dass der Stress-Effekt von Kaltwasser-Immersion laut Studien erst nach 12 Stunden einsetzt? Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Eisbaden im Wissenschafts-Check – TRHI Quiz', text, url: window.location.href });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        alert('Link in die Zwischenablage kopiert! 📋');
+      });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

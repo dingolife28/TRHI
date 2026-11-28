@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schritte oder Tempo? Was 64.743 Menschen über Gehen und Lebenserwartung zeigen | TRHI</title>
+  <meta name="description" content="10.000 Schritte sind eine Marketingzahl. Neue Daten der UK Biobank (BJSM 2026) und eine Lancet-Meta-Analyse (2025) zeigen: 7.000 Schritte senken die Sterblichkeit um 47 %, und ein zügiges Tempo gleicht wenige Schritte teilweise aus." />
+  <meta name="keywords" content="Schritte pro Tag, 10000 Schritte, Gehtempo, Schrittfrequenz, Lebenserwartung, Bewegung, Prävention, UK Biobank" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --orange: #f4a261;
+      --orange-dark: #e76f51;
+      --text: #1a1a2e;
+      --text-light: #555;
+      --bg: #f8fdf9;
+      --white: #ffffff;
+      --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--green-pale);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-category {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 620px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 1.5rem;
+    }
+    .stat-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--orange); }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .article-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .article-card { padding: 1.5rem; }
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .article-card p {
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .article-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      border-left: 4px solid var(--green-dark);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .highlight strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .highlight p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--green-dark);
+    }
+    .highlight-orange {
+      background: linear-gradient(135deg, #fdebd0, #fad7a0);
+      border-left-color: var(--orange-dark);
+    }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    /* Praxistipps */
+    .praxis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .praxis-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--green-pale);
+      font-size: 0.97rem;
+    }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--green-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Tabelle */
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .food-table .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-high { background: #d8f3dc; color: var(--green-dark); }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #ffe5d9; color: #9d2c00; }
+
+    /* Wochenplan / Tagesplan */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .plan-day {
+      border: 2px solid var(--green-pale);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: #f8fdf9;
+    }
+    .plan-day-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 0.25rem;
+    }
+    .plan-day-title { font-weight: 700; color: var(--green-dark); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .plan-day-desc { font-size: 0.8rem; color: var(--text-light); }
+
+
+    /* Sources */
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    .disclaimer {
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .sidebar-card h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-dark);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .key-fact {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .key-fact-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      background: var(--green-light);
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+    .target-box {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+
+    /* Dosis-Balken */
+    .dose-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.8rem; }
+    .dose-label { width: 110px; flex-shrink:0; color: var(--text-light); }
+    .dose-track { flex:1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow:hidden; }
+    .dose-fill { height:100%; background: linear-gradient(90deg, var(--green-light), var(--green-dark)); border-radius:6px; }
+    .dose-val { width: 60px; flex-shrink:0; text-align:right; font-weight:700; color: var(--green-dark); }
+
+    /* ── QUIZ ── */
+    .quiz-section {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%);
+      padding: 4rem 1.5rem;
+      color: white;
+    }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .quiz-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .quiz-progress-bar-wrap {
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .quiz-progress-bar {
+      background: var(--orange);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-question-num {
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: white;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: rgba(82,183,136,0.25);
+      border-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .quiz-feedback .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+
+    .quiz-next-btn {
+      margin-top: 1.2rem;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 5px solid var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.83rem;
+    }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry {
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f17;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">🚶 Schritte im Check</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Bewegung &amp; Langlebigkeit</span>
+    <h1>Schritte zählen oder <em>Tempo machen</em>?<br>Was 64.743 Menschen über den Weg zu mehr Lebensjahren verraten</h1>
+    <p class="hero-sub">Die 10.000-Schritte-Regel stammt aus einer Werbekampagne für einen japanischen Schrittzähler, nicht aus der Medizin. Eine neue Auswertung der UK Biobank im British Journal of Sports Medicine zeigt jetzt, dass beim Gehen nicht nur die Menge zählt, sondern auch die Geschwindigkeit der aktivsten halben Stunde.</p>
+    <div class="hero-meta">
+      <span>📅 4. Oktober 2026</span>
+      <span>🕑 ca. 6 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">64.743</div>
+      <div class="stat-label">UK-Biobank-Teilnehmende in der Sterblichkeitsanalyse (Ø 61 Jahre)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">80<span>+</span></div>
+      <div class="stat-label">Schritte pro Minute in der aktivsten halben Stunde reichten, um wenige Tagesschritte auszugleichen</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">47<span> %</span></div>
+      <div class="stat-label">geringere Gesamtsterblichkeit bei 7.000 Schritten (Meta-Analyse, Lancet Public Health 2025)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">7.500–10.000</div>
+      <div class="stat-label">Tagesschritte mit dem niedrigsten Sterberisiko, unabhängig vom Tempo</div>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+
+  <article class="article-card">
+
+    <p>10.000 Schritte am Tag: Diese Zahl steht auf unzähligen Fitnessarmbändern, doch sie geht auf den Markennamen „Manpo-kei“ zurück, einen japanischen Schrittzähler aus den 1960er-Jahren. Wissenschaftlich belegt war sie nie. Inzwischen liefert die Forschung bessere Antworten, und die jüngste kommt aus der Sportmedizin: Wer wenig Zeit hat, kann mit etwas mehr Tempo offenbar ausgleichen, was ihm an Schritten fehlt.</p>
+
+    <h2>Was die Daten zur Schrittzahl sagen: 7.000 reichen weit</h2>
+
+    <p>Eine im Juli 2025 in <em>The Lancet Public Health</em> erschienene Meta-Analyse wertete 57 Studien mit mehr als 160.000 Erwachsenen aus, 31 davon gingen in die Dosis-Wirkungs-Analysen ein. Verglichen mit rund 2.000 Schritten am Tag waren 7.000 Schritte mit einer um 47 % geringeren Gesamtsterblichkeit verbunden. Das Risiko für Herz-Kreislauf-Erkrankungen lag 25 % niedriger, für Demenz 38 %, für Depression 22 %, für Stürze 28 % und für Typ-2-Diabetes 14 %. Bei Krebs fiel der Unterschied mit 6 % klein aus.</p>
+
+    <div class="highlight">
+      <strong>Kernbefund</strong>
+      <p>Der größte Gewinn liegt am unteren Ende: Schon etwa 4.000 Schritte täglich waren mit besseren Ergebnissen verbunden als etwa 2.000. Die Kurve flacht oberhalb von 7.000 Schritten ab. Für die meisten Menschen ist 10.000 also ein nettes Ziel, aber keine Schwelle.</p>
+    </div>
+
+    <p>Die Autorinnen und Autoren weisen selbst darauf hin, dass die Evidenz bei Krebs und Demenz auf wenigen Studien beruht. Die Zahlen sind außerdem Assoziationen aus Beobachtungsstudien. Wer ohnehin gesünder ist, läuft vielleicht mehr, nicht nur umgekehrt.</p>
+
+    <h2>Die neue BJSM-Studie: Tempo gegen Menge</h2>
+
+    <p>Die Frage, die bisher offen blieb: Zählt nur die Summe der Schritte, oder auch, wie schnell man geht? Ein Forschungsteam wertete dafür Beschleunigungsmesser-Daten der UK Biobank aus, die zwischen 2013 und 2015 am Handgelenk getragen wurden. Für die Analyse der Gesamtsterblichkeit standen 64.743 Personen zur Verfügung (Durchschnittsalter 61 Jahre, 58 % Frauen), für die kardiovaskuläre Sterblichkeit 70.075. Bis November 2022 gab es 1.697 Todesfälle jeder Ursache und 502 durch Herz-Kreislauf-Erkrankungen.</p>
+
+    <p>Als Tempomaß diente die „Peak-30-Kadenz“, also die Schrittfrequenz in den 30 aktivsten Minuten des Tages, nicht am Stück, sondern aufsummiert. Das Ergebnis: Wer in dieser Zeit mindestens 80 Schritte pro Minute erreichte, hatte mit unter 5.000 Tagesschritten ein ähnlich niedriges Sterberisiko wie Menschen mit nur 60 Schritten pro Minute, die aber 5.000 bis 7.500 Schritte sammelten.</p>
+
+    <table class="food-table">
+      <thead>
+        <tr><th>Tagesschritte</th><th>Peak-30-Tempo</th><th>Befund</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>unter 5.000</td><td>unter 60 Schritte/min</td><td><span class="badge badge-low">höchstes Risiko</span></td></tr>
+        <tr><td>unter 5.000</td><td>80+ Schritte/min</td><td><span class="badge badge-mid">ähnlich wie 60/min bei 5.000–7.500</span></td></tr>
+        <tr><td>5.000–7.500</td><td>60 Schritte/min</td><td><span class="badge badge-mid">deutlich besser</span></td></tr>
+        <tr><td>7.500–10.000</td><td>beliebig</td><td><span class="badge badge-high">niedrigstes Risiko</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight highlight-orange">
+      <strong>Einordnung</strong>
+      <p>Die Studie ist beobachtend und kann keine Ursache belegen. Wer schneller geht, ist im Schnitt auch fitter. Als Faustregel taugt der Befund trotzdem: Bei knapper Zeit ist ein zügiger Block sinnvoller als gar keiner. Mit 7.500 bis 10.000 Schritten war das Risiko aber unabhängig vom Tempo am niedrigsten.</p>
+    </div>
+
+    <h2>Warum Tempo mehr Wirkung pro Schritt hat</h2>
+
+    <p>Schnelleres Gehen fordert Herz und Kreislauf stärker. Der Puls steigt, die Atmung vertieft sich, und genau dieser Reiz verbessert die Ausdauerleistung (VO2max), die in einem früheren TRHI-Beitrag als einer der stärksten Prädiktoren für Lebenserwartung vorkam. Ein langsamer Spaziergang hält dich in Bewegung, setzt aber kaum einen Trainingsreiz. Dazu kommt ein praktischer Punkt: Eine halbe Stunde zügiges Gehen ist leichter in einen vollen Alltag einzubauen als zwei Stunden Spazieren.</p>
+
+    <h2>So setzt du es um</h2>
+
+    <div class="plan-grid">
+      <div class="plan-day">
+        <div class="plan-day-name">Basis</div>
+        <div class="plan-day-title">5.000–7.500 Schritte</div>
+        <div class="plan-day-desc">Ein realistisches Alltagsziel mit großem Gesundheitsgewinn gegenüber Bewegungsmangel.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Tempo-Block</div>
+        <div class="plan-day-title">30 Min. zügig</div>
+        <div class="plan-day-desc">Gesplittet in 3 × 10 Minuten möglich, so wie die Peak-30-Messung auch aufsummiert.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Zielmarke</div>
+        <div class="plan-day-title">80+ Schritte/min</div>
+        <div class="plan-day-desc">Du solltest dich dabei noch unterhalten können, aber nicht mehr singen.</div>
+      </div>
+    </div>
+
+    <h3>Fünf Praxistipps</h3>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><div><strong>Miss deine Ausgangslage eine Woche lang.</strong> Dein Smartphone oder Tracker zeigt den Schnitt. Erst dann weißt du, ob du bei 3.000 oder 8.000 Schritten startest.</div></li>
+      <li><span class="praxis-icon">2</span><div><strong>Erhöhe den Schnitt in Schritten von 1.000.</strong> Der Nutzen ist am Anfang am größten, ein Plus von 1.000 Schritten über zwei Wochen ist machbarer als ein Sprung auf 10.000.</div></li>
+      <li><span class="praxis-icon">3</span><div><strong>Lege drei Tempo-Fenster fest.</strong> Zum Beispiel der Weg zur Bahn, die Mittagsrunde und der Gang zum Supermarkt, je zehn Minuten in flottem Tempo.</div></li>
+      <li><span class="praxis-icon">4</span><div><strong>Zähle Schritte pro Minute statt Kilometer.</strong> Mit einem Metronom oder einer Playlist mit etwa 100 bpm bekommst du ein Gefühl für 80 bis 100 Schritte pro Minute.</div></li>
+      <li><span class="praxis-icon">5</span><div><strong>Nimm Treppen und Hügel mit.</strong> Steigung erhöht die Intensität, ohne dass du schneller laufen musst, das hilft besonders bei Gelenkproblemen.</div></li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Das Fazit in einem Satz</strong>
+      <p>Die Schrittzahl bleibt der wichtigste Hebel, vor allem zwischen 2.000 und 7.000 Schritten, aber wer nur wenig Zeit hat, holt mit 30 zügigen Minuten pro Tag überproportional viel heraus.</p>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Alle Inhalte dieses Artikels dienen ausschließlich der allgemeinen Information und ersetzen keine individuelle medizinische Beratung. Bei Herz-Kreislauf-Erkrankungen, Gelenkbeschwerden, Schwangerschaft oder wenn du lange inaktiv warst, sprich vor einer deutlichen Steigerung deiner Aktivität mit einer Ärztin oder einem Arzt.
+    </div>
+
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://doi.org/10.1136/bjsports-2025-111173" target="_blank" rel="noopener">Studie zu Tagesschritten und Schrittfrequenz (Peak-30-Kadenz) und Sterblichkeit, UK Biobank. Br J Sports Med (2026), doi: 10.1136/bjsports-2025-111173</a></li>
+        <li><a href="https://bmjgroup.com/different-daily-step-count-and-stepping-pace-combos-may-all-lower-risk-of-early-death/" target="_blank" rel="noopener">BMJ Group: Different daily step count and stepping pace combos may all lower risk of early death (Pressemitteilung, 2026)</a></li>
+        <li><a href="https://www.thelancet.com/journals/lanpub/article/PIIS2468-2667(25)00164-1/fulltext" target="_blank" rel="noopener">Daily steps and health outcomes in adults: a systematic review and dose-response meta-analysis. Lancet Public Health (2025)</a></li>
+        <li><a href="https://www.eurekalert.org/news-releases/1092050" target="_blank" rel="noopener">The Lancet Public Health: Aiming for 7,000 daily steps can reduce risk of chronic diseases, cognitive decline, and death – EurekAlert! (2025)</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>10.000 Schritte stammen aus einer Marketing-Kampagne, nicht aus der Medizin</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>7.000 Schritte: 47 % geringere Gesamtsterblichkeit gegenüber ca. 2.000 (Lancet Public Health 2025)</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>80+ Schritte/min in den aktivsten 30 Minuten glichen unter 5.000 Tagesschritte teilweise aus (BJSM 2026)</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Niedrigstes Risiko bei 7.500–10.000 Schritten, unabhängig vom Tempo</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Beobachtungsdaten: Zusammenhänge, kein Kausalbeweis</div></div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 Risikoreduktion bei 7.000 Schritten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Gegenüber ca. 2.000 Schritten am Tag:</p>
+      <div class="dose-row"><span class="dose-label">Sterblichkeit</span><span class="dose-track"><span class="dose-fill" style="width:47%"></span></span><span class="dose-val">−47 %</span></div>
+      <div class="dose-row"><span class="dose-label">Demenz</span><span class="dose-track"><span class="dose-fill" style="width:38%"></span></span><span class="dose-val">−38 %</span></div>
+      <div class="dose-row"><span class="dose-label">Stürze</span><span class="dose-track"><span class="dose-fill" style="width:28%"></span></span><span class="dose-val">−28 %</span></div>
+      <div class="dose-row"><span class="dose-label">Herz-Kreislauf</span><span class="dose-track"><span class="dose-fill" style="width:25%"></span></span><span class="dose-val">−25 %</span></div>
+      <div class="dose-row"><span class="dose-label">Depression</span><span class="dose-track"><span class="dose-fill" style="width:22%"></span></span><span class="dose-val">−22 %</span></div>
+      <div class="target-box">
+        <div class="target-val">30 Min.</div>
+        <div class="target-label">zügig gehen, ab ca. 80 Schritten/min</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über Schrittzahl, Gehtempo und Lebenserwartung in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:background 0.2s;"
+         onmouseover="this.style.background='#40916c'" onmouseout="this.style.background='#2d6a4f'">
+        Jetzt Quiz starten →
+      </a>
+    </div>
+
+  </aside>
+</div>
+
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>🚶 Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu Schrittzahl, Gehtempo und Sterberisiko</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Woher stammt die populäre 10.000-Schritte-Regel?",
+      options: [
+        "Aus einer großen Langzeitstudie der WHO",
+        "Aus einer Marketingkampagne für einen japanischen Schrittzähler",
+        "Aus einer Leitlinie der Herzgesellschaft",
+        "Aus einer Meta-Analyse im Lancet"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "Die Zahl geht auf den Namen „Manpo-kei“ (10.000-Schritte-Messgerät) aus den 1960er-Jahren zurück, also auf Marketing und nicht auf Medizin."
+      }
+    },
+    {
+      q: "Um wie viel Prozent war die Gesamtsterblichkeit bei 7.000 Schritten laut Lancet-Meta-Analyse (2025) niedriger als bei etwa 2.000 Schritten?",
+      options: [
+        "Um 5 %",
+        "Um 15 %",
+        "Um 47 %",
+        "Um 90 %"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Genau!",
+        wrong: "❌ Das trifft es nicht.",
+        body: "Die Meta-Analyse mit über 160.000 Erwachsenen fand bei 7.000 Schritten eine um 47 % geringere Gesamtsterblichkeit. Das sind Zusammenhänge aus Beobachtungsstudien."
+      }
+    },
+    {
+      q: "Was misst die „Peak-30-Kadenz“ in der BJSM-Studie?",
+      options: [
+        "Die Zahl der Schritte in den ersten 30 Minuten des Tages",
+        "Die durchschnittliche Herzfrequenz beim Gehen",
+        "Die Schrittfrequenz in den 30 aktivsten Minuten des Tages",
+        "Die Schrittlänge bei 30 Jahre alten Teilnehmenden"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Das war es nicht.",
+        body: "Die Peak-30-Kadenz beschreibt die Schritte pro Minute in den 30 aktivsten Minuten eines Tages, aufsummiert und nicht zwingend am Stück."
+      }
+    },
+    {
+      q: "Welche Kombination lieferte laut BJSM-Studie ein ähnlich niedriges Sterberisiko wie 60 Schritte/min bei 5.000–7.500 Tagesschritten?",
+      options: [
+        "Über 80 Schritte/min bei weniger als 5.000 Tagesschritten",
+        "Unter 40 Schritte/min bei 2.000 Tagesschritten",
+        "Gar keine Schritte, aber viel Sitzen",
+        "Nur Joggen am Wochenende"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "✅ Gut erkannt!",
+        wrong: "❌ Nicht ganz.",
+        body: "Wer in den aktivsten 30 Minuten mindestens 80 Schritte pro Minute erreichte, hatte mit unter 5.000 Schritten ein ähnliches Risiko wie Menschen mit 60 Schritten/min und 5.000–7.500 Schritten."
+      }
+    },
+    {
+      q: "In welchem Schrittbereich war das Sterberisiko in der BJSM-Studie unabhängig vom Tempo am niedrigsten?",
+      options: [
+        "0–5.000 Schritte",
+        "5.000–7.500 Schritte",
+        "7.500–10.000 Schritte",
+        "Über 20.000 Schritte"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Genau richtig!",
+        wrong: "❌ Das ist nicht der Befund.",
+        body: "Bei 7.500 bis 10.000 Tagesschritten war das Risiko am niedrigsten, egal wie schnell gegangen wurde."
+      }
+    }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    document.getElementById('quiz-result').style.display = 'block';
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Schritt-Profi!';
+      subtitle = 'Perfekt. Du kennst die Studienlage zu Schrittzahl und Gehtempo und weißt, worauf es ankommt.';
+      badges = ['🎯 100 % korrekt', '🚶 Bewegungs-Profi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem, scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b => `<span class="result-badge">${b}</span>`).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI Schritte-Quiz erreicht! 🚶 Wusstest du, dass 10.000 Schritte eine Marketingzahl sind? Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Schritte & Gehtempo – TRHI Quiz', text, url: window.location.href });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        alert('Link in die Zwischenablage kopiert! 📋');
+      });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

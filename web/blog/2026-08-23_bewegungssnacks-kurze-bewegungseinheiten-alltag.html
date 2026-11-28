@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bewegungssnacks: Wie 60 Sekunden Bewegung mehrmals täglich dein Sterberisiko senken | TRHI</title>
+  <meta name="description" content="Ein Drittel der Erwachsenen weltweit schafft die Bewegungsrichtlinien nicht. Neue Studien zeigen: Schon 1–5 Minuten Bewegung, mehrmals über den Tag verteilt, senken Herz-Tod-Risiko um bis zu 39 % und Blutzuckerspitzen um 12 %. So funktionieren Bewegungssnacks." />
+  <meta name="keywords" content="Bewegungssnacks, Exercise Snacks, VILPA, Treppensteigen, Blutzucker, Herzgesundheit, Mikro-Training, Bewegungsmangel, British Journal of Sports Medicine, kurze Trainingseinheiten" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --orange: #f4a261;
+      --orange-dark: #e76f51;
+      --text: #1a1a2e;
+      --text-light: #555;
+      --bg: #f8fdf9;
+      --white: #ffffff;
+      --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--green-pale);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-category {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 620px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 1.5rem;
+    }
+    .stat-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--orange); }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .article-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .article-card { padding: 1.5rem; }
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .article-card p {
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .article-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      border-left: 4px solid var(--green-dark);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .highlight strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .highlight p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--green-dark);
+    }
+    .highlight-orange {
+      background: linear-gradient(135deg, #fdebd0, #fad7a0);
+      border-left-color: var(--orange-dark);
+    }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    /* Praxistipps */
+    .praxis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .praxis-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--green-pale);
+      font-size: 0.97rem;
+    }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--green-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Tabelle */
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .food-table .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-high { background: #d8f3dc; color: var(--green-dark); }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #ffe5d9; color: #9d2c00; }
+
+    /* Wochenplan / Tagesplan */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .plan-day {
+      border: 2px solid var(--green-pale);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: #f8fdf9;
+    }
+    .plan-day-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 0.25rem;
+    }
+    .plan-day-title { font-weight: 700; color: var(--green-dark); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .plan-day-desc { font-size: 0.8rem; color: var(--text-light); }
+
+
+    /* Sources */
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    .disclaimer {
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .sidebar-card h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-dark);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .key-fact {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .key-fact-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      background: var(--green-light);
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+    .target-box {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+
+    /* Dosis-Balken */
+    .dose-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.8rem; }
+    .dose-label { width: 92px; flex-shrink:0; color: var(--text-light); }
+    .dose-track { flex:1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow:hidden; }
+    .dose-fill { height:100%; background: linear-gradient(90deg, var(--green-light), var(--green-dark)); border-radius:6px; }
+    .dose-val { width: 46px; flex-shrink:0; text-align:right; font-weight:700; color: var(--green-dark); }
+
+    /* ── QUIZ ── */
+    .quiz-section {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%);
+      padding: 4rem 1.5rem;
+      color: white;
+    }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .quiz-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .quiz-progress-bar-wrap {
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .quiz-progress-bar {
+      background: var(--orange);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-question-num {
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: white;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: rgba(82,183,136,0.25);
+      border-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .quiz-feedback .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+
+    .quiz-next-btn {
+      margin-top: 1.2rem;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 5px solid var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.83rem;
+    }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry {
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f17;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">⚡ Bewegungssnacks</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Sportwissenschaft &amp; Alltag</span>
+    <h1>Bewegungs<em>snacks</em>:<br>Wie 60 Sekunden mehrmals<br>täglich dein Herz schützen</h1>
+    <p class="hero-sub">Ein Drittel aller Erwachsenen weltweit erreicht die Bewegungsrichtlinien nicht – nicht aus Faulheit, sondern aus Zeitmangel. Neue Studien zeigen: Ein paar Minuten Treppensteigen oder Kniebeugen, über den Tag verteilt, wirken messbar auf Herz, Stoffwechsel und Blutzucker.</p>
+    <div class="hero-meta">
+      <span>📅 23. August 2026</span>
+      <span>🕑 ca. 7 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<!-- Stat Bar -->
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number"><span>≤</span>5</div>
+      <div class="stat-label">Minuten pro Bewegungssnack</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">33<span>%</span></div>
+      <div class="stat-label">Erwachsene ohne genug Bewegung</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><span>–</span>39<span>%</span></div>
+      <div class="stat-label">Herz-Tod-Risiko bei Treppensteigern</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><span>–</span>12<span>%</span></div>
+      <div class="stat-label">Blutzucker nach dem Essen</div>
+    </div>
+  </div>
+</div>
+
+<!-- Article + Sidebar -->
+<div class="article-wrap">
+
+  <!-- Main Article -->
+  <article class="article-card">
+
+    <p>Vier Treppenabsätze hoch, ein paar Kniebeugen an der Kaffeemaschine, eine Minute zügiges Gehen zur Bushaltestelle. Klingt nach zu wenig, um etwas zu bewirken. Genau das ist der Denkfehler, den die Sportwissenschaft in den letzten Jahren systematisch widerlegt hat. Unter dem Begriff „Exercise Snacks" – Bewegungssnacks – untersuchen Forschungsteams inzwischen gezielt, was passiert, wenn man Bewegung nicht als 45-minütigen Termin behandelt, sondern in kleinen, über den Tag verteilten Portionen serviert.</p>
+
+    <p>Der Hintergrund ist ein hartnäckiges Problem: Weltweit erreicht laut aktuellen Übersichtsarbeiten etwa ein Drittel der Erwachsenen und rund 80 % der Jugendlichen die von der WHO empfohlenen 150–300 Minuten moderater oder 75–150 Minuten intensiver Bewegung pro Woche nicht. Der meistgenannte Grund ist nicht Unlust, sondern wahrgenommener Zeitmangel. Bewegungssnacks setzen genau dort an.</p>
+
+    <h2>Was Bewegungssnacks wissenschaftlich genau sind</h2>
+
+    <p>Im Oktober 2025 veröffentlichte ein Forschungsteam im <em>British Journal of Sports Medicine</em> die bislang umfassendste Zusammenfassung zu diesem Thema: eine systematische Übersichtsarbeit mit Metaanalyse von 11 kontrollierten Studien aus Australien, Kanada, China und Großbritannien mit insgesamt 414 zuvor inaktiven Erwachsenen, zu 69 % Frauen. Definiert wurden Bewegungssnacks darin als Einheiten mit moderater bis hoher Intensität von maximal fünf Minuten – ohne Auf- und Abwärmphase –, mindestens zweimal täglich, an drei bis sieben Tagen die Woche, über vier bis zwölf Wochen hinweg.</p>
+
+    <p>Bei jüngeren und mittelalten Teilnehmenden bestand das Programm überwiegend aus Treppensteigen, bei älteren aus Bein-Kräftigungsübungen und Tai Chi. Das Ergebnis: Die kardiorespiratorische Fitness verbesserte sich mit mittlerer Evidenzsicherheit signifikant. Kein messbarer Effekt zeigte sich dagegen auf Beinkraft, Körperzusammensetzung, Blutdruck oder Blutfette – die Studienlage dafür ist schlicht noch zu dünn, nicht widerlegt.</p>
+
+    <div class="highlight">
+      <strong>Kernbefund</strong>
+      <p>Die Teilnahmequote lag bei 91 %, die Programmtreue bei 83 % – deutlich höher als bei klassischen 30- bis 45-minütigen Trainingseinheiten. Genau diese Alltagstauglichkeit halten die Autoren für den eigentlichen Wert von Bewegungssnacks: Sie überwinden die Barrieren „keine Zeit" und „keine Motivation", die strukturiertes Training am häufigsten scheitern lassen.</p>
+    </div>
+
+    <h2>Herz, Krebsrisiko und die Kraft der Alltagsbewegung</h2>
+
+    <p>Noch deutlicher wird der Effekt bei sogenannter VILPA – Vigorous Intermittent Lifestyle Physical Activity, also kurze, intensive Bewegungsschübe, die schon im Alltag entstehen: eine Treppe im Eiltempo, ein Sprint zur Straßenbahn. Der Epidemiologe Emmanuel Stamatakis und sein Team werteten dafür UK-Biobank-Daten von tausenden Erwachsenen aus, die nie strukturiert Sport trieben, aber Bewegungssensoren trugen. Bereits drei bis vier kurze VILPA-Einheiten von ein bis zwei Minuten pro Tag waren mit einer um rund 30 bis 40 % reduzierten Krebssterblichkeit verbunden, ein Tagesmedian von nur 4,4 Minuten VILPA senkte das Risiko in einer Folgeauswertung um 26 bis 30 %.</p>
+
+    <p>Ähnlich fällt eine im August 2026 im <em>American Journal of Cardiovascular Drugs</em> erschienene Auswertung der University of East Anglia aus, die Daten von mehr als 480.000 Menschen zusammenfasste: Wer regelmäßig Treppen statt Aufzug nimmt, hatte ein um 39 % niedrigeres Risiko, an einer Herz-Kreislauf-Erkrankung zu sterben. Kontrollierte Studien liefern dazu den Mechanismus – schon acht Wochen tägliches, kurzes Treppensteigen erhöhten in einer älteren, aber häufig zitierten Arbeit die maximale Sauerstoffaufnahme (VO2max) bei sedentären jungen Frauen um 17 % und senkten das LDL-Cholesterin um 7,7 %.</p>
+
+    <table class="food-table">
+      <thead>
+        <tr><th>Form des Bewegungssnacks</th><th>Beobachteter Effekt</th><th>Einordnung</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>3–4× 1–2 Min. VILPA/Tag</td><td>–30 bis –40 % Krebssterblichkeit</td><td><span class="badge badge-high">Stark</span></td></tr>
+        <tr><td>Regelmäßiges Treppensteigen</td><td>–39 % Herz-Tod-Risiko</td><td><span class="badge badge-high">Stark</span></td></tr>
+        <tr><td>8 Wochen tägl. Treppen-Snacks</td><td>+17 % VO2max, –7,7 % LDL</td><td><span class="badge badge-mid">Solide</span></td></tr>
+        <tr><td>1-Min.-Bursts vor Mahlzeiten</td><td>–12 % Blutzucker postprandial</td><td><span class="badge badge-mid">Solide</span></td></tr>
+        <tr><td>Effekt auf Beinkraft/Blutfette (Meta 2025)</td><td>Kein signifikanter Effekt</td><td><span class="badge badge-low">Unklar</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Der Blutzucker-Hebel: Timing schlägt Dauer</h2>
+
+    <p>Ein Feld, in dem Bewegungssnacks besonders präzise wirken, ist die Blutzuckerregulation. Eine 2026 in <em>Diabetologia</em> veröffentlichte Crossover-Studie an Menschen mit Typ-2-Diabetes zeigte, dass im Alltag durchgeführte Bewegungssnacks die Blutzuckerspitzen nach dem Essen sowie die allgemeine Glukosevariabilität senken. Eine frühere Untersuchung hatte bereits das Timing als entscheidenden Faktor identifiziert: Wer jeweils rund 30 Minuten vor den drei Hauptmahlzeiten eine Minute intensive Bewegung einlegte – etwa Kniebeugen oder zügiges Treppensteigen –, senkte den Blutzuckeranstieg nach dem Essen um 12 %, verglichen mit einer einzelnen 30-minütigen moderaten Einheit am Tag.</p>
+
+    <div class="highlight highlight-orange">
+      <strong>Warum das funktioniert</strong>
+      <p>Kurze, intensive Muskelanspannung verbraucht in Sekunden 20–30 % des gespeicherten Muskelglykogens und aktiviert dabei insulinunabhängige Signalwege, die Glukose aus dem Blut in die Muskelzelle schleusen. Der Effekt ist zeitlich begrenzt – deshalb wirkt Bewegung kurz vor einer Mahlzeit gezielter als dieselbe Bewegungsmenge irgendwann am Tag.</p>
+    </div>
+
+    <h2>So baust du Bewegungssnacks in deinen Alltag ein</h2>
+
+    <p>Die Studienlage macht eine Sache deutlich: Es kommt nicht auf Perfektion an, sondern auf Wiederholung. Ein praktikabler Einstieg orientiert sich an drei festen Ankerpunkten im Tagesablauf.</p>
+
+    <div class="plan-grid">
+      <div class="plan-day">
+        <div class="plan-day-name">Vormittags</div>
+        <div class="plan-day-title">Treppen-Snack</div>
+        <div class="plan-day-desc">1–3 Min. zügiges Treppensteigen, z. B. auf dem Weg ins Büro oder in der Pause.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Vor dem Essen</div>
+        <div class="plan-day-title">Kniebeugen-Snack</div>
+        <div class="plan-day-desc">30 Min. vor der Hauptmahlzeit: 1 Min. Kniebeugen oder Ausfallschritte, moderates bis hohes Tempo.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Nachmittags</div>
+        <div class="plan-day-title">Geh-Snack</div>
+        <div class="plan-day-desc">2–5 Min. zügiges Gehen bei jedem längeren Sitzblock, z. B. jede zweite Stunde.</div>
+      </div>
+    </div>
+
+    <h3>Fünf Regeln für den Einstieg</h3>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><div><strong>Halte es unter fünf Minuten.</strong> Genau das ist die Definition, mit der die Studien arbeiten – länger ist kein Bewegungssnack mehr, sondern ein Workout, das wieder Terminplanung braucht.</div></li>
+      <li><span class="praxis-icon">2</span><div><strong>Koppel es an bestehende Gewohnheiten.</strong> Nach dem Aufstehen, vor dem Mittagessen, beim Warten auf den Kaffee – Bewegung, die an einen fixen Trigger gebunden ist, wird eher zur Routine als ein freischwebender Vorsatz.</div></li>
+      <li><span class="praxis-icon">3</span><div><strong>Wähle Bewegungen ohne Ausrüstung.</strong> Treppensteigen, Kniebeugen, zügiges Gehen, Wandliegestütze – alles, was ohne Umziehen und ohne Weg zum Fitnessstudio funktioniert, überlebt den Alltag.</div></li>
+      <li><span class="praxis-icon">4</span><div><strong>Geh spürbar ins Tempo.</strong> Der Nutzen entsteht durch Intensität, nicht durch Dauer. Ein gemütlicher Spaziergang zählt nicht als VILPA – Atmung und Puls sollten spürbar hochgehen.</div></li>
+      <li><span class="praxis-icon">5</span><div><strong>Bewegungssnacks ersetzen kein Krafttraining.</strong> Sie verbessern vor allem die kardiorespiratorische Fitness und akute Stoffwechselwerte. Für Muskelaufbau, Knochendichte und langfristige Kraft bleiben strukturierte, schwerere Trainingseinheiten unverzichtbar.</div></li>
+    </ul>
+
+    <p>Für alle mit Bürojob ist der pragmatischste Startpunkt oft das Treppenhaus: kein Termin, keine Ausrüstung, kein Umziehen – und laut der East-Anglia-Auswertung mit über 480.000 Teilnehmenden einer der am besten belegten Alltagshebel für die Herzgesundheit überhaupt.</p>
+
+    <div class="highlight">
+      <strong>Das Fazit in einem Satz</strong>
+      <p>Wer die 150 Minuten pro Woche aus Zeitgründen nicht schafft, muss nicht bei null anfangen: Ein paar über den Tag verteilte Minuten intensiver Bewegung sind messbar besser als gar keine – und oft der realistischere erste Schritt.</p>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Alle Inhalte dieses Artikels dienen ausschließlich der allgemeinen Information und ersetzen keine individuelle medizinische Beratung. Bei bestehenden Herz-Kreislauf-Erkrankungen, Diabetes, Gelenkproblemen oder anderen gesundheitlichen Einschränkungen sprich vor der Umsetzung intensiver Bewegungseinheiten mit einer Ärztin oder einem Arzt.
+    </div>
+
+    <!-- Sources -->
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://bjsm.bmj.com/lookup/doi/10.1136/bjsports-2025-110027" target="_blank" rel="noopener">Effect of exercise snacks on fitness and cardiometabolic health in physically inactive individuals: systematic review and meta-analysis. British Journal of Sports Medicine (2025), doi: 10.1136/bjsports-2025-110027</a></li>
+        <li><a href="https://bmjgroup.com/exercise-snacks-may-boost-cardiorespiratory-fitness-of-physically-inactive-adults/" target="_blank" rel="noopener">BMJ Group (Oktober 2025): Exercise snacks may boost cardiorespiratory fitness of physically inactive adults – Pressemitteilung</a></li>
+        <li><a href="https://www.nature.com/articles/s41591-022-02100-x" target="_blank" rel="noopener">Stamatakis, E. et al.: Association of wearable device-measured vigorous intermittent lifestyle physical activity with mortality. Nature Medicine (2022)</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/37498576/" target="_blank" rel="noopener">Vigorous Intermittent Lifestyle Physical Activity and Cancer Incidence Among Nonexercising Adults: The UK Biobank Accelerometry Study. JAMA Oncology (2023)</a></li>
+        <li><a href="https://link.springer.com/article/10.1007/s00125-026-06741-2" target="_blank" rel="noopener">Exercise snacks performed in real-world settings reduce postprandial hyperglycaemia and glycaemic variability in individuals living with type 2 diabetes: a randomised crossover study. Diabetologia (2026)</a></li>
+        <li><a href="https://dx.doi.org/10.1136/bjsm.2002.001131" target="_blank" rel="noopener">Boreham, C. et al.: Training effects of short bouts of stair climbing on cardiorespiratory fitness, blood lipids, and homocysteine in sedentary young women. British Journal of Sports Medicine (2005)</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Bewegungssnack = ≤5 Min. moderate bis hohe Intensität, ≥2×/Tag</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>3–4 kurze VILPA-Einheiten/Tag: –30 bis –40 % Krebssterblichkeit</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Regelmäßiges Treppensteigen: –39 % Herz-Tod-Risiko (n &gt; 480.000)</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>1 Min. Bewegung vor Mahlzeiten: –12 % Blutzucker postprandial</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Programmtreue in Studien: 83 %, Teilnahmequote: 91 %</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 Wirkung nach Bereich</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Relative Risikoreduktion je nach Endpunkt:</p>
+      <div class="dose-row">
+        <span class="dose-label">Krebstod</span>
+        <span class="dose-track"><span class="dose-fill" style="width:38%"></span></span>
+        <span class="dose-val">–35 %</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">Herztod</span>
+        <span class="dose-track"><span class="dose-fill" style="width:40%"></span></span>
+        <span class="dose-val">–39 %</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">Blutzucker</span>
+        <span class="dose-track"><span class="dose-fill" style="width:14%"></span></span>
+        <span class="dose-val">–12 %</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">VO2max</span>
+        <span class="dose-track"><span class="dose-fill" style="width:100%"></span></span>
+        <span class="dose-val">+17 %</span>
+      </div>
+      <div class="target-box">
+        <div class="target-val">3× täglich</div>
+        <div class="target-label">Dein Einstiegsziel</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über Bewegungssnacks, VILPA und Blutzucker in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:background 0.2s;"
+         onmouseover="this.style.background='#40916c'" onmouseout="this.style.background='#2d6a4f'">
+        Jetzt Quiz starten →
+      </a>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Quiz Section -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>⚡ Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu Bewegungssnacks, VILPA und Blutzuckerregulation</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  // ─── QUIZ DATA ───────────────────────────────────────────────────
+  const questions = [
+    {
+      q: "Wie lange darf ein 'Bewegungssnack' laut der BJSM-Metaanalyse (2025) maximal dauern?",
+      options: [
+        "15 Minuten",
+        "5 Minuten oder weniger",
+        "30 Minuten",
+        "Es gibt keine feste Obergrenze"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "Die Studien definieren Bewegungssnacks als moderate bis intensive Einheiten von maximal fünf Minuten, ohne Auf- und Abwärmphase, mindestens zweimal täglich. Länger eingeordnete Einheiten zählen als reguläres Training."
+      }
+    },
+    {
+      q: "Wie viel Prozent der Erwachsenen erreichen die WHO-Bewegungsrichtlinien laut aktuellen Übersichtsarbeiten NICHT?",
+      options: [
+        "Etwa 5 %",
+        "Etwa 15 %",
+        "Etwa ein Drittel (33 %)",
+        "Etwa zwei Drittel (66 %)"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Genau!",
+        wrong: "❌ Knapp daneben.",
+        body: "Rund ein Drittel der Erwachsenen weltweit – und etwa 80 % der Jugendlichen – schaffen die empfohlenen 150–300 Minuten moderate bzw. 75–150 Minuten intensive Bewegung pro Woche nicht."
+      }
+    },
+    {
+      q: "Um wie viel senkten 3–4 kurze, intensive VILPA-Einheiten pro Tag laut UK-Biobank-Daten die Krebssterblichkeit bei Menschen, die sonst nicht trainieren?",
+      options: [
+        "Um etwa 5 %",
+        "Um etwa 15 %",
+        "Um rund 30 bis 40 %",
+        "Gar nicht messbar"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Das trifft es nicht.",
+        body: "In den Auswertungen von Stamatakis und Kollegen war bereits eine tägliche VILPA-Menge von wenigen Minuten mit einer um 30 bis 40 % reduzierten Krebssterblichkeit verbunden – bei Menschen, die sonst keinen strukturierten Sport treiben."
+      }
+    },
+    {
+      q: "Wie viel niedriger war laut der Auswertung mit über 480.000 Teilnehmenden (2026) das Risiko, an einer Herz-Kreislauf-Erkrankung zu sterben, bei regelmäßigen Treppensteigern?",
+      options: [
+        "10 % niedriger",
+        "25 % niedriger",
+        "39 % niedriger",
+        "60 % niedriger"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Richtig eingeordnet!",
+        wrong: "❌ Nicht ganz.",
+        body: "Die Auswertung der University of East Anglia mit Daten von mehr als 480.000 Menschen fand ein um 39 % niedrigeres Risiko, an einer Herz-Kreislauf-Erkrankung zu sterben, bei regelmäßigen Treppensteigern."
+      }
+    },
+    {
+      q: "Wann sollten Bewegungssnacks laut der Blutzucker-Forschung idealerweise eingesetzt werden, um den Blutzuckeranstieg nach dem Essen zu senken?",
+      options: [
+        "Direkt nach dem Aufwachen, unabhängig von Mahlzeiten",
+        "Etwa 30 Minuten vor den Hauptmahlzeiten",
+        "Nur am Wochenende",
+        "Ausschließlich vor dem Schlafengehen"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Gut aufgepasst!",
+        wrong: "❌ Nein.",
+        body: "Eine Minute intensive Bewegung jeweils rund 30 Minuten vor den drei Hauptmahlzeiten senkte den Blutzuckeranstieg nach dem Essen um 12 % – deutlich gezielter als dieselbe Bewegungsmenge irgendwann über den Tag verteilt."
+      }
+    }
+  ];
+
+  // ─── QUIZ STATE ────────────────────────────────────────────────
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    const resultEl = document.getElementById('quiz-result');
+    resultEl.style.display = 'block';
+
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Bewegungssnack-Experte!';
+      subtitle = 'Perfekt. Du kennst die Definition, die Studienlage und die Grenzen der Evidenz.';
+      badges = ['🎯 100 % korrekt', '⚡ VILPA-Profi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem – scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b =>
+      `<span class="result-badge">${b}</span>`
+    ).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI Bewegungssnacks-Quiz erreicht! ⚡ Wusstest du, dass regelmäßiges Treppensteigen das Herz-Tod-Risiko um 39 % senken kann? Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Bewegungssnacks – TRHI Quiz', text, url: window.location.href });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        alert('Link in die Zwischenablage kopiert! 📋');
+      });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

@@ -228,6 +228,21 @@
       .article-card.featured .card-body { flex-direction: column; }
     }
 
+    /* ARCHIV */
+    .archive { max-width: 1100px; margin: 0 auto; padding: 0 20px 80px; }
+    .archive h2 { font-size: 1.3rem; color: #1a1a2e; margin-bottom: 4px; }
+    .archive-sub { font-size: 0.88rem; color: #718096; margin-bottom: 16px; }
+    .archive-list { list-style: none; background: #fff; border-radius: 14px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); overflow: hidden; }
+    .archive-list li + li { border-top: 1px solid #f0f4f8; }
+    .archive-list a { display: flex; gap: 16px; align-items: baseline; padding: 14px 24px; color: #1a1a2e; text-decoration: none; }
+    .archive-list a:hover { background: #f4f6f8; }
+    .archive-date { flex: 0 0 130px; font-size: 0.78rem; color: #a0aec0; }
+    .archive-title { font-size: 0.95rem; font-weight: 600; }
+    @media (max-width: 600px) {
+      .archive-list a { flex-direction: column; gap: 2px; padding: 12px 16px; }
+      .archive-date { flex: none; }
+    }
+
     /* FOOTER */
     footer {
       background: #1a1a2e;
@@ -249,6 +264,7 @@
     <a href="/" class="nav-logo">TRHI<span>.</span>Blog</a>
     <div class="nav-links">
       <a href="#artikel">Artikel</a>
+      <a href="#archiv">Archiv</a>
       <a href="mailto:dingolife28@gmail.com">Kontakt</a>
     </div>
   </nav>
@@ -259,7 +275,7 @@
     <h1>Gesundheit &amp; Sport<br><span>wissenschaftlich erklärt</span></h1>
     <p>Fundierte Artikel zu Training, Ernährung, Prävention und mentaler Gesundheit – basierend auf aktueller Forschung, ohne Hype.</p>
     <div class="hero-stats">
-      <div class="stat"><div class="num">5</div><div class="label">Artikel</div></div>
+      <div class="stat"><div class="num">24</div><div class="label">Artikel</div></div>
       <div class="stat"><div class="num">100%</div><div class="label">Quellenbasiert</div></div>
       <div class="stat"><div class="num">0</div><div class="label">Werbung</div></div>
     </div>
@@ -269,7 +285,9 @@
   <div class="filter-bar" id="artikel">
     <div class="filter-tag active">Alle</div>
     <div class="filter-tag">Ernährung</div>
+    <div class="filter-tag">Fasten</div>
     <div class="filter-tag">Sport & Bewegung</div>
+    <div class="filter-tag">Gehirn & Mental</div>
     <div class="filter-tag">Immunsystem</div>
   </div>
 
@@ -382,6 +400,368 @@
       </div>
     </div>
 
+    <!-- 2026-10-11 Schlafregelmäßigkeit -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="featured-content">
+          <div class="card-tags">
+            <span class="tag orange">Schlaf</span>
+            <span class="tag green">Langlebigkeit</span>
+            <span class="tag gray">Quiz</span>
+          </div>
+          <div class="card-title">Nicht nur wie lange, sondern wann du schläfst: Was 60.977 Menschen über den Schlafrhythmus verraten</div>
+          <div class="card-excerpt">Ein fester Schlaf-Wach-Rhythmus sagte das Sterberisiko in der UK Biobank besser voraus als die Schlafdauer: 20–48 % weniger Sterblichkeit bei regelmäßigem Schlaf. Dazu neue Daten (Nature Communications 2026) zum Aufholschlaf.</div>
+          <div class="card-footer">
+            <span class="card-meta">📅 11. Oktober 2026 · 6 Min. + Quiz</span>
+            <a href="2026-10-11_schlafregelmaessigkeit-schlafrhythmus-lebenserwartung.html" class="card-link">Artikel lesen →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-10-04 Schritte & Gehtempo -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div>
+          <div class="card-tags">
+            <span class="tag orange">Sport &amp; Bewegung</span>
+            <span class="tag green">Langlebigkeit</span>
+            <span class="tag gray">Quiz</span>
+          </div>
+          <div class="card-title">Schritte oder Tempo? Was 64.743 Menschen über Gehen und Lebenserwartung zeigen</div>
+          <div class="card-excerpt">10.000 Schritte sind eine Marketingzahl. Eine Lancet-Meta-Analyse zeigt 47 % geringere Sterblichkeit bei 7.000 Schritten, und neue UK-Biobank-Daten (BJSM 2026) legen nahe: Ein zügiges Tempo gleicht wenige Schritte teilweise aus.</div>
+          <div class="card-footer">
+            <span class="card-meta">📅 4. Oktober 2026 · 6 Min. + Quiz</span>
+            <a href="2026-10-04_schritte-gehtempo-lebenserwartung.html" class="card-link">Artikel lesen →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-09-27 Isometrisches Training & Blutdruck -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div>
+          <div class="card-tags">
+            <span class="tag green">Herzgesundheit</span>
+            <span class="tag orange">Sport &amp; Bewegung</span>
+            <span class="tag gray">Quiz</span>
+          </div>
+          <div class="card-title">Wandsitzen schlägt Joggen: Was 270 Studien über Blutdrucksenkung zeigen</div>
+          <div class="card-excerpt">Eine Netzwerk-Meta-Analyse mit 15.827 Teilnehmenden zeigt: Isometrisches Training wie der Wandsitz senkt den systolischen Blutdruck um 8,24 mmHg – stärker als Joggen, Krafttraining oder HIIT. Das 4×2-Minuten-Protokoll im Check.</div>
+          <div class="card-footer">
+            <span class="card-meta">📅 27. September 2026 · 7 Min. + Quiz</span>
+            <a href="2026-09-27_isometrisches-training-blutdruck-wandsitzen.html" class="card-link">Artikel lesen →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-09-21 Herzratenvariabilität -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Sport &amp; Bewegung</span>
+          <span class="tag green">Regeneration</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Herzratenvariabilität: Der Messwert, der dein Training smarter macht</div>
+        <div class="card-excerpt">Eine Meta-Analyse zeigt: HRV-gesteuertes Training verbessert den Vagustonus signifikant stärker als starre Trainingspläne (SMD 0,50). Und Studien mit Elite-Ausdauerathlet:innen zeigen, wie sich Übertraining ankündigt, bevor es zum Problem wird.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 21. September 2026 · 7 Min. + Quiz</span>
+          <a href="2026-09-21_herzratenvariabilitaet-hrv-trainingssteuerung.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-09-07 Eisbaden & Kältetherapie -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Regeneration</span>
+          <span class="tag green">Kältetherapie</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Eisbaden im Wissenschafts-Check: Was Kältetherapie wirklich bringt</div>
+        <div class="card-excerpt">Die bislang größte Übersichtsstudie zu Kaltwasser-Immersion (PLOS One, 2025, 3.177 Teilnehmer) zeigt: Der Stress-Effekt von Eisbädern tritt nicht sofort ein, sondern erst nach 12 Stunden. Und wer direkt nach dem Krafttraining ins kalte Wasser springt, bremst seinen Muskelaufbau aus.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 7. September 2026 · 7 Min. + Quiz</span>
+          <a href="2026-09-07_eisbaden-kaeltetherapie-wissenschaft.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-08-30 Zone-2-Training -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Sport &amp; Bewegung</span>
+          <span class="tag green">Ausdauer</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Zone-2-Training auf dem Prüfstand: Was die Wissenschaft 2025 wirklich zeigt</div>
+        <div class="card-excerpt">Ein Review im Fachjournal Sports Medicine (2025) stellt eine der meistzitierten Fitness-Regeln infrage: Zone-2-Training baut laut aktueller Evidenz keine überlegenen Mitochondrien auf. Was stattdessen wirkt – und wie du dein Ausdauertraining danach ausrichtest.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 30. August 2026 · 7 Min. + Quiz</span>
+          <a href="2026-08-30_zone2-training-mitochondrien-mythos.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-08-23 Bewegungssnacks -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Sport &amp; Bewegung</span>
+          <span class="tag green">Herzgesundheit</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Bewegungssnacks: Wie 60 Sekunden Bewegung mehrmals täglich dein Sterberisiko senken</div>
+        <div class="card-excerpt">Ein Drittel aller Erwachsenen weltweit schafft die Bewegungsrichtlinien nicht. Neue Studien zeigen: Schon wenige Minuten Treppensteigen oder Kniebeugen, über den Tag verteilt, senken das Herz-Tod-Risiko um bis zu 39 % und Blutzuckerspitzen um 12 %.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 23. August 2026 · 7 Min. + Quiz</span>
+          <a href="2026-08-23_bewegungssnacks-kurze-bewegungseinheiten-alltag.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-08-17 Krafttraining & Lebenserwartung -->
+    <div class="article-card">
+      <div class="card-color-bar orange"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Sport &amp; Bewegung</span>
+          <span class="tag green">Longevity</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Krafttraining & Lebenserwartung: Die 90-Minuten-Regel aus 30 Jahren Forschung</div>
+        <div class="card-excerpt">147.374 Menschen, 30 Jahre Beobachtung: 90–119 Minuten Krafttraining pro Woche senken das Sterberisiko um 13 %, das für neurologische Todesursachen um 27 %. Mehr bringt nichts.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 17. August 2026 · 7 Min. + Quiz</span>
+          <a href="2026-08-17_krafttraining-lebenserwartung-dosis.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-08-03 Protein & anabole Resistenz -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag green">Ernährung</span>
+          <span class="tag orange">Muskulatur</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Anabole Resistenz: Warum dein Körper ab 50 mehr Protein braucht – und die meisten es falsch verteilen</div>
+        <div class="card-excerpt">Ab dem 30. Lebensjahr gehen pro Jahrzehnt 3 bis 8 Prozent Muskelmasse verloren. Der Grund ist nicht nur weniger Bewegung: Alternde Muskelzellen reagieren messbar schwächer auf denselben Protein- und Trainingsreiz. Was die Studienlage zu Menge, Verteilung und Leucin zeigt.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 3. August 2026 · 7 Min. + Quiz</span>
+          <a href="2026-08-03_protein-muskelerhalt-anabole-resistenz.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-07-27 Zucker & Fasten -->
+    <div class="article-card">
+      <div class="card-color-bar blue"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag green">Ernährung</span>
+          <span class="tag blue">Fasten</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Zucker und Fasten: Warum schon ein Schluck Saft deine Autophagie stoppen kann</div>
+        <div class="card-excerpt">Schon 15 bis 20 Kalorien Zucker können die Insulinreaktion auslösen und den Fastenzustand beenden. Was Studien aus 2025/2026 zu Zucker, Insulin und Autophagie zeigen – und wie du dein Fastenfenster wirklich zuckerfrei hältst.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 27. Juli 2026 · 8 Min. + Quiz</span>
+          <a href="2026-07-27_zucker-fasten-insulin-autophagie.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-07-27 VO2max & Lebenserwartung -->
+    <div class="article-card">
+      <div class="card-color-bar orange"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Sport &amp; Bewegung</span>
+          <span class="tag green">Prävention</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">VO2max: Der Vitalwert, der mehr über deine Lebenserwartung verrät als dein Cholesterin</div>
+        <div class="card-excerpt">Eine Meta-Analyse mit 3,8 Millionen Beobachtungen zeigt: Jede Steigerung der Ausdauerfitness um 1 MET senkt das Sterberisiko um 13 bis 15 Prozent. Was VO2max misst und wie du ihn gezielt trainierst.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 27. Juli 2026 · 7 Min. + Quiz</span>
+          <a href="2026-07-27_vo2max-fitness-lebenserwartung.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-07-19 Sauna & Herzgesundheit -->
+    <div class="article-card">
+      <div class="card-color-bar orange"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Regeneration</span>
+          <span class="tag green">Herzgesundheit</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Sauna und Herzgesundheit: Was die finnische Langzeitforschung zur Hitzetherapie zeigt</div>
+        <div class="card-excerpt">Regelmäßige Saunagänge sind in finnischen Kohortenstudien mit einem deutlich niedrigeren kardiovaskulären Risiko verbunden. Welche Mechanismen dahinterstecken – und worauf du achten solltest.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 19. Juli 2026 · 7 Min. + Quiz</span>
+          <a href="2026-07-19_sauna-herzgesundheit-hitzetherapie.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-07-13 Griffkraft Biomarker Langlebigkeit -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Sport & Bewegung</span>
+          <span class="tag green">Prävention</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Griffkraft: Der simple Handtest, der mehr über dein Leben verrät als dein Blutdruck</div>
+        <div class="card-excerpt">Eine Studie mit 140.000+ Teilnehmern aus 17 Ländern zeigt: Griffkraft sagt Sterblichkeit besser voraus als der systolische Blutdruck. Was das für dein Training bedeutet.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 13. Juli 2026 · 7 Min. + Quiz</span>
+          <a href="2026-07-13_griffkraft-biomarker-langlebigkeit.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-07-05 Magnesium Schlaf & Muskelregeneration -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag green">Ernährung</span>
+          <span class="tag orange">Sport & Bewegung</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Magnesium: Der Mineralstoff, der über Schlaf und Muskelaufbau entscheidet</div>
+        <div class="card-excerpt">Eine RCT mit 80 Teilnehmern zeigt: 21 Tage Magnesium verbessern messbar den Schlaf. Was Magnesium für Regeneration wirklich kann – und warum es bei akuten Krämpfen kaum hilft.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 5. Juli 2026 · 7 Min. + Quiz</span>
+          <a href="2026-07-05_magnesium-schlaf-muskelregeneration.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-06-28 Kreatin Gehirn & Kognition -->
+    <div class="article-card">
+      <div class="card-color-bar purple"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag purple">Gehirn & Mental</span>
+          <span class="tag green">Ernährung</span>
+        </div>
+        <div class="card-title">Kreatin fürs Gehirn: Was die Forschung zu Kognition wirklich zeigt</div>
+        <div class="card-excerpt">Kreatin ist mehr als ein Muskel-Supplement – aktuelle Studien untersuchen Effekte auf Gedächtnis, mentale Ermüdung und kognitive Leistung.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 28. Juni 2026 · 8 Min.</span>
+          <a href="2026-06-28_kreatin-gehirn-kognition.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-06-22 Omega-3 -->
+    <div class="article-card">
+      <div class="card-color-bar blue"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag blue">Gehirn & Mental</span>
+          <span class="tag green">Ernährung</span>
+        </div>
+        <div class="card-title">Omega-3 & Demenzprävention: Was die Forschung wirklich zeigt</div>
+        <div class="card-excerpt">EPA und DHA sind mehr als Nahrungsergänzung – aktuelle Meta-Analysen zeigen messbare Effekte auf kognitive Funktion und Herzgesundheit.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 22. Juni 2026 · 8 Min.</span>
+          <a href="2026-06-22_omega-3-gehirn-demenzpraevention.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-06-08 Darmgesundheit -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag green">Ernährung</span>
+          <span class="tag orange">Sport & Bewegung</span>
+        </div>
+        <div class="card-title">Darmgesundheit & Sport: Was das Mikrobiom mit Leistung zu tun hat</div>
+        <div class="card-excerpt">Das Darmmikrobiom beeinflusst Ausdauer, Regeneration und Immunsystem. Was Sportler über die Darm-Muskel-Achse wissen sollten.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 8. Juni 2026 · 8 Min.</span>
+          <a href="2026-06-08_darmgesundheit-sport-mikrobiom.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-06-08 Vitamin D Quiz -->
+    <div class="article-card">
+      <div class="card-color-bar orange"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Immunsystem</span>
+          <span class="tag gray">Quiz</span>
+        </div>
+        <div class="card-title">Vitamin D & Immunsystem – mit interaktivem Quiz</div>
+        <div class="card-excerpt">Wie gut kennst du die Forschungslage zu Vitamin D? Artikel mit 5-Fragen-Quiz zum Testen deines Wissens.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 8. Juni 2026 · 7 Min. + Quiz</span>
+          <a href="2026-06-08_vitamin-d-immunsystem-quiz.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 2026-06-01 Sportvielfalt -->
+    <div class="article-card">
+      <div class="card-color-bar green"></div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag orange">Sport & Bewegung</span>
+          <span class="tag green">Prävention</span>
+        </div>
+        <div class="card-title">Sportvielfalt & Sterblichkeit: Mehr als nur Ausdauer</div>
+        <div class="card-excerpt">Studien zeigen: Wer mehrere Sportarten kombiniert, lebt länger – und das unabhängig vom Gesamtumfang. Die Evidenz im Überblick.</div>
+        <div class="card-footer">
+          <span class="card-meta">📅 1. Juni 2026 · 6 Min.</span>
+          <a href="2026-06-01_sportvielfalt-sterblichkeit.html" class="card-link">Artikel lesen →</a>
+        </div>
+      </div>
+    </div>
+
+
     <!-- NEUE ARTIKEL EINFÜGEN: Kopiere das Block-Template unten und füge es hier ein -->
     <!--
     <div class="article-card">
@@ -401,6 +781,23 @@
     -->
 
   </div>
+
+  <!-- Archiv: ältere Kurzartikel aus der TRHI-App (öffnen in der App-Ansicht) -->
+  <section class="archive" id="archiv">
+    <h2>Archiv</h2>
+    <p class="archive-sub">Ältere Kurzartikel aus der TRHI-App.</p>
+    <ul class="archive-list">
+      <li><a href="/blog/gesetzliche-krankenversicherung-praevention"><span class="archive-date">23. August 2026</span><span class="archive-title">Die gesetzliche Krankenversicherung: Was sie zahlt – und was sie dir schuldig bleibt</span></a></li>
+      <li><a href="/blog/hitze-training"><span class="archive-date">1. Juni 2026</span><span class="archive-title">Training bei Hitze — warum dein Körper jetzt anders tickt</span></a></li>
+      <li><a href="/blog/sommerschlaf-licht"><span class="archive-date">28. Mai 2026</span><span class="archive-title">Die längsten Tage des Jahres ruinieren deinen Schlaf — wenn du sie lässt</span></a></li>
+      <li><a href="/blog/grillsaison-ernaehrung"><span class="archive-date">22. Mai 2026</span><span class="archive-title">Grillsaison ohne schlechtes Gewissen — und ohne Ernährungsdogma</span></a></li>
+      <li><a href="/blog/feiertagsfalle"><span class="archive-date">15. Mai 2026</span><span class="archive-title">Feiertagsfalle — was Ruhetage wirklich mit deinem Körper machen</span></a></li>
+      <li><a href="/blog/fruehjahrsmuedigkeit"><span class="archive-date">8. Mai 2026</span><span class="archive-title">Frühjahrsmüdigkeit ist kein Mythos. Hier ist der Fix.</span></a></li>
+      <li><a href="/blog/ruecken-montag"><span class="archive-date">1. Mai 2026</span><span class="archive-title">Warum dein Rücken nach dem Wochenende schlimmer ist als freitags</span></a></li>
+      <li><a href="/blog/schlaf-training"><span class="archive-date">24. April 2026</span><span class="archive-title">Schlaf ist kein Luxus — er ist das halbe Training</span></a></li>
+      <li><a href="/blog/meditation-anfaenger"><span class="archive-date">28. März 2026</span><span class="archive-title">Meditation für Menschen die Meditation hassen</span></a></li>
+    </ul>
+  </section>
 
   <!-- Footer -->
   <footer>

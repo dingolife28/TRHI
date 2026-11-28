@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herzratenvariabilität (HRV): Der Messwert, der dein Training smarter macht | TRHI</title>
+  <meta name="description" content="Eine Meta-Analyse aus dem International Journal of Environmental Research and Public Health zeigt: HRV-gesteuertes Training verbessert den Vagustonus signifikant stärker als starre Trainingspläne (SMD 0,50). Was das für deine Erholung und dein Training bedeutet." />
+  <meta name="keywords" content="Herzratenvariabilität, HRV, Trainingssteuerung, Übertraining, Regeneration, Vagusnerv, Ausdauertraining, Erholung, RMSSD, Wearables" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --orange: #f4a261;
+      --orange-dark: #e76f51;
+      --text: #1a1a2e;
+      --text-light: #555;
+      --bg: #f8fdf9;
+      --white: #ffffff;
+      --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--green-pale);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-category {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 620px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 1.5rem;
+    }
+    .stat-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--orange); }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .article-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .article-card { padding: 1.5rem; }
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .article-card p {
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .article-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      border-left: 4px solid var(--green-dark);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .highlight strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .highlight p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--green-dark);
+    }
+    .highlight-orange {
+      background: linear-gradient(135deg, #fdebd0, #fad7a0);
+      border-left-color: var(--orange-dark);
+    }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    /* Praxistipps */
+    .praxis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .praxis-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--green-pale);
+      font-size: 0.97rem;
+    }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--green-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Tabelle */
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .food-table .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-high { background: #d8f3dc; color: var(--green-dark); }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #ffe5d9; color: #9d2c00; }
+
+    /* Wochenplan / Tagesplan */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .plan-day {
+      border: 2px solid var(--green-pale);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: #f8fdf9;
+    }
+    .plan-day-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 0.25rem;
+    }
+    .plan-day-title { font-weight: 700; color: var(--green-dark); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .plan-day-desc { font-size: 0.8rem; color: var(--text-light); }
+
+
+    /* Sources */
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    .disclaimer {
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .sidebar-card h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-dark);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .key-fact {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .key-fact-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      background: var(--green-light);
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+    .target-box {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+
+    /* Dosis-Balken */
+    .dose-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.8rem; }
+    .dose-label { width: 92px; flex-shrink:0; color: var(--text-light); }
+    .dose-track { flex:1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow:hidden; }
+    .dose-fill { height:100%; background: linear-gradient(90deg, var(--green-light), var(--green-dark)); border-radius:6px; }
+    .dose-val { width: 46px; flex-shrink:0; text-align:right; font-weight:700; color: var(--green-dark); }
+
+    /* ── QUIZ ── */
+    .quiz-section {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%);
+      padding: 4rem 1.5rem;
+      color: white;
+    }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .quiz-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .quiz-progress-bar-wrap {
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .quiz-progress-bar {
+      background: var(--orange);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-question-num {
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: white;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: rgba(82,183,136,0.25);
+      border-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .quiz-feedback .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+
+    .quiz-next-btn {
+      margin-top: 1.2rem;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 5px solid var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.83rem;
+    }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry {
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f17;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">❤️ HRV im Check</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Trainingssteuerung &amp; Erholung</span>
+    <h1>Herzratenvariabilität: Der <em>Messwert,</em><br>der dir sagt, wann dein<br>Körper wirklich bereit ist</h1>
+    <p class="hero-sub">Millionen Wearables zeigen jeden Morgen eine HRV-Zahl an – die wenigsten wissen, was sie damit anfangen sollen. Eine Meta-Analyse mit 18 kontrollierten Studien zeigt jetzt: Wer sein Training nach der Herzratenvariabilität statt nach starrem Plan steuert, verbessert seinen Vagustonus deutlich messbar. Und Studien mit Elite-Ausdauerathleten zeigen, wie sich Übertraining ankündigt, bevor es zum Problem wird.</p>
+    <div class="hero-meta">
+      <span>📅 21. September 2026</span>
+      <span>🕑 ca. 7 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<!-- Stat Bar -->
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">0,50</div>
+      <div class="stat-label">Standardisierte Mittelwertdifferenz für verbesserten Vagustonus durch HRV-Training</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50<span>+</span></div>
+      <div class="stat-label">Elite-Ausdauerathlet:innen in der Studie zu HRV-Mustern vor Übertraining</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">7<span> Tage</span></div>
+      <div class="stat-label">Empfohlener Rolling-Average-Zeitraum für eine verlässliche HRV-Baseline</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2025</div>
+      <div class="stat-label">Jahr der neuesten Studien zu HRV-gesteuertem Ausdauertraining</div>
+    </div>
+  </div>
+</div>
+
+<!-- Article + Sidebar -->
+<div class="article-wrap">
+
+  <!-- Main Article -->
+  <article class="article-card">
+
+    <p>Ein Blick aufs Handgelenk direkt nach dem Aufwachen, eine Zahl zwischen 30 und 120, ein grüner oder roter Punkt daneben – die Herzratenvariabilität (HRV) ist längst vom Sportlabor auf jedes zweite Fitness-Wearable gewandert. Whoop, Oura, Garmin und Polar liefern die Zahl inzwischen automatisch mit. Was die wenigsten Nutzer wissen: Die Wissenschaft dahinter ist erstaunlich konkret, und die Frage, ob sich Training tatsächlich sinnvoll danach steuern lässt, wurde 2021 in einer umfassenden Meta-Analyse im <em>International Journal of Environmental Research and Public Health</em> systematisch beantwortet – mit einem Ergebnis, das nuancierter ausfällt, als es Wearable-Werbung vermuten lässt.</p>
+
+    <h2>Was die Zahl auf dem Handgelenk eigentlich misst</h2>
+
+    <p>HRV beschreibt nicht die Herzfrequenz selbst, sondern die winzigen Millisekunden-Schwankungen zwischen aufeinanderfolgenden Herzschlägen – die sogenannten RR-Intervalle. Ein Herz, das exakt im Metronom-Takt schlägt, ist entgegen der Intuition kein Zeichen von Gesundheit, sondern eher ein Warnsignal. Ein gesundes, gut erholtes autonomes Nervensystem lässt die Abstände zwischen den Schlägen ständig leicht variieren, weil Sympathikus (Aktivierung) und Parasympathikus beziehungsweise Vagusnerv (Erholung) fortlaufend gegeneinander regulieren. Der gebräuchlichste Messwert dafür ist RMSSD, die quadratische Wurzel der mittleren quadrierten Differenzen aufeinanderfolgender RR-Intervalle – ein Marker, der vor allem die Vagusaktivität widerspiegelt.</p>
+
+    <p>Gemessen wird meist morgens direkt nach dem Aufwachen, liegend oder stehend, vor Kaffee und vor dem ersten Blick aufs Smartphone. Der Grund: HRV reagiert empfindlich auf Schlaf, Alkohol, Stress, Krankheit und Trainingsbelastung – und genau diese Empfindlichkeit macht sie als Frühwarnsystem interessant.</p>
+
+    <h2>Was die Studienlage wirklich zeigt</h2>
+
+    <p>Ein Team um Agustín Manresa-Rocamora von der Universität Miguel Hernández in Elche werteten für ihre Meta-Analyse alle bis Oktober 2020 verfügbaren randomisiert-kontrollierten Studien aus, die HRV-gesteuertes Training mit vordefinierten, starren Trainingsplänen verglichen. Das Ergebnis: HRV-gesteuertes Training verbesserte vagus-bezogene HRV-Indizes signifikant stärker als festgelegtes Training (Standardisierte Mittelwertdifferenz SMD+ = 0,50). Bei der reinen Ruheherzfrequenz zeigte sich dagegen kein signifikanter Unterschied. Für maximale Sauerstoffaufnahme, aerobe Kapazität und reine Ausdauerleistung fanden sich durchweg kleine, statistisch nicht signifikante Vorteile zugunsten der HRV-Gruppe.</p>
+
+    <div class="highlight">
+      <strong>Kernbefund der Meta-Analyse (2021)</strong>
+      <p>HRV-gesteuertes Training ist starren Plänen nicht deshalb überlegen, weil es dramatisch bessere Fitnesswerte produziert – der Gruppenunterschied bei VO2max und Ausdauerleistung blieb klein. Der eigentliche Vorteil: Athletinnen und Athleten, die nach HRV trainierten, zeigten seltener negative Trainingsreaktionen und eine besser erhaltene beziehungsweise verbesserte Vagusfunktion.</p>
+    </div>
+
+    <p>Aktuellere Arbeiten bestätigen diesen Trend. Eine 2025 in <em>Scientific Reports</em> veröffentlichte Studie mit erfahrenen Radsportler:innen prüfte, wie gut sich individualisierte Trainingsvorgaben treffen lassen, wenn sie gleichzeitig auf vagus-bezogener HRV, Ruheherzfrequenz und subjektiven Wohlbefindens-Scores basieren – mit dem Resultat, dass die Kombination mehrerer Signale zuverlässiger war als ein einzelner Messwert allein. Eine weitere Studie aus 2025 in <em>Frontiers in Sports and Active Living</em> verglich bei untrainierten Erwachsenen App-gesteuertes, autonomes HRV-Training mit klassischem Personal-Training-Ansatz und fand vergleichbare Verbesserungen – ein Hinweis darauf, dass HRV-Feedback auch ohne Trainer funktionieren kann.</p>
+
+    <h2>Übertraining sichtbar machen, bevor es zum Problem wird</h2>
+
+    <p>Der praktisch relevanteste Nutzen von HRV liegt möglicherweise gar nicht in der Leistungssteigerung, sondern im frühzeitigen Erkennen von Überlastung. Eine vielzitierte Untersuchung an mehr als 50 französischen Spitzen-Ausdauerathlet:innen analysierte über eine gesamte Saison hinweg, wie sich HRV-Muster verändern, bevor sich Erschöpfung oder Leistungseinbruch überhaupt bemerkbar machen. Das zentrale Muster: Steigt die sympathische Aktivität an, während die parasympathische gleichzeitig sinkt – ein Zustand, der als sympathische Hypertonie bezeichnet wird – geht dem häufig eine Phase latenter Ermüdung voraus, die sich erst später in Leistungsstagnation oder offenem Übertraining zeigt.</p>
+
+    <div class="highlight highlight-orange">
+      <strong>Was das für dich bedeutet</strong>
+      <p>Ein einzelner niedriger HRV-Wert an einem Morgen ist meist Rauschen – schlechter Schlaf, ein Glas Wein am Vorabend oder einfach normale Tagesschwankung. Erst ein anhaltender Abwärtstrend über mehrere Tage hinweg, besonders in Kombination mit erhöhter Ruheherzfrequenz und subjektiver Erschöpfung, ist das Muster, das in Studien tatsächlich mit beginnender Überlastung zusammenhängt.</p>
+    </div>
+
+    <table class="food-table">
+      <thead>
+        <tr><th>Signal</th><th>Einzelner Tag</th><th>Über mehrere Tage anhaltend</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Niedrigere HRV als üblich</td><td><span class="badge badge-mid">Meist normal</span></td><td><span class="badge badge-low">Ernst nehmen</span></td></tr>
+        <tr><td>Erhöhte Ruheherzfrequenz</td><td><span class="badge badge-mid">Kann Zufall sein</span></td><td><span class="badge badge-low">Warnsignal kombiniert mit HRV</span></td></tr>
+        <tr><td>Subjektiv schlechter Schlaf</td><td><span class="badge badge-mid">Einzelfall</span></td><td><span class="badge badge-low">Verstärkt das Bild</span></td></tr>
+        <tr><td>Stabile oder steigende HRV</td><td><span class="badge badge-high">Gutes Zeichen</span></td><td><span class="badge badge-high">Bereit für höhere Belastung</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>So integrierst du HRV sinnvoll in deinen Trainingsalltag</h2>
+
+    <div class="plan-grid">
+      <div class="plan-day">
+        <div class="plan-day-name">Zeitpunkt</div>
+        <div class="plan-day-title">Direkt nach dem Aufwachen</div>
+        <div class="plan-day-desc">Liegend oder stehend, vor Kaffee, vor dem Smartphone – immer unter denselben Bedingungen.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Auswertung</div>
+        <div class="plan-day-title">Rollierender 7-Tage-Schnitt</div>
+        <div class="plan-day-desc">Einzelwerte streuen stark; der Trend über eine Woche ist aussagekräftiger als jeder Tageswert.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Kombination</div>
+        <div class="plan-day-title">HRV + subjektives Befinden</div>
+        <div class="plan-day-desc">Schlafqualität, Muskelkater und Stimmung zusammen mit der Zahl betrachten, nie isoliert.</div>
+      </div>
+    </div>
+
+    <h3>Fünf Praxisregeln für HRV-gestütztes Training</h3>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><div><strong>Miss immer unter identischen Bedingungen.</strong> Gleiche Uhrzeit, gleiche Körperposition, vor Koffein – sonst vergleichst du Äpfel mit Birnen.</div></li>
+      <li><span class="praxis-icon">2</span><div><strong>Interpretiere den Trend, nicht den Tageswert.</strong> Ein rollierender 7-Tage-Durchschnitt gleicht normale Tagesschwankungen aus und zeigt echte Veränderungen.</div></li>
+      <li><span class="praxis-icon">3</span><div><strong>Kombiniere HRV mit subjektiven Markern.</strong> Laut Studienlage sind Zahl und Gefühl zusammen zuverlässiger als jede Metrik allein.</div></li>
+      <li><span class="praxis-icon">4</span><div><strong>Passe Umfang und Intensität an, statt komplett zu pausieren.</strong> Bei sinkender HRV reicht oft eine leichtere Einheit – außer bei klaren Krankheitszeichen.</div></li>
+      <li><span class="praxis-icon">5</span><div><strong>Erwarte moderate, keine dramatischen Effekte.</strong> Die Meta-Analyse zeigt reale, aber kleine Vorteile bei Fitness und Leistung – der größte Nutzen liegt im Vermeiden von Fehlanpassung.</div></li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Das Fazit in einem Satz</strong>
+      <p>HRV ersetzt kein Trainingsprogramm, aber sie liefert ein objektives Frühwarnsystem, das dir sagt, ob dein Körper heute Vollgas oder eine ruhigere Einheit verträgt – solange du sie über Tage hinweg liest, nicht einzeln.</p>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Alle Inhalte dieses Artikels dienen ausschließlich der allgemeinen Information und ersetzen keine individuelle medizinische Beratung. HRV-Werte von Consumer-Wearables sind nicht mit klinischer EKG-Diagnostik gleichzusetzen. Bei anhaltend niedrigen Werten, unklarer Erschöpfung oder Herz-Kreislauf-Beschwerden sprich mit einer Ärztin oder einem Arzt.
+    </div>
+
+    <!-- Sources -->
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/34639599/" target="_blank" rel="noopener">Manresa-Rocamora, A., Sarabia, J.M., Javaloyes, A., Flatt, A.A., Moya-Ramón, M.: Heart Rate Variability-Guided Training for Enhancing Cardiac-Vagal Modulation, Aerobic Fitness, and Endurance Performance: A Methodological Systematic Review with Meta-Analysis. Int J Environ Res Public Health (2021), doi: 10.3390/ijerph181910299</a></li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3741143/" target="_blank" rel="noopener">Fatigue Shifts and Scatters Heart Rate Variability in Elite Endurance Athletes – HRV-Muster und Übertraining bei Ausdauerathlet:innen (PMC)</a></li>
+        <li><a href="https://www.nature.com/articles/s41598-025-13540-z" target="_blank" rel="noopener">Individual training prescribed by heart rate variability, heart rate and well-being scores in experienced cyclists. Scientific Reports (2025)</a></li>
+        <li><a href="https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2025.1578478/full" target="_blank" rel="noopener">Impact of heart rate variability-based exercise prescription: self-guided by technology and trainer-guided exercise in sedentary adults. Frontiers in Sports and Active Living (2025)</a></li>
+        <li><a href="https://www.jsams.org/article/S1440-2440(21)00108-0/fulltext" target="_blank" rel="noopener">Monitoring and adapting endurance training on the basis of heart rate variability monitored by wearable technologies: A systematic review with meta-analysis. Journal of Science and Medicine in Sport (2021)</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>HRV misst Millisekunden-Schwankungen zwischen Herzschlägen, nicht die Herzfrequenz selbst</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Meta-Analyse (2021): SMD+ 0,50 für verbesserten Vagustonus durch HRV-gesteuertes Training</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Ruheherzfrequenz verbesserte sich in Studien nicht signifikant stärker als bei starren Plänen</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Sympathische Hypertonie kündigt Übertraining oft an, bevor Leistungseinbruch spürbar wird</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Rollierender 7-Tage-Schnitt ist aussagekräftiger als jeder Einzelwert</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 Wie stark wiegt welches Signal?</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Aussagekraft für Trainingssteuerung laut Studienlage:</p>
+      <div class="dose-row">
+        <span class="dose-label">7-Tage-Trend</span>
+        <span class="dose-track"><span class="dose-fill" style="width:90%"></span></span>
+        <span class="dose-val">Hoch</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">HRV + Befinden</span>
+        <span class="dose-track"><span class="dose-fill" style="width:80%"></span></span>
+        <span class="dose-val">Hoch</span>
+      </div>
+      <div class="dose-row">
+        <span class="dose-label">Einzelwert</span>
+        <span class="dose-track"><span class="dose-fill" style="width:25%"></span></span>
+        <span class="dose-val">Gering</span>
+      </div>
+      <div class="target-box">
+        <div class="target-val">7 Tage</div>
+        <div class="target-label">Empfohlener Auswertungszeitraum</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über Herzratenvariabilität, Übertraining und die richtige Trainingssteuerung in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:background 0.2s;"
+         onmouseover="this.style.background='#40916c'" onmouseout="this.style.background='#2d6a4f'">
+        Jetzt Quiz starten →
+      </a>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Quiz Section -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>❤️ Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu Herzratenvariabilität, Trainingssteuerung und Übertraining</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  // ─── QUIZ DATA ───────────────────────────────────────────────────
+  const questions = [
+    {
+      q: "Was misst die Herzratenvariabilität (HRV) genau?",
+      options: [
+        "Die durchschnittliche Herzfrequenz pro Minute",
+        "Die Millisekunden-Schwankungen zwischen aufeinanderfolgenden Herzschlägen",
+        "Den Blutdruck in Ruhe",
+        "Die maximale Sauerstoffaufnahme (VO2max)"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "HRV beschreibt die Variation der Zeitabstände zwischen aufeinanderfolgenden Herzschlägen (RR-Intervalle) – nicht die Herzfrequenz selbst. Ein gesundes Nervensystem lässt diese Abstände leicht schwanken."
+      }
+    },
+    {
+      q: "Wie stark war der Effekt (SMD) von HRV-gesteuertem Training auf vagus-bezogene HRV-Werte in der Meta-Analyse von Manresa-Rocamora et al. (2021)?",
+      options: [
+        "SMD 0,50 – ein moderater, signifikanter Effekt",
+        "SMD 0,05 – praktisch kein Effekt",
+        "SMD 2,50 – ein extrem großer Effekt",
+        "Die Studie fand keinen messbaren Effekt"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "✅ Genau!",
+        wrong: "❌ Das trifft es nicht.",
+        body: "Die Meta-Analyse fand eine standardisierte Mittelwertdifferenz von 0,50 zugunsten von HRV-gesteuertem Training bei vagus-bezogenen HRV-Indizes – ein moderater, statistisch signifikanter Vorteil gegenüber starren Trainingsplänen."
+      }
+    },
+    {
+      q: "Welches Muster deutete in der Studie mit Elite-Ausdauerathlet:innen auf beginnende Überlastung hin?",
+      options: [
+        "Ein Anstieg der sympathischen Aktivität bei gleichzeitig sinkender parasympathischer Aktivität (sympathische Hypertonie)",
+        "Eine kurzfristig erhöhte Herzfrequenz direkt nach dem Training",
+        "Ein einmalig niedriger HRV-Wert an einem einzelnen Tag",
+        "Ein Anstieg der Körpertemperatur um mehr als 1 °C"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Das ist nicht das beschriebene Muster.",
+        body: "Sympathische Hypertonie – steigende sympathische bei sinkender parasympathischer Aktivität – ging in der Studie häufig einer Phase latenter Ermüdung voraus, bevor sich Leistungseinbruch überhaupt zeigte."
+      }
+    },
+    {
+      q: "Welcher Auswertungszeitraum wird empfohlen, statt einzelne HRV-Werte zu interpretieren?",
+      options: [
+        "Ein rollierender 7-Tage-Durchschnitt",
+        "Ausschließlich der Wert eines einzelnen Morgens",
+        "Ein Jahresdurchschnitt",
+        "Es gibt keinen empfohlenen Auswertungszeitraum"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "✅ Gut erkannt!",
+        wrong: "❌ Nicht ganz.",
+        body: "Einzelwerte streuen stark durch normale Tagesschwankungen. Ein rollierender 7-Tage-Durchschnitt gleicht dieses Rauschen aus und zeigt echte Trends deutlich zuverlässiger."
+      }
+    },
+    {
+      q: "Wofür war HRV-gesteuertes Training laut Meta-Analyse NICHT signifikant besser als festgelegtes Training?",
+      options: [
+        "Die Ruheherzfrequenz (Resting Heart Rate)",
+        "Vagus-bezogene HRV-Indizes",
+        "Die Wahrscheinlichkeit negativer Trainingsreaktionen",
+        "Nichts davon – alle Werte verbesserten sich signifikant stärker"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "✅ Genau richtig!",
+        wrong: "❌ Das passt nicht zur Studie.",
+        body: "Bei der reinen Ruheherzfrequenz zeigte sich kein signifikanter Unterschied zwischen HRV-gesteuertem und starrem Training – der klare Vorteil lag bei den vagus-bezogenen HRV-Indizes und einer geringeren Rate negativer Trainingsreaktionen."
+      }
+    }
+  ];
+
+  // ─── QUIZ STATE ────────────────────────────────────────────────
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    const resultEl = document.getElementById('quiz-result');
+    resultEl.style.display = 'block';
+
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 HRV-Experte!';
+      subtitle = 'Perfekt. Du kennst die Studienlage zur Herzratenvariabilität und weißt, wie du Training und Erholung datenbasiert steuerst.';
+      badges = ['🎯 100 % korrekt', '❤️ Recovery-Profi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem – scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b =>
+      `<span class="result-badge">${b}</span>`
+    ).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI HRV-Quiz erreicht! ❤️ Wusstest du, dass HRV-gesteuertes Training laut Meta-Analyse den Vagustonus signifikant stärker verbessert als starre Trainingspläne? Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Herzratenvariabilität im Wissenschafts-Check – TRHI Quiz', text, url: window.location.href });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        alert('Link in die Zwischenablage kopiert! 📋');
+      });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

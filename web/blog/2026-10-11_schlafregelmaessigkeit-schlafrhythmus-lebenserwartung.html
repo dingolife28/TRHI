@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gleiche Schlafenszeit statt mehr Schlaf? Was 60.977 Menschen über Schlafregelmäßigkeit zeigen | TRHI</title>
+  <meta name="description" content="Wann du schläfst, kann für die Lebenserwartung wichtiger sein als wie lange: Eine UK-Biobank-Studie (Sleep 2024) zeigt bis zu 48 % geringere Sterblichkeit bei regelmäßigem Schlaf-Wach-Rhythmus. Dazu neue Daten (Nature Communications 2026) zum Aufholschlaf." />
+  <meta name="keywords" content="Schlafregelmäßigkeit, Sleep Regularity Index, Schlafrhythmus, Schlafdauer, Aufholschlaf, Lebenserwartung, UK Biobank, Schlaf" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --orange: #f4a261;
+      --orange-dark: #e76f51;
+      --text: #1a1a2e;
+      --text-light: #555;
+      --bg: #f8fdf9;
+      --white: #ffffff;
+      --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--green-pale);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-category {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 620px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 1.5rem;
+    }
+    .stat-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--orange); }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .article-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .article-card { padding: 1.5rem; }
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .article-card p {
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .article-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      border-left: 4px solid var(--green-dark);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .highlight strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .highlight p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--green-dark);
+    }
+    .highlight-orange {
+      background: linear-gradient(135deg, #fdebd0, #fad7a0);
+      border-left-color: var(--orange-dark);
+    }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    /* Praxistipps */
+    .praxis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .praxis-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--green-pale);
+      font-size: 0.97rem;
+    }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--green-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Tabelle */
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .food-table .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-high { background: #d8f3dc; color: var(--green-dark); }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #ffe5d9; color: #9d2c00; }
+
+    /* Wochenplan / Tagesplan */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .plan-day {
+      border: 2px solid var(--green-pale);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: #f8fdf9;
+    }
+    .plan-day-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 0.25rem;
+    }
+    .plan-day-title { font-weight: 700; color: var(--green-dark); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .plan-day-desc { font-size: 0.8rem; color: var(--text-light); }
+
+
+    /* Sources */
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    .disclaimer {
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .sidebar-card h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-dark);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .key-fact {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .key-fact-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      background: var(--green-light);
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+    .target-box {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+
+    /* Dosis-Balken */
+    .dose-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.8rem; }
+    .dose-label { width: 110px; flex-shrink:0; color: var(--text-light); }
+    .dose-track { flex:1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow:hidden; }
+    .dose-fill { height:100%; background: linear-gradient(90deg, var(--green-light), var(--green-dark)); border-radius:6px; }
+    .dose-val { width: 60px; flex-shrink:0; text-align:right; font-weight:700; color: var(--green-dark); }
+
+    /* ── QUIZ ── */
+    .quiz-section {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%);
+      padding: 4rem 1.5rem;
+      color: white;
+    }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .quiz-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .quiz-progress-bar-wrap {
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .quiz-progress-bar {
+      background: var(--orange);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-question-num {
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: white;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: rgba(82,183,136,0.25);
+      border-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .quiz-feedback .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+
+    .quiz-next-btn {
+      margin-top: 1.2rem;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 5px solid var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.83rem;
+    }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry {
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f17;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">😴 Schlaf im Check</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Schlaf &amp; Langlebigkeit</span>
+    <h1>Nicht nur wie lange, sondern <em>wann</em> du schläfst:<br>Was 60.977 Menschen über den Schlafrhythmus verraten</h1>
+    <p class="hero-sub">Sieben bis neun Stunden Schlaf: Das ist die Standardempfehlung. Doch eine große Auswertung der UK Biobank zeigt, dass die Regelmäßigkeit von Einschlaf- und Aufwachzeit das Sterberisiko besser vorhersagte als die reine Schlafdauer. Neue Daten von 2026 klären zudem, was nach einer kurzen Nacht hilft.</p>
+    <div class="hero-meta">
+      <span>📅 11. Oktober 2026</span>
+      <span>🕑 ca. 6 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">60.977</div>
+      <div class="stat-label">UK-Biobank-Teilnehmende mit sieben Tagen Bewegungssensor-Daten (Sleep 2024)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">20–48<span> %</span></div>
+      <div class="stat-label">geringere Gesamtsterblichkeit in den vier regelmäßigsten Fünfteln gegenüber dem unregelmäßigsten</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">85.618</div>
+      <div class="stat-label">Teilnehmende in der Analyse zu Schlafmangel und Aufholschlaf (Nature Communications 2026)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">81</div>
+      <div class="stat-label">mittlerer Sleep-Regularity-Index der Studiengruppe (Skala 0–100)</div>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+
+  <article class="article-card">
+
+    <p>Zwei Menschen schlafen im Schnitt jeweils sieben Stunden. Der eine geht jeden Abend gegen 23 Uhr ins Bett und steht um 6 Uhr auf. Der andere kommt an manchen Tagen um 22 Uhr ins Bett, an anderen um 2 Uhr, und schläft dafür am Wochenende bis mittags. Auf dem Papier ist ihr Schlaf gleich. Für die Forschung ist er es nicht: Der zweite hatte in einer Auswertung von knapp 61.000 Briten ein deutlich höheres Risiko, in den folgenden Jahren zu sterben.</p>
+
+    <h2>Was die UK-Biobank-Studie zeigt: Regelmäßigkeit schlägt Dauer</h2>
+
+    <p>Ein Team der Monash University und des Brigham and Women's Hospital wertete 2024 in der Fachzeitschrift <em>Sleep</em> Daten von 60.977 Teilnehmenden der UK Biobank aus (Durchschnittsalter 62,8 Jahre, 55 % Frauen). Alle trugen eine Woche lang einen Beschleunigungssensor am Handgelenk, insgesamt über zehn Millionen Stunden Daten. Daraus berechneten die Forschenden den Sleep Regularity Index (SRI). Er gibt an, wie wahrscheinlich es ist, dass du zu zwei Zeitpunkten im Abstand von 24 Stunden im gleichen Zustand bist, also beide Male schläfst oder beide Male wach bist. 100 wäre ein perfekt gleicher Rhythmus, 0 ein zufälliger. Der mittlere Wert der Gruppe lag bei 81.</p>
+
+    <p>Im Beobachtungszeitraum von bis zu 7,8 Jahren starben 1.859 Teilnehmende. Verglichen mit dem unregelmäßigsten Fünftel hatten die vier regelmäßigeren Fünftel ein um 20 bis 48 % geringeres Risiko, an irgendeiner Ursache zu sterben. Bei Krebs lag die Spanne bei 16 bis 39 %, bei Herz-Kreislauf- und Stoffwechselerkrankungen bei 22 bis 57 %. Die Zahlen sind für Alter, Geschlecht, Lebensstil und Vorerkrankungen bereinigt.</p>
+
+    <div class="highlight">
+      <strong>Kernbefund</strong>
+      <p>Der SRI sagte die Gesamtsterblichkeit besser voraus als die Schlafdauer. Das heißt nicht, dass Dauer egal ist, sondern dass ein stabiler Rhythmus ein eigener, bisher unterschätzter Faktor sein dürfte.</p>
+    </div>
+
+    <p>Eine wichtige Einschränkung: Es ist eine Beobachtungsstudie. Wer krank ist oder in Schichten arbeitet, schläft oft unregelmäßiger, und ein Teil des Zusammenhangs kann auf solche Faktoren zurückgehen, trotz statistischer Bereinigung. Außerdem zeigte eine Methodenarbeit von 2026 in <em>Sleep</em>, dass zwei gängige Rechenprogramme für denselben Datensatz deutlich unterschiedliche SRI-Werte lieferten und teils die Ergebnisse veränderten. Absolute Zahlen aus Fitness-Apps sind also nur Anhaltspunkte.</p>
+
+    <h2>Warum ein fester Rhythmus wirken könnte</h2>
+
+    <p>Dein Körper arbeitet mit einer inneren Uhr, die Hormone, Körpertemperatur, Blutdruck und Stoffwechsel auf die Tageszeit abstimmt. Wechselt der Schlafzeitpunkt ständig, muss sich diese Uhr immer wieder neu einstellen, ähnlich wie bei einem kleinen Jetlag, den man sich selbst verpasst. Als Mechanismus wird diskutiert, dass das den Blutzucker, den Blutdruck und entzündliche Prozesse ungünstig beeinflusst. Belegt ist die Kausalkette beim Menschen bislang nicht, die Daten liefern Hinweise, keine Beweise.</p>
+
+    <div class="highlight highlight-orange">
+      <strong>Neu: Männer womöglich anfälliger</strong>
+      <p>Eine noch nicht begutachtete Vorabveröffentlichung (medRxiv, August 2026) mit 73.647 Erwachsenen fand, dass Männer häufiger sehr unregelmäßig schliefen (SRI unter 60) und bei diesen Werten tendenziell stärker erhöhte Sterberaten zeigten. Der statistische Interaktionstest war jedoch nicht signifikant. Behandle das als Hinweis, nicht als Ergebnis.</p>
+    </div>
+
+    <h2>Kurze Nacht? Dann hilft der Ausgleich</h2>
+
+    <p>Im April 2026 erschien in <em>Nature Communications</em> eine Analyse mit 85.618 UK-Biobank-Teilnehmenden (Durchschnittsalter 61,8 Jahre, Nachbeobachtung median 8,0 Jahre). Die Forschenden schauten, wie sich Nächte mit zu wenig Schlaf auf die folgenden Nächte auswirken. Wer wiederholt zu wenig schlief und das nicht ausglich, hatte ein höheres Sterberisiko als Menschen mit regelmäßigem Schlaf. Wer nach einer kurzen Nacht in der folgenden Zeit mehr schlief, zeigte dagegen keinen signifikant erhöhten Wert. Das Ergebnis ließ sich in einer unabhängigen US-Kohorte (NHANES, 4.586 Personen) bestätigen.</p>
+
+    <table class="food-table">
+      <thead>
+        <tr><th>Muster</th><th>Sterberisiko im Vergleich zu regelmäßigem Schlaf</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Schlafmangel ohne Ausgleich (stark)</td><td><span class="badge badge-low">erhöht</span></td></tr>
+        <tr><td>Schlafmangel ohne Ausgleich (moderat)</td><td><span class="badge badge-mid">erhöht, v. a. bei Kurzschläfern</span></td></tr>
+        <tr><td>Schlafmangel mit Ausgleich</td><td><span class="badge badge-high">nicht signifikant erhöht</span></td></tr>
+      </tbody>
+    </table>
+
+    <p>Das ist kein Freibrief für das Wochenende als Schlafdepot. Der Ausgleich in der Studie kam in den Tagen nach dem Defizit, und die beiden Befunde lassen sich verbinden: Wer sein Muster stabil hält und nach einer kurzen Nacht moderat nachholt, fährt vermutlich besser als jemand, der unter der Woche chronisch zu wenig schläft und am Wochenende extrem verschiebt.</p>
+
+    <h2>So setzt du es um</h2>
+
+    <div class="plan-grid">
+      <div class="plan-day">
+        <div class="plan-day-name">Anker</div>
+        <div class="plan-day-title">Feste Aufstehzeit</div>
+        <div class="plan-day-desc">Die Aufstehzeit ist leichter zu kontrollieren als die Einschlafzeit und taktet deine innere Uhr.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Spielraum</div>
+        <div class="plan-day-title">Wochenende ±1 Std.</div>
+        <div class="plan-day-desc">Eine praktische Faustregel, keine Studiengrenze: je kleiner die Abweichung, desto stabiler der Rhythmus.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Nach kurzer Nacht</div>
+        <div class="plan-day-title">Früher ins Bett</div>
+        <div class="plan-day-desc">Lieber am Abend etwas vorverlegen als am Morgen deutlich später aufstehen.</div>
+      </div>
+    </div>
+
+    <h3>Fünf Praxistipps</h3>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><div><strong>Lege eine Aufstehzeit fest und halte sie sieben Tage lang.</strong> Stelle den Wecker auch am Wochenende, höchstens eine Stunde später als unter der Woche.</div></li>
+      <li><span class="praxis-icon">2</span><div><strong>Hole Tageslicht in den ersten 30 Minuten nach dem Aufstehen.</strong> Ein Frühstück am Fenster oder ein kurzer Weg nach draußen hilft der inneren Uhr, sich zu synchronisieren.</div></li>
+      <li><span class="praxis-icon">3</span><div><strong>Miss, bevor du optimierst.</strong> Viele Tracker zeigen Schlafkonstanz an. Beobachte zwei Wochen den Trend, statt dich an einzelnen Zahlen oder Nächten zu messen.</div></li>
+      <li><span class="praxis-icon">4</span><div><strong>Führe ein 20-Minuten-Abendritual ein.</strong> Licht dimmen, Bildschirm weg, immer dieselbe Abfolge. Der Körper lernt, dass jetzt die Schlafphase beginnt.</div></li>
+      <li><span class="praxis-icon">5</span><div><strong>Plane Schichtdienst und Reisen bewusst.</strong> Wenn der Rhythmus beruflich wackelt, halte wenigstens die freien Tage stabil und sprich bei anhaltenden Problemen mit deiner Ärztin oder deinem Arzt.</div></li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Das Fazit in einem Satz</strong>
+      <p>Wenn du nur eine Sache am Schlaf änderst, mach deine Aufstehzeit zur Konstante, denn ein stabiler Rhythmus hing in großen Kohorten stärker mit der Lebenserwartung zusammen als die Zahl der Stunden.</p>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Alle Inhalte dieses Artikels dienen ausschließlich der allgemeinen Information und ersetzen keine individuelle medizinische Beratung. Bei anhaltenden Schlafstörungen, Schnarchen mit Atemaussetzern, starker Tagesmüdigkeit oder wenn du Medikamente einnimmst, sprich mit einer Ärztin oder einem Arzt.
+    </div>
+
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://doi.org/10.1093/sleep/zsad253" target="_blank" rel="noopener">Windred DP et al.: Sleep regularity is a stronger predictor of mortality risk than sleep duration: A prospective cohort study. Sleep (2024), doi: 10.1093/sleep/zsad253</a></li>
+        <li><a href="https://doi.org/10.1038/s41467-026-72461-1" target="_blank" rel="noopener">Li X et al.: Acute sleep rebound following sleep restriction is associated with reduced mortality risk. Nature Communications (2026), doi: 10.1038/s41467-026-72461-1</a></li>
+        <li><a href="https://doi.org/10.1093/sleep/zsaf299" target="_blank" rel="noopener">Czeisler ME et al.: Comparison of Sleep Regularity Index scores calculated by open-source packages (RIRI statement). Sleep (2026), doi: 10.1093/sleep/zsaf299</a></li>
+        <li><a href="https://doi.org/10.64898/2026.08.06.26359893" target="_blank" rel="noopener">Czeisler ME et al.: Sex differences in sleep regularity and its associations with mortality. medRxiv-Vorabveröffentlichung, nicht begutachtet (2026), doi: 10.64898/2026.08.06.26359893</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Der Sleep Regularity Index (0–100) misst, wie gleichförmig dein Schlaf-Wach-Rhythmus von Tag zu Tag ist</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Regelmäßiger Schlaf: 20–48 % geringere Gesamtsterblichkeit gegenüber dem unregelmäßigsten Fünftel (Sleep 2024)</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Der SRI sagte Sterblichkeit besser voraus als die Schlafdauer</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Ausgleich nach Schlafmangel war nicht mit erhöhtem Risiko verbunden (Nat Commun 2026)</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Beobachtungsdaten: Zusammenhänge, kein Kausalbeweis</div></div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 Regelmäßigster vs. unregelmäßigster Schlaf</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Bis zu so viel geringeres Risiko (Spanne der oberen vier Fünftel):</p>
+      <div class="dose-row"><span class="dose-label">Herz &amp; Stoffw.</span><span class="dose-track"><span class="dose-fill" style="width:57%"></span></span><span class="dose-val">bis −57 %</span></div>
+      <div class="dose-row"><span class="dose-label">Gesamt</span><span class="dose-track"><span class="dose-fill" style="width:48%"></span></span><span class="dose-val">bis −48 %</span></div>
+      <div class="dose-row"><span class="dose-label">Krebs</span><span class="dose-track"><span class="dose-fill" style="width:39%"></span></span><span class="dose-val">bis −39 %</span></div>
+      <div class="target-box">
+        <div class="target-val">Konstante</div>
+        <div class="target-label">Aufstehzeit, auch am Wochenende</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über Schlafrhythmus, Aufholschlaf und Sterberisiko in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:background 0.2s;"
+         onmouseover="this.style.background='#40916c'" onmouseout="this.style.background='#2d6a4f'">
+        Jetzt Quiz starten →
+      </a>
+    </div>
+
+  </aside>
+</div>
+
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>😴 Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu Schlafrhythmus, Aufholschlaf und Sterberisiko</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Was misst der Sleep Regularity Index (SRI)?",
+      options: [
+        "Die Gesamtdauer des Schlafs pro Nacht",
+        "Wie gleichförmig dein Schlaf-Wach-Rhythmus von Tag zu Tag ist",
+        "Den Anteil des Tiefschlafs",
+        "Die Zahl der nächtlichen Aufwachphasen"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "Der SRI gibt an, wie wahrscheinlich du zu zwei Zeitpunkten im Abstand von 24 Stunden im selben Zustand bist (schlafend oder wach). 100 bedeutet einen perfekt gleichen Rhythmus."
+      }
+    },
+    {
+      q: "Wie viele Personen gingen in die UK-Biobank-Analyse zu Schlafregelmäßigkeit und Sterblichkeit (Sleep, 2024) ein?",
+      options: [
+        "Rund 600",
+        "Rund 6.000",
+        "60.977",
+        "Rund 6 Millionen"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Genau!",
+        wrong: "❌ Das trifft es nicht.",
+        body: "Die Studie nutzte Beschleunigungssensor-Daten von 60.977 Teilnehmenden mit über zehn Millionen Stunden Aufzeichnung."
+      }
+    },
+    {
+      q: "Wie viel geringer war die Gesamtsterblichkeit in den vier regelmäßigeren Fünfteln im Vergleich zum unregelmäßigsten Fünftel?",
+      options: [
+        "Um 2 bis 5 %",
+        "Um 20 bis 48 %",
+        "Um 60 bis 80 %",
+        "Es gab keinen Unterschied"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Das war es nicht.",
+        body: "Die Spanne lag bei 20 bis 48 % niedrigerem Risiko, bereinigt für Alter, Geschlecht, Lebensstil und Gesundheitsfaktoren. Es bleiben Zusammenhänge aus einer Beobachtungsstudie."
+      }
+    },
+    {
+      q: "Was fand die Nature-Communications-Studie (2026) zum Ausgleich nach Schlafmangel?",
+      options: [
+        "Aufholschlaf erhöht das Sterberisiko zusätzlich",
+        "Wer nach Schlafmangel mehr schlief, hatte kein signifikant erhöhtes Risiko",
+        "Aufholschlaf hat keinerlei Bedeutung",
+        "Nur Schlaf am Wochenende zählt"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Gut erkannt!",
+        wrong: "❌ Nicht ganz.",
+        body: "Schlafmangel mit anschließendem Ausgleich war nicht signifikant mit höherer Sterblichkeit verbunden. Schlafmangel ohne Ausgleich dagegen schon. Das Ergebnis wurde in einer US-Kohorte bestätigt."
+      }
+    },
+    {
+      q: "Welchen Tipp aus dem Artikel kannst du am leichtesten sofort umsetzen, um deinen Rhythmus zu stabilisieren?",
+      options: [
+        "Jeden Abend exakt dieselbe Einschlafminute erzwingen",
+        "Eine feste Aufstehzeit festlegen, auch am Wochenende",
+        "Am Wochenende bis mittags schlafen",
+        "Den Wecker ganz abschaffen"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Genau richtig!",
+        wrong: "❌ Das ist nicht der Tipp.",
+        body: "Die Aufstehzeit lässt sich leichter kontrollieren als der Einschlafzeitpunkt und taktet deine innere Uhr. Am Wochenende gilt als Faustregel höchstens eine Stunde Abweichung."
+      }
+    }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    document.getElementById('quiz-result').style.display = 'block';
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Schlaf-Profi!';
+      subtitle = 'Perfekt. Du kennst die Studienlage zu Schlafrhythmus und Aufholschlaf und weißt, worauf es ankommt.';
+      badges = ['🎯 100 % korrekt', '😴 Rhythmus-Profi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem, scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b => `<span class="result-badge">${b}</span>`).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI Schlaf-Quiz erreicht! 😴 Wusstest du, dass ein fester Schlafrhythmus die Lebenserwartung besser vorhersagt als die reine Schlafdauer? Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Schlafrhythmus – TRHI Quiz', text, url: window.location.href });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        alert('Link in die Zwischenablage kopiert! 📋');
+      });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

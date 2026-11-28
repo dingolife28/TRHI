@@ -4,6 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/app_theme.dart';
 import '../i18n/language_scope.dart';
+import '../blog/blog_link.dart';
 import 'mandala_layer.dart';
 import 'sticker_card.dart';
 import 'cellular_resonance_background.dart';
@@ -318,7 +319,7 @@ class _ArticlePreview extends StatelessWidget {
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
-        onTap: () => GoRouter.of(context).go('/blog'),
+        onTap: openBlogIndex,
         child: Container(
           padding: const EdgeInsets.all(AppSpacing.xxl),
           decoration: BoxDecoration(
@@ -452,7 +453,7 @@ class _BodyDesktop extends StatelessWidget {
                     child: Text(t.ctaPrimary),
                   ),
                   OutlinedButton(
-                    onPressed: () => GoRouter.of(context).go('/blog'),
+                    onPressed: openBlogIndex,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.onDark,
                       side: const BorderSide(color: AppColors.hairlineDark),
@@ -506,7 +507,7 @@ class _BodyMobile extends StatelessWidget {
               child: Text(t.ctaPrimary),
             ),
             OutlinedButton(
-              onPressed: () => GoRouter.of(context).go('/blog'),
+              onPressed: openBlogIndex,
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.onDark,
                 side: const BorderSide(color: AppColors.hairlineDark),

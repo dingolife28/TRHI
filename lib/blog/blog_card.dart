@@ -12,7 +12,16 @@ class BlogCard extends StatelessWidget {
   final BlogPost post;
   final bool onDark;
 
-  const BlogCard({super.key, required this.post, this.onDark = false});
+  /// Ueberschreibt das Standard-Ziel. Die Startseiten-Vorschau zeigt auf die
+  /// statischen Blog-Seiten unter /blog/, nicht auf den alten In-App-Blog.
+  final VoidCallback? onTap;
+
+  const BlogCard({
+    super.key,
+    required this.post,
+    this.onDark = false,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +33,7 @@ class BlogCard extends StatelessWidget {
     final dateStr = DateFormat('d. MMM yyyy', lang.code).format(post.publishedAt);
 
     return GestureDetector(
-      onTap: () => context.go('/blog/${post.slug}'),
+      onTap: onTap ?? () => context.go('/blog/${post.slug}'),
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.xxl),
         decoration: BoxDecoration(

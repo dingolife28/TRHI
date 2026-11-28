@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anabole Resistenz: Warum dein Körper ab 50 mehr Protein braucht – und die meisten es falsch verteilen | TRHI</title>
+  <meta name="description" content="Ab dem 30. Lebensjahr verlierst du pro Jahrzehnt 3-8 % Muskelmasse. Der Grund ist nicht nur weniger Bewegung: Alternde Muskeln reagieren schwächer auf Protein. Was die Forschung zu Menge, Verteilung und Leucin zeigt – und was im Alltag wirklich zählt." />
+  <meta name="keywords" content="Anabole Resistenz, Sarkopenie, Protein, Muskelaufbau, Leucin, Muskelproteinsynthese, Krafttraining, Eiweißbedarf, Muskelmasse Alter, Whey Protein, Longevity" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --orange: #f4a261;
+      --orange-dark: #e76f51;
+      --text: #1a1a2e;
+      --text-light: #555;
+      --bg: #f8fdf9;
+      --white: #ffffff;
+      --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--green-pale);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-category {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 600px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 1.5rem;
+    }
+    .stat-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--orange); }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .article-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .article-card { padding: 1.6rem; }
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .article-card p {
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .article-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      border-left: 4px solid var(--green-dark);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .highlight strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .highlight p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--green-dark);
+    }
+
+    .highlight-orange {
+      background: linear-gradient(135deg, #fdebd0, #fad7a0);
+      border-left-color: var(--orange-dark);
+    }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    /* Praxistipps */
+    .praxis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .praxis-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--green-pale);
+      font-size: 0.97rem;
+    }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--green-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Comparison Table */
+    .table-scroll { overflow-x: auto; }
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; min-width: 420px; }
+    .food-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .food-table .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-high { background: #d8f3dc; color: var(--green-dark); }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #ffe5d9; color: #9d2c00; }
+
+
+    /* Sources */
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    .disclaimer {
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .sidebar-card h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-dark);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .key-fact {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .key-fact-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      background: var(--green-light);
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+    .form-index {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .form-index-val { font-size: 1.6rem; font-weight: 800; }
+    .form-index-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+
+    /* Protein-Rechner */
+    .calc-input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 2px solid var(--green-pale);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 0.6rem;
+    }
+    .calc-input:focus { outline: none; border-color: var(--green-light); }
+    .calc-label { font-size: 0.78rem; color: var(--text-light); display: block; margin-bottom: 0.25rem; }
+    .calc-btn {
+      width: 100%;
+      background: var(--green-dark);
+      color: white;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .calc-btn:hover { background: var(--green-mid); }
+
+    /* ── QUIZ ── */
+    .quiz-section {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%);
+      padding: 4rem 1.5rem;
+      color: white;
+    }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .quiz-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Progress */
+    .quiz-progress-bar-wrap {
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .quiz-progress-bar {
+      background: var(--orange);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-question-num {
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: white;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: rgba(82,183,136,0.25);
+      border-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+    .quiz-option.correct {
+      background: rgba(82,183,136,0.35);
+      border-color: var(--green-light);
+    }
+    .quiz-option.wrong {
+      background: rgba(231,111,81,0.3);
+      border-color: var(--orange-dark);
+    }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .quiz-feedback .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+
+    .quiz-next-btn {
+      margin-top: 1.2rem;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    /* Score screen */
+    .quiz-result {
+      display: none;
+      text-align: center;
+      padding: 1rem 0;
+    }
+    .result-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 5px solid var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.83rem;
+    }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry {
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f17;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">🥩 Ernährung &amp; Muskulatur</span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Ernährung &amp; Muskulatur</span>
+    <h1>Anabole Resistenz: Warum dein Körper ab 50 mehr Protein braucht – und die meisten es <em>falsch verteilen</em></h1>
+    <p class="hero-sub">Ab dem 30. Lebensjahr verlierst du pro Jahrzehnt 3 bis 8 Prozent deiner Muskelmasse. Der Hauptgrund ist nicht Faulheit: Alternde Muskelzellen reagieren messbar schwächer auf denselben Reiz aus Protein und Training. Was die aktuelle Forschung zu Menge, Timing und Leucin zeigt – und was davon im Alltag tatsächlich zählt.</p>
+    <div class="hero-meta">
+      <span>📅 3. August 2026</span>
+      <span>🕑 ca. 7 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<!-- Stat Bar -->
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">3-8<span>%</span></div>
+      <div class="stat-label">Muskelverlust pro Jahrzehnt ab dem 30. Lebensjahr</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1,62<span> g</span></div>
+      <div class="stat-label">Protein pro kg Körpergewicht – Plateau der Meta-Analyse</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">20-30<span> g</span></div>
+      <div class="stat-label">Protein pro Mahlzeit für maximale Muskelproteinsynthese</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1.863</div>
+      <div class="stat-label">Teilnehmende in der Morton-Meta-Analyse (49 Studien)</div>
+    </div>
+  </div>
+</div>
+
+<!-- Article + Sidebar -->
+<div class="article-wrap">
+
+  <!-- Main Article -->
+  <article class="article-card">
+
+    <p>Es gibt eine Zahl, die in der Sportmedizin seit Jahren erstaunlich stabil bleibt: Ab etwa dem 30. Lebensjahr verliert ein durchschnittlicher Mensch pro Jahrzehnt 3 bis 8 Prozent seiner Skelettmuskelmasse – nach dem 60. Lebensjahr beschleunigt sich der Abbau zusätzlich. Wer 80 wird, hat ohne Gegenmaßnahmen oft ein Drittel seiner Muskulatur verloren. Der Fachbegriff dafür lautet Sarkopenie, und sie ist kein kosmetisches Problem: Sie sagt Stürze, Krankenhausaufenthalte, Verlust der Selbstständigkeit und Sterblichkeit vorher.</p>
+
+    <p>Die interessantere Frage ist das Warum. Die naheliegende Erklärung – ältere Menschen bewegen sich weniger und essen weniger – erklärt den Effekt nur teilweise. Ein zweiter, weniger bekannter Mechanismus spielt eine mindestens ebenso große Rolle: <strong>anabole Resistenz</strong>. Alternde Muskelzellen reagieren auf dieselbe Menge Protein und denselben Trainingsreiz mit einer deutlich schwächeren Aufbau-Antwort als junge Muskelzellen. Der Reiz kommt an, aber die Antwort fällt kleiner aus.</p>
+
+    <h2>Was anabole Resistenz konkret bedeutet</h2>
+
+    <p>Nach einer proteinreichen Mahlzeit steigt in der Muskulatur für einige Stunden die sogenannte Muskelproteinsynthese – der Körper baut neues Muskeleiweiß auf. Gleichzeitig läuft permanent Abbau. Über den Tag hinweg entscheidet die Bilanz aus beidem, ob Muskelmasse erhalten bleibt, wächst oder schwindet.</p>
+
+    <p>Bei jungen Erwachsenen genügen rund 20 Gramm hochwertiges Protein, um diese Synthese fast maximal anzukurbeln. Bei älteren Menschen liegt die Schwelle höher: Eine systematische Übersichtsarbeit, die 2026 in <em>Frontiers in Physiology</em> erschien, fasst die Evidenz so zusammen, dass ältere Muskeln zwar weiterhin auf Aminosäuren reagieren, dafür aber ein stärkeres Signal brauchen. Praktisch heißt das: Erst Portionen von etwa 30 bis 40 Gramm hochwertigem Protein bringen die Synthese bei über 60-Jährigen auf ein Niveau, das mit jungen Erwachsenen vergleichbar ist.</p>
+
+    <p>Verantwortlich dafür ist unter anderem die Aminosäure <strong>Leucin</strong>. Sie wirkt als Schaltersignal für den mTOR-Signalweg, der die Proteinsynthese startet. Ältere Muskelzellen sind für dieses Signal nicht taub – sie brauchen aber eine höhere Konzentration, um denselben Schalter umzulegen. Genau deshalb scheitern kleine, proteinarme Mahlzeiten im Alter besonders oft daran, überhaupt einen Aufbaureiz auszulösen.</p>
+
+    <div class="highlight">
+      <strong>🔬 Studienfakt</strong>
+      <p>Die Meta-Analyse von Morton und Kolleg:innen (British Journal of Sports Medicine, 2018) wertete 49 Studien mit 1.863 Teilnehmenden aus. Ergebnis: Die Dosis-Wirkungs-Kurve für Protein und Muskelaufbau flacht bei etwa 1,62 g pro Kilogramm Körpergewicht und Tag ab. Mehr Protein brachte im gepoolten Datensatz keine zusätzlichen Zuwächse.</p>
+    </div>
+
+    <h2>Wie viel Protein wirklich – und wo die Obergrenze liegt</h2>
+
+    <p>Die offizielle Referenzzufuhr für Erwachsene liegt in Deutschland bei rund 0,8 Gramm Protein pro Kilogramm Körpergewicht und Tag. Dieser Wert wurde abgeleitet, um einen Mangel zu verhindern – nicht, um Muskelmasse im Alter zu erhalten. Fachgesellschaften wie die europäische Ernährungsmedizin-Gesellschaft ESPEN und die PROT-AGE-Arbeitsgruppe empfehlen deshalb für Menschen über 65 deutlich mehr: <strong>1,0 bis 1,2 Gramm pro Kilogramm</strong>, bei Krankheit oder aktivem Training auch 1,2 bis 1,5 Gramm.</p>
+
+    <p>Für Menschen, die gezielt Krafttraining betreiben, liefert die erwähnte Morton-Meta-Analyse den klarsten Orientierungswert: Der Nutzen zusätzlicher Proteinzufuhr flacht bei rund 1,6 Gramm pro Kilogramm ab, das obere Konfidenzintervall reicht bis etwa 2,2 Gramm. Wer also 75 Kilogramm wiegt und regelmäßig trainiert, landet bei etwa 120 Gramm Protein täglich. Alles deutlich darüber liefert laut Datenlage keinen zusätzlichen Muskelnutzen – überschüssige Aminosäuren werden schlicht oxidiert.</p>
+
+    <p>Bemerkenswert ist ein zweiter Befund derselben Analyse: <strong>Die Gesamtmenge über den Tag war wichtiger als Timing oder Proteinquelle.</strong> Der oft beschworene "anabole Zeitfenster"-Mythos – man müsse innerhalb von 30 Minuten nach dem Training einen Shake trinken – hielt der gepoolten Auswertung nicht stand.</p>
+
+    <h2>Der unterschätzte Faktor: die Verteilung über den Tag</h2>
+
+    <p>Wenn Timing rund um das Training weniger wichtig ist als gedacht, gilt das nicht für die Verteilung über den gesamten Tag. Typische Ernährungsmuster in Europa sind stark unausgewogen: Das Frühstück liefert oft nur 10 bis 15 Gramm Protein, das Mittagessen 20, das Abendessen 40 bis 50. Für junge Erwachsene ist das relativ unproblematisch. Bei anaboler Resistenz jedoch bleibt die Morgenmahlzeit schlicht unter der Reizschwelle – ein aufbauwirksames Fenster fällt komplett aus.</p>
+
+    <p>Untersuchungen zur Proteinverteilung zeigen, dass eine gleichmäßigere Aufteilung die 24-Stunden-Muskelproteinsynthese verbessert – bei identischer Gesamtmenge. Drei bis vier Mahlzeiten mit jeweils 25 bis 40 Gramm Protein schlagen also ein Muster, bei dem 70 Prozent des Tagesproteins abends auf dem Teller landen.</p>
+
+    <div class="table-scroll">
+    <table class="food-table">
+      <thead>
+        <tr><th>Lebensmittel</th><th>Portion</th><th>Protein</th><th>Leucin-Gehalt</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Magerquark</td><td>250 g</td><td>~32 g</td><td><span class="badge badge-high">hoch</span></td></tr>
+        <tr><td>Hähnchenbrust</td><td>150 g</td><td>~35 g</td><td><span class="badge badge-high">hoch</span></td></tr>
+        <tr><td>Eier</td><td>3 Stück</td><td>~19 g</td><td><span class="badge badge-high">hoch</span></td></tr>
+        <tr><td>Linsen, gekocht</td><td>200 g</td><td>~18 g</td><td><span class="badge badge-mid">mittel</span></td></tr>
+        <tr><td>Skyr / griech. Joghurt</td><td>200 g</td><td>~20 g</td><td><span class="badge badge-high">hoch</span></td></tr>
+        <tr><td>Haferflocken</td><td>80 g</td><td>~11 g</td><td><span class="badge badge-low">niedrig</span></td></tr>
+        <tr><td>Tofu, fest</td><td>200 g</td><td>~24 g</td><td><span class="badge badge-mid">mittel</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="highlight highlight-orange">
+      <strong>⚡ Wichtig zu wissen</strong>
+      <p>Protein allein reicht nicht. Studien zeigen konsistent: Ohne begleitendes Krafttraining führt Proteinsupplementierung bei gesunden Erwachsenen kaum zu messbarem Muskelaufbau. Der Trainingsreiz macht die Muskelzelle erst empfänglich – das Protein liefert danach das Baumaterial. Umgekehrt bleibt Krafttraining bei chronisch zu niedriger Proteinzufuhr ebenfalls unter seinem Potenzial.</p>
+    </div>
+
+    <h2>Was Krafttraining zusätzlich leistet</h2>
+
+    <p>Der wirksamste bekannte Weg, anabole Resistenz zu durchbrechen, ist mechanische Belastung. Widerstandstraining erhöht die Empfindlichkeit der Muskelzelle für Aminosäuren für rund 24 Stunden – die Schwelle, ab der Protein einen Aufbaureiz auslöst, sinkt also messbar.</p>
+
+    <p>Der gesundheitliche Effekt reicht dabei weit über die Muskelmasse hinaus. Eine im <em>British Journal of Sports Medicine</em> veröffentlichte Meta-Analyse aus 16 prospektiven Studien fand für 30 bis 60 Minuten Krafttraining pro Woche ein um 10 bis 17 Prozent niedrigeres Risiko für Gesamtmortalität, Herz-Kreislauf-Erkrankungen, Krebs und Typ-2-Diabetes. Auffällig war die Kurvenform: Der Nutzen stieg bis etwa 60 Minuten pro Woche steil an und flachte danach ab. Man muss also nicht täglich ins Studio – zwei kurze, konsequente Einheiten pro Woche liegen bereits im gut belegten Bereich.</p>
+
+    <p>Neuere molekulare Arbeiten liefern eine Erklärung. Eine 2025 publizierte Untersuchung an älteren Männern zeigte, dass progressives Krafttraining in der Skelettmuskulatur die Aktivität von ATF4-gesteuerten und alterungsassoziierten Genprogrammen reduziert. Vereinfacht: Training verschiebt das Genexpressionsmuster gealterter Muskeln messbar in Richtung eines jüngeren Profils.</p>
+
+    <h2>Praxistipps: So setzt du das um</h2>
+
+    <ul class="praxis-list">
+      <li>
+        <span class="praxis-icon">1</span>
+        <span><strong>Rechne deinen Zielwert einmal aus.</strong> Körpergewicht in kg × 1,2 (ab 65 oder bei wenig Training) bis × 1,6 (bei regelmäßigem Krafttraining) = Gramm Protein pro Tag. Bei 75 kg sind das 90 bis 120 g.</span>
+      </li>
+      <li>
+        <span class="praxis-icon">2</span>
+        <span><strong>Repariere das Frühstück zuerst.</strong> Die Morgenmahlzeit ist bei den meisten der schwächste Punkt. 250 g Magerquark, drei Eier oder 200 g Skyr bringen sie in einem Schritt über 20 Gramm.</span>
+      </li>
+      <li>
+        <span class="praxis-icon">3</span>
+        <span><strong>Ziele auf 25-40 g pro Hauptmahlzeit.</strong> Drei bis vier Mahlzeiten in diesem Bereich schlagen bei gleicher Tagesmenge das übliche Muster mit proteinarmem Morgen und üppigem Abend.</span>
+      </li>
+      <li>
+        <span class="praxis-icon">4</span>
+        <span><strong>Zwei Krafteinheiten pro Woche als Minimum.</strong> Schon 30 bis 60 Minuten wöchentlich liegen im Bereich, für den die Meta-Analyse 10-17 % niedrigere Sterblichkeit zeigt – Ganzkörperübungen genügen.</span>
+      </li>
+      <li>
+        <span class="praxis-icon">5</span>
+        <span><strong>Pflanzliche Quellen kombinieren.</strong> Hülsenfrüchte haben weniger Leucin als tierische Proteine. Wer vegetarisch oder vegan isst, gleicht das über größere Portionen und Kombinationen aus (z. B. Linsen + Getreide, Tofu + Sojajoghurt).</span>
+      </li>
+      <li>
+        <span class="praxis-icon">6</span>
+        <span><strong>Den Post-Workout-Shake entspannt sehen.</strong> Die Tagesgesamtmenge zählt mehr als das 30-Minuten-Fenster. Ein Shake ist praktisch, wenn er dir hilft, den Zielwert zu erreichen – nicht, weil die Uhr tickt.</span>
+      </li>
+      <li>
+        <span class="praxis-icon">7</span>
+        <span><strong>Bei Nierenerkrankung ärztlich abklären.</strong> Für gesunde Nieren gilt eine erhöhte Proteinzufuhr als unbedenklich. Bei bestehender Nierenerkrankung ist die Menge jedoch individuell festzulegen.</span>
+      </li>
+    </ul>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Alle Inhalte dieses Artikels dienen ausschließlich der allgemeinen Information und ersetzen keine individuelle medizinische oder ernährungstherapeutische Beratung. Menschen mit Nierenerkrankungen, Lebererkrankungen, Stoffwechselstörungen oder unter ärztlicher Behandlung sollten Änderungen der Proteinzufuhr vorab mit einer ärztlichen Fachperson besprechen. Wer lange inaktiv war oder Vorerkrankungen hat, klärt den Einstieg ins Krafttraining ebenfalls vorher ärztlich ab.
+    </div>
+
+    <!-- Sources -->
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">Morton RW et al.: A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. British Journal of Sports Medicine, 2018.</a></li>
+        <li><a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.1740284/full" target="_blank" rel="noopener">Frontiers in Physiology: Age-related anabolic resistance and post-absorptive muscle protein synthesis – integrative evidence from a systematic review and meta-analysis (2026).</a></li>
+        <li><a href="https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2024.1419229/full" target="_blank" rel="noopener">Frontiers in Nutrition: Critical variables regulating age-related anabolic responses to protein nutrition in skeletal muscle (2024).</a></li>
+        <li><a href="https://www.pharmazeutische-zeitung.de/muskelaufbautraining-senkt-gesundheitsrisiken-signifikant-131574" target="_blank" rel="noopener">Pharmazeutische Zeitung: Meta-Analyse – Muskelaufbautraining senkt Gesundheitsrisiken signifikant (Momma et al., BJSM).</a></li>
+        <li><a href="https://link.springer.com/article/10.1007/s11357-025-01877-2" target="_blank" rel="noopener">GeroScience: Resistance training, but not leucine, increased basal muscle protein synthesis and reversed frailty in older women consuming optimized protein intake (2025).</a></li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8539207/" target="_blank" rel="noopener">Nutrients (PMC): Daily Leucine Intake Is Positively Associated with Lower Limb Skeletal Muscle Mass and Strength in the Elderly.</a></li>
+        <li><a href="https://www.springermedizin.de/muskelgesundheit-und-ernaehrung-im-alter/50527998" target="_blank" rel="noopener">SpringerMedizin: Muskelgesundheit und Ernährung im Alter – Übersicht zu Proteinbedarf und Sarkopenie.</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>3-8 % Muskelverlust pro Jahrzehnt ab dem 30. Lebensjahr</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Anabole Resistenz: ältere Muskeln brauchen ein stärkeres Aminosäure-Signal</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>Morton-Meta-Analyse: Plateau bei ~1,62 g Protein/kg/Tag</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>ESPEN/PROT-AGE: 1,0-1,2 g/kg ab 65 Jahren statt 0,8 g/kg</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact-dot"></div>
+        <div>30-60 Min. Krafttraining/Woche = 10-17 % niedrigere Mortalität</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧮 Protein-Rechner</h4>
+      <label class="calc-label" for="calc-weight">Körpergewicht (kg)</label>
+      <input class="calc-input" type="number" id="calc-weight" min="30" max="200" placeholder="z. B. 75" />
+      <label class="calc-label" for="calc-profile">Situation</label>
+      <select class="calc-input" id="calc-profile">
+        <option value="1.2">Über 65, wenig Training</option>
+        <option value="1.4">Aktiv, gelegentlich Training</option>
+        <option value="1.6" selected>Regelmäßiges Krafttraining</option>
+      </select>
+      <button class="calc-btn" id="calc-btn" type="button">Bedarf berechnen</button>
+      <div class="form-index" id="calc-result" style="display:none;">
+        <div class="form-index-val" id="calc-value">–</div>
+        <div class="form-index-label" id="calc-note">Protein pro Tag</div>
+      </div>
+      <p style="font-size:0.72rem;color:var(--text-light);margin-top:0.7rem;">Orientierungswert, keine individuelle Ernährungsberatung.</p>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🍽️ Verteilung im Blick</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">So sollte sich Protein idealerweise über den Tag verteilen:</p>
+      <div style="display:flex;flex-direction:column;gap:0.5rem;">
+        <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.83rem;">
+          <div style="width:12px;height:12px;border-radius:50%;background:#52b788;flex-shrink:0;"></div>
+          <span><strong>Frühstück</strong> — 25-35 g</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.83rem;">
+          <div style="width:12px;height:12px;border-radius:50%;background:#40916c;flex-shrink:0;"></div>
+          <span><strong>Mittagessen</strong> — 30-40 g</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.83rem;">
+          <div style="width:12px;height:12px;border-radius:50%;background:#f4a261;flex-shrink:0;"></div>
+          <span><strong>Abendessen</strong> — 30-40 g</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über Protein, anabole Resistenz und Muskelerhalt in 5 kurzen Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:background 0.2s;"
+         onmouseover="this.style.background='#40916c'" onmouseout="this.style.background='#2d6a4f'">
+        Jetzt Quiz starten →
+      </a>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Quiz Section -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>💪 Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen rund um Protein, anabole Resistenz und Muskelerhalt</p>
+
+    <div class="quiz-card">
+      <!-- Progress -->
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <!-- Question Container -->
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next" type="button">Weiter →</button>
+      </div>
+
+      <!-- Result Screen -->
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" type="button" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" type="button" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  // ─── PROTEIN-RECHNER ─────────────────────────────────────────────
+  document.getElementById('calc-btn').addEventListener('click', function () {
+    const weight = parseFloat(document.getElementById('calc-weight').value);
+    const factor = parseFloat(document.getElementById('calc-profile').value);
+    const resultBox = document.getElementById('calc-result');
+
+    if (!weight || weight < 30 || weight > 200) {
+      resultBox.style.display = 'block';
+      document.getElementById('calc-value').textContent = '?';
+      document.getElementById('calc-note').textContent = 'Bitte Gewicht zwischen 30 und 200 kg eingeben';
+      return;
+    }
+
+    const total = Math.round(weight * factor);
+    const perMeal = Math.round(total / 3);
+    resultBox.style.display = 'block';
+    document.getElementById('calc-value').textContent = total + ' g';
+    document.getElementById('calc-note').textContent = 'pro Tag – ca. ' + perMeal + ' g je Hauptmahlzeit';
+  });
+
+  // ─── QUIZ DATA ───────────────────────────────────────────────────
+  const questions = [
+    {
+      q: "Wie viel Muskelmasse verliert ein durchschnittlicher Mensch ab dem 30. Lebensjahr pro Jahrzehnt?",
+      options: [
+        "Etwa 0,5 %",
+        "3 bis 8 %",
+        "Rund 20 %",
+        "Praktisch nichts, solange man sich bewegt"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "Ab etwa dem 30. Lebensjahr gehen pro Jahrzehnt 3 bis 8 Prozent der Skelettmuskelmasse verloren – nach dem 60. Lebensjahr beschleunigt sich der Abbau zusätzlich."
+      }
+    },
+    {
+      q: "Was beschreibt der Begriff „anabole Resistenz\"?",
+      options: [
+        "Eine Allergie gegen Molkenprotein",
+        "Die Unfähigkeit, Protein im Darm aufzunehmen",
+        "Alternde Muskelzellen reagieren auf denselben Protein- und Trainingsreiz mit schwächerem Aufbau",
+        "Ein Trainingsplateau nach etwa sechs Monaten Krafttraining"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Fast.",
+        body: "Anabole Resistenz bedeutet: Der Reiz kommt an, aber die Aufbau-Antwort der Muskelzelle fällt kleiner aus. Ältere Muskeln brauchen deshalb ein stärkeres Aminosäure-Signal – vor allem mehr Leucin."
+      }
+    },
+    {
+      q: "Bei welchem Wert flacht laut der Morton-Meta-Analyse (BJSM 2018) die Dosis-Wirkungs-Kurve für Protein und Muskelaufbau ab?",
+      options: [
+        "0,8 g pro kg Körpergewicht und Tag",
+        "1,62 g pro kg Körpergewicht und Tag",
+        "3,5 g pro kg Körpergewicht und Tag",
+        "Es gibt keine Obergrenze"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Stimmt!",
+        wrong: "❌ Nicht ganz.",
+        body: "In 49 Studien mit 1.863 Teilnehmenden plateaute der Effekt bei etwa 1,62 g/kg/Tag. Das obere Konfidenzintervall reicht bis rund 2,2 g/kg – darüber hinaus brachte mehr Protein keine zusätzlichen Zuwächse."
+      }
+    },
+    {
+      q: "Welcher Faktor war in der Morton-Meta-Analyse für den Muskelaufbau am wichtigsten?",
+      options: [
+        "Der Zeitpunkt der Einnahme („anaboles Fenster\")",
+        "Die Proteinquelle (tierisch vs. pflanzlich)",
+        "Die Gesamtmenge an Protein über den Tag",
+        "Die Einnahme direkt vor dem Schlafengehen"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Genau richtig!",
+        wrong: "❌ Verbreiteter Irrtum.",
+        body: "Die Tagesgesamtmenge war entscheidender als Timing oder Proteinquelle. Das oft zitierte 30-Minuten-Fenster nach dem Training hielt der gepoolten Auswertung nicht stand."
+      }
+    },
+    {
+      q: "Wie viel Krafttraining pro Woche war in der BJSM-Meta-Analyse mit 10 bis 17 Prozent niedrigerer Sterblichkeit verbunden?",
+      options: [
+        "30 bis 60 Minuten",
+        "Mindestens 5 Stunden",
+        "Täglich mindestens 90 Minuten",
+        "Es zeigte sich kein Zusammenhang"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "✅ Perfekt!",
+        wrong: "❌ Weniger reicht.",
+        body: "Bereits 30 bis 60 Minuten Krafttraining pro Woche gingen mit 10-17 % niedrigerem Risiko für Gesamtmortalität, Herz-Kreislauf-Erkrankungen, Krebs und Typ-2-Diabetes einher. Der Nutzen flachte oberhalb von etwa 60 Minuten ab."
+      }
+    }
+  ];
+
+  // ─── QUIZ STATE ────────────────────────────────────────────────
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.type = 'button';
+      const letterSpan = document.createElement('span');
+      letterSpan.className = 'option-letter';
+      letterSpan.textContent = letters[i];
+      const textSpan = document.createElement('span');
+      textSpan.textContent = opt;
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    const fbTitle = document.getElementById('q-feedback-title');
+    const fbBody = document.getElementById('q-feedback-body');
+
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    fbTitle.textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    fbBody.textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    document.getElementById('quiz-next').style.display = 'block';
+    document.getElementById('quiz-next').textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    const resultEl = document.getElementById('quiz-result');
+    resultEl.style.display = 'block';
+
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Protein-Expert:in!';
+      subtitle = 'Perfektes Ergebnis! Du kennst den Unterschied zwischen Mythos und Datenlage. Teile dieses Wissen!';
+      badges = ['🎯 100 % korrekt', '💪 Muskel-Kenner:in', '🧠 Longevity-Profi'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gut gemacht! Mit etwas mehr Lesestoff erreichst du die volle Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem – lies den Artikel nochmals und starte das Quiz neu!';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b =>
+      `<span class="result-badge">${b}</span>`
+    ).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI Protein-Quiz erreicht! 💪 Wusstest du, dass ältere Muskeln 30-40 g Protein pro Mahlzeit brauchen, um denselben Aufbaureiz auszulösen wie 20 g bei jungen Erwachsenen? Teste auch dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Protein-Quiz – TRHI', text, url: window.location.href });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        alert('Link in die Zwischenablage kopiert! 📋');
+      });
+    }
+  }
+
+  // Initialize
+  renderQuestion();
+</script>
+</body>
+</html>

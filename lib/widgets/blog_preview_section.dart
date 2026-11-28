@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/app_theme.dart';
-import '../blog/blog_data.dart';
 import '../blog/blog_card.dart';
+import '../blog/blog_link.dart';
+import '../blog/featured_static_articles.dart';
 import '../i18n/language_scope.dart';
 import 'mandala_layer.dart';
 
@@ -15,7 +15,7 @@ class BlogPreviewSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.t;
     final isMobile = context.isCompact;
-    final preview = blogPosts.take(3).toList();
+    final preview = featuredStaticArticles;
 
     return Container(
       color: AppColors.canvasLight,
@@ -59,10 +59,13 @@ class BlogPreviewSection extends StatelessWidget {
                 if (isMobile)
                   Column(
                     children: preview
-                        .map((p) => Padding(
+                        .map((a) => Padding(
                               padding: const EdgeInsets.only(
                                   bottom: AppSpacing.xl),
-                              child: BlogCard(post: p),
+                              child: BlogCard(
+                                post: a.$1,
+                                onTap: () => openBlogArticle(a.$2),
+                              ),
                             ))
                         .toList(),
                   )
@@ -70,14 +73,17 @@ class BlogPreviewSection extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: preview
-                        .map((p) => Expanded(
+                        .map((a) => Expanded(
                               child: Padding(
                                 padding: EdgeInsets.only(
-                                  right: p == preview.last
+                                  right: a == preview.last
                                       ? 0
                                       : AppSpacing.xl,
                                 ),
-                                child: BlogCard(post: p),
+                                child: BlogCard(
+                                  post: a.$1,
+                                  onTap: () => openBlogArticle(a.$2),
+                                ),
                               ),
                             ))
                         .toList(),
@@ -87,7 +93,7 @@ class BlogPreviewSection extends StatelessWidget {
 
                 Center(
                   child: OutlinedButton(
-                    onPressed: () => context.go('/blog'),
+                    onPressed: openBlogIndex,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.ink,
                       side: const BorderSide(color: AppColors.ink),
