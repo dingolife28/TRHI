@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultra-verarbeitete Lebensmittel: Was die Forschung über Fertigprodukte zeigt | TRHI</title>
+  <meta name="description" content="BMJ-Review mit fast 10 Millionen Teilnehmenden, Lancet-Serie 2025 und kontrollierte Studien: Wie ultra-verarbeitete Lebensmittel mit Herz-Kreislauf-Risiko, Diabetes und Gewicht zusammenhängen und wie du sie im Alltag ersetzt." />
+  <meta name="keywords" content="ultra-verarbeitete Lebensmittel, Fertigprodukte, NOVA, Ernährung, Herzgesundheit, Typ-2-Diabetes, Gewicht, BMJ, Lancet, Prävention" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #2d6a4f; --green-mid: #40916c; --green-light: #52b788; --green-pale: #d8f3dc;
+      --orange: #f4a261; --orange-dark: #e76f51; --text: #1a1a2e; --text-light: #555;
+      --bg: #f8fdf9; --white: #ffffff; --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    nav { background: var(--white); border-bottom: 2px solid var(--green-pale); padding: 0 1.5rem; position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .nav-logo { font-size: 1.2rem; font-weight: 800; color: var(--green-dark); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag { background: var(--green-pale); color: var(--green-dark); padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .hero { background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%); color: var(--white); padding: 4rem 1.5rem 5rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%); pointer-events: none; }
+    .hero-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-category { display: inline-block; background: var(--orange); color: var(--white); padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.2rem; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+    .hero h1 em { font-style: normal; color: var(--green-light); }
+    .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 620px; margin-bottom: 1.8rem; }
+    .hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.83rem; color: rgba(255,255,255,0.65); }
+
+    .stat-bar { background: var(--white); border-bottom: 1px solid var(--green-pale); padding: 1.5rem; }
+    .stat-bar-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .stat-item { text-align: center; max-width: 190px; }
+    .stat-number { font-size: 2rem; font-weight: 800; color: var(--green-dark); line-height: 1; }
+    .stat-number span { color: var(--orange); }
+    .stat-label { font-size: 0.78rem; color: var(--text-light); margin-top: 3px; }
+
+    .article-wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem; display: grid; grid-template-columns: 1fr 280px; gap: 2.5rem; align-items: start; }
+    @media (max-width: 720px) { .article-wrap { grid-template-columns: 1fr; } .sidebar { order: -1; } .article-card { padding: 1.5rem; } }
+    .article-card { background: var(--white); border-radius: 20px; padding: 2.5rem; box-shadow: var(--card-shadow); }
+    .article-card p { margin-bottom: 1.2rem; font-size: 1rem; }
+    .article-card h2 { font-size: 1.4rem; font-weight: 700; color: var(--green-dark); margin: 2rem 0 0.8rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--green-pale); }
+    .article-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--green-mid); margin: 1.2rem 0 0.5rem; }
+
+    .highlight { background: linear-gradient(135deg, #d8f3dc, #b7e4c7); border-left: 4px solid var(--green-dark); border-radius: 0 12px 12px 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; }
+    .highlight strong { display: block; color: var(--green-dark); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+    .highlight p { margin: 0; font-size: 0.97rem; color: var(--green-dark); }
+    .highlight-orange { background: linear-gradient(135deg, #fdebd0, #fad7a0); border-left-color: var(--orange-dark); }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    .praxis-list { list-style: none; padding: 0; margin: 0.8rem 0 1.2rem; }
+    .praxis-list li { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--green-pale); font-size: 0.97rem; }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon { flex-shrink: 0; width: 28px; height: 28px; background: var(--green-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; margin-top: 1px; }
+
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th { background: var(--green-dark); color: white; padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .badge-high { background: #ffe5d9; color: #9d2c00; }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #d8f3dc; color: var(--green-dark); }
+
+
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+    .disclaimer { background: #f1f3f4; border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.8rem; color: var(--text-light); margin-top: 1.5rem; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card { background: var(--white); border-radius: 16px; padding: 1.4rem; box-shadow: var(--card-shadow); }
+    .sidebar-card h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--green-dark); font-weight: 700; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--green-pale); }
+    .key-fact { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.8rem; font-size: 0.85rem; }
+    .key-fact-dot { flex-shrink: 0; width: 8px; height: 8px; background: var(--green-light); border-radius: 50%; margin-top: 7px; }
+    .target-box { background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); color: white; border-radius: 12px; padding: 1rem; text-align: center; margin-top: 0.5rem; }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+    .dose-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; font-size: 0.8rem; }
+    .dose-label { width: 100px; flex-shrink: 0; color: var(--text-light); }
+    .dose-track { flex: 1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow: hidden; }
+    .dose-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--orange-dark)); border-radius: 6px; }
+    .dose-val { width: 52px; flex-shrink: 0; text-align: right; font-weight: 700; color: var(--green-dark); }
+
+    .quiz-section { background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%); padding: 4rem 1.5rem; color: white; }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 0.5rem; text-align: center; }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+    .quiz-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; }
+    .quiz-progress-bar-wrap { background: rgba(255,255,255,0.15); border-radius: 10px; height: 6px; margin-bottom: 1.5rem; overflow: hidden; }
+    .quiz-progress-bar { background: var(--orange); height: 100%; border-radius: 10px; transition: width 0.4s ease; }
+    .quiz-progress-text { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-bottom: 0.4rem; }
+    .quiz-question-num { font-size: 0.8rem; color: var(--orange); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .quiz-question-text { font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: 1.5rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 0.9rem 1.1rem; cursor: pointer; font-size: 0.95rem; color: white; transition: all 0.2s; display: flex; align-items: center; gap: 0.8rem; text-align: left; width: 100%; font-family: inherit; }
+    .quiz-option:hover:not(:disabled) { background: rgba(82,183,136,0.25); border-color: var(--green-light); transform: translateY(-1px); }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+    .quiz-feedback { margin-top: 1.2rem; padding: 1rem; border-radius: 12px; font-size: 0.9rem; display: none; }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+    .quiz-next-btn { margin-top: 1.2rem; background: var(--orange); color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 700; cursor: pointer; display: none; font-family: inherit; transition: background 0.2s, transform 0.2s; }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle { width: 120px; height: 120px; border-radius: 50%; border: 5px solid var(--green-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.5rem; font-weight: 800; }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 14px; font-size: 0.83rem; }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry { padding: 0.75rem 1.8rem; border-radius: 50px; font-size: 0.95rem; font-weight: 700; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s; }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    footer { background: #0d1f17; color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 1rem; font-size: 0.8rem; }
+    footer a { color: var(--green-light); text-decoration: none; }
+      .dose-label { width: 112px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">🥫 Ernährung</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Ernährung &amp; Prävention</span>
+    <h1>Ultra-verarbeitete Lebensmittel: <em>Was 10 Millionen Datensätze</em> über Fertigprodukte verraten</h1>
+    <p class="hero-sub">Ein BMJ-Review mit fast zehn Millionen Teilnehmenden, eine neue Lancet-Serie und zwei kontrollierte Ernährungsstudien zeigen: Nicht nur Zucker und Fett zählen, sondern auch, wie stark ein Lebensmittel industriell zerlegt und neu zusammengesetzt wurde.</p>
+    <div class="hero-meta">
+      <span>📅 15. November 2026</span>
+      <span>🕑 ca. 6 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">~500<span> kcal</span></div>
+      <div class="stat-label">mehr pro Tag gegessen bei ultra-verarbeiteter Kost (Cell Metabolism 2019)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">32</div>
+      <div class="stat-label">Gesundheitsfolgen mit höherem Risiko verknüpft (BMJ 2024)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">92<span>/104</span></div>
+      <div class="stat-label">Langzeitstudien mit erhöhtem Krankheitsrisiko (Lancet 2025)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2<span>×</span></div>
+      <div class="stat-label">so viel Gewichtsverlust mit wenig verarbeiteter Kost (Nature Medicine 2025)</div>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+
+  <article class="article-card">
+
+    <p>Zwanzig Erwachsene lebten 2019 vier Wochen lang auf einer Stoffwechselstation der US-Gesundheitsbehörde NIH. Zwei Wochen bekamen sie ultra-verarbeitete Kost, zwei Wochen unverarbeitete. Beide Varianten enthielten gleich viel Zucker, Fett, Salz und Ballaststoffe, und alle durften essen, so viel sie wollten. Ergebnis: Mit Fertigprodukten aßen sie im Schnitt rund <strong>500 Kilokalorien mehr pro Tag</strong> und nahmen in zwei Wochen etwa 0,9 kg zu. Mit frisch gekochtem Essen verloren sie ungefähr dasselbe. Niemand hatte das Gefühl, mehr gegessen zu haben.</p>
+
+    <p>Dieses Experiment von Kevin Hall ist bis heute der klarste Hinweis darauf, dass der Verarbeitungsgrad selbst eine Rolle spielt. Seitdem ist die Datenlage stark gewachsen.</p>
+
+    <h2>Was „ultra-verarbeitet“ wirklich bedeutet</h2>
+
+    <p>Die Forschung nutzt meist die NOVA-Klassifikation aus Brasilien. Sie teilt Lebensmittel in vier Gruppen: (1) unverarbeitete oder minimal verarbeitete Lebensmittel wie Gemüse, Eier, Haferflocken, Naturjoghurt oder Tiefkühlerbsen, (2) Küchenzutaten wie Öl, Butter, Salz, (3) verarbeitete Lebensmittel wie Käse, Brot vom Bäcker mit kurzer Zutatenliste oder Tomaten aus der Dose und (4) ultra-verarbeitete Produkte.</p>
+
+    <p>Gruppe 4 sind industrielle Rezepturen, die überwiegend aus isolierten Bestandteilen bestehen: modifizierte Stärke, Glukosesirup, Proteinisolate, gehärtete Fette, dazu Emulgatoren, Aromen, Farbstoffe oder Süßstoffe. Typische Beispiele sind Softdrinks, Frühstücksflocken, abgepacktes Toastbrot, Wurstwaren, Chips, Instantnudeln, viele Proteinriegel und Fruchtjoghurts.</p>
+
+    <div class="highlight">
+      <strong>Faustregel</strong>
+      <p>Enthält die Zutatenliste etwas, das du in keiner normalen Küche findest (z. B. Maltodextrin, Isoglukose, Carrageen, „Aroma“), ist das Produkt mit hoher Wahrscheinlichkeit ultra-verarbeitet. „Verarbeitet“ allein ist kein Problem: Tiefkühlgemüse und Dosenbohnen sind ausgezeichnete Lebensmittel.</p>
+    </div>
+
+    <h2>Was die großen Studien zeigen</h2>
+
+    <p>Im Februar 2024 veröffentlichte das <em>BMJ</em> ein Umbrella-Review von Melissa Lane und Kolleg:innen: 45 gepoolte Meta-Analysen aus 14 Übersichtsarbeiten mit fast <strong>zehn Millionen Teilnehmenden</strong>. Ein hoher Anteil ultra-verarbeiteter Lebensmittel war mit 32 ungünstigen Gesundheitsfolgen verbunden. Als überzeugend stuften die Autor:innen ein: rund 50 % höheres Risiko für Tod durch Herz-Kreislauf-Erkrankungen, 48–53 % höheres Risiko für Angst und häufige psychische Störungen und 12 % höheres Risiko für Typ-2-Diabetes. Als stark hinweisend galten unter anderem ein 21 % höheres Gesamtsterberisiko und ein 22 % höheres Depressionsrisiko.</p>
+
+    <p>Im November 2025 legte <em>The Lancet</em> mit einer dreiteiligen Serie von 43 internationalen Fachleuten nach. Ein systematisches Review darin umfasste 104 Langzeitstudien, 92 davon fanden ein erhöhtes Risiko für mindestens eine chronische Erkrankung. In den USA und Großbritannien stammt seit rund zwei Jahrzehnten mehr als die Hälfte der aufgenommenen Kalorien aus solchen Produkten. In Spanien stieg der Anteil innerhalb von drei Jahrzehnten von 11 auf 32 %.</p>
+
+    <div class="highlight highlight-orange">
+      <strong>Einordnung</strong>
+      <p>Fast alle diese Daten stammen aus Beobachtungsstudien. Wer viele Fertigprodukte isst, schläft oft schlechter, bewegt sich weniger oder raucht häufiger. Die Studien rechnen solche Faktoren heraus, ganz ausschließen lassen sie sich nicht. Auch die NOVA-Einteilung ist in der Fachwelt umstritten, weil sie z. B. Vollkornbrot aus der Fabrik und Cola in dieselbe Gruppe steckt.</p>
+    </div>
+
+    <h2>Warum der Verarbeitungsgrad eine Rolle spielt</h2>
+
+    <p>Den stärksten Hinweis auf Ursache und Wirkung liefern kontrollierte Studien. Bei Hall aßen die Teilnehmenden ultra-verarbeitete Mahlzeiten deutlich schneller. Weiche, kalorien­dichte Produkte brauchen kaum Kauarbeit, Sättigungssignale kommen später an.</p>
+
+    <p>2025 folgte in <em>Nature Medicine</em> die britische UPDATE-Studie (Dicken et al.): 55 Erwachsene mit Übergewicht aßen je acht Wochen lang zwei Ernährungsformen, beide nach den offiziellen britischen Ernährungsempfehlungen zusammengestellt. Einmal mit wenig verarbeiteten Lebensmitteln, einmal mit „gesunden“ Fertigprodukten wie Fertig-Lasagne oder Frühstücksflocken mit wenig Zucker. Beide Phasen führten zu Gewichtsverlust, mit wenig verarbeitetem Essen aber zu rund <strong>doppelt so viel</strong> (etwa 2,1 % gegenüber 1,0 % des Körpergewichts). Zudem berichteten die Teilnehmenden in dieser Phase über bessere Kontrolle über Heißhunger.</p>
+
+    <h3>Weitere Mechanismen, die diskutiert werden</h3>
+    <p>Hohe Energiedichte bei geringem Volumen, gezielt optimierte Kombinationen aus Fett, Zucker und Salz, eine zerstörte Lebensmittelmatrix (Ballaststoffe und Zellwände fehlen) sowie Zusatzstoffe wie bestimmte Emulgatoren, die in Tierstudien die Darmschleimhaut beeinflussen. Und schlicht die Verdrängung: Jede Kalorie aus Chips ersetzt eine aus Hülsenfrüchten, Gemüse oder Nüssen.</p>
+
+    <h2>Praxistipps: Weniger Fertigware ohne Dogma</h2>
+
+    <p>Niemand muss jedes Brot selbst backen. Der größte Hebel liegt bei den Produkten, die du täglich isst. Tausche zuerst diese:</p>
+
+    <table class="food-table">
+      <thead><tr><th>Statt</th><th>Besser</th></tr></thead>
+      <tbody>
+        <tr><td>Frühstücksflocken, Müsliriegel</td><td>Haferflocken mit Obst, Nüssen und Naturjoghurt</td></tr>
+        <tr><td>Fruchtjoghurt</td><td>Naturjoghurt oder Skyr mit Beeren (auch TK)</td></tr>
+        <tr><td>Abgepacktes Toastbrot</td><td>Vollkornbrot mit kurzer Zutatenliste</td></tr>
+        <tr><td>Softdrinks, Eistee</td><td>Wasser, Sprudel mit Zitrone, ungesüßter Tee</td></tr>
+        <tr><td>Fertigsauce aus dem Glas</td><td>Dosentomaten, Olivenöl, Knoblauch, Kräuter (10 Minuten)</td></tr>
+        <tr><td>Proteinriegel als Snack</td><td>Magerquark, eine Handvoll Nüsse, gekochte Eier</td></tr>
+      </tbody>
+    </table>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><span><strong>Zutaten-Check im Laden:</strong> Fünf Zutaten oder weniger, alle aus einer normalen Küche bekannt? Dann ist das Produkt meist unproblematisch.</span></li>
+      <li><span class="praxis-icon">2</span><span><strong>Getränke zuerst:</strong> Zuckergetränke sind die einfachste Stellschraube, weil flüssige Kalorien kaum sättigen.</span></li>
+      <li><span class="praxis-icon">3</span><span><strong>Vorräte für schnelle Mahlzeiten:</strong> Dosenbohnen, Linsen, TK-Gemüse, Eier, Haferflocken und Vollkornnudeln ersetzen das Fertiggericht an stressigen Abenden.</span></li>
+      <li><span class="praxis-icon">4</span><span><strong>Langsamer essen:</strong> 20 Minuten pro Hauptmahlzeit einplanen. Das Tempo war bei Hall einer der auffälligsten Unterschiede.</span></li>
+      <li><span class="praxis-icon">5</span><span><strong>Sport realistisch sehen:</strong> Gels oder Sportgetränke während langer Einheiten sind zweckmäßig. Problematisch wird es, wenn Riegel und Shakes im Alltag echte Mahlzeiten ersetzen.</span></li>
+      <li><span class="praxis-icon">6</span><span><strong>80/20 statt Verbot:</strong> Wer den Anteil von Fertigprodukten spürbar senkt, profitiert. Ein Fertigpizza-Abend pro Woche ändert daran wenig.</span></li>
+    </ul>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Dieser Artikel dient ausschließlich der allgemeinen Information und ersetzt keine individuelle medizinische oder ernährungstherapeutische Beratung. Bei Vorerkrankungen wie Diabetes, Nierenerkrankungen, Essstörungen oder bei geplanten größeren Ernährungsumstellungen sprich bitte mit deiner Ärztin, deinem Arzt oder einer Ernährungsfachkraft.
+    </div>
+
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://doi.org/10.1136/bmj-2023-077310" target="_blank" rel="noopener">Lane MM et al.: Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses. BMJ (2024), doi: 10.1136/bmj-2023-077310</a></li>
+        <li><a href="https://doi.org/10.1016/j.cmet.2019.05.008" target="_blank" rel="noopener">Hall KD et al.: Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient Randomized Controlled Trial of Ad Libitum Food Intake. Cell Metabolism (2019), doi: 10.1016/j.cmet.2019.05.008</a></li>
+        <li><a href="https://doi.org/10.1038/s41591-025-03842-0" target="_blank" rel="noopener">Dicken SJ et al.: Ultraprocessed or minimally processed diets following healthy dietary guidelines on weight and cardiometabolic health: a randomized, crossover trial. Nature Medicine (2025), doi: 10.1038/s41591-025-03842-0</a></li>
+        <li><a href="https://doi.org/10.1016/S0140-6736(25)01565-X" target="_blank" rel="noopener">Monteiro CA et al.: Ultra-processed foods and human health: the main thesis and the evidence. The Lancet (2025), Series „Ultra-processed foods and human health“</a></li>
+        <li><a href="https://doi.org/10.1017/S1368980018003762" target="_blank" rel="noopener">Monteiro CA et al.: Ultra-processed foods: what they are and how to identify them. Public Health Nutrition (2019), doi: 10.1017/S1368980018003762</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Fast 10 Mio. Teilnehmende: hoher Fertigprodukt-Anteil mit 32 Gesundheitsfolgen verknüpft</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Kontrollierte Studie: ca. 500 kcal/Tag mehr bei gleichen Nährwerten</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Auch „gesunde“ Fertigkost: nur halb so viel Gewichtsverlust</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Tiefkühlgemüse, Dosenbohnen, Haferflocken zählen <em>nicht</em> dazu</div></div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 Risiko im Vergleich</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Höheres Risiko bei viel vs. wenig Ultra-Verarbeitetem (BMJ 2024):</p>
+      <div class="dose-row"><span class="dose-label">Herz-Kreislauf</span><span class="dose-track"><span class="dose-fill" style="width:50%"></span></span><span class="dose-val">+50 %</span></div>
+      <div class="dose-row"><span class="dose-label">Angst</span><span class="dose-track"><span class="dose-fill" style="width:48%"></span></span><span class="dose-val">+48 %</span></div>
+      <div class="dose-row"><span class="dose-label">Depression</span><span class="dose-track"><span class="dose-fill" style="width:22%"></span></span><span class="dose-val">+22 %</span></div>
+      <div class="dose-row"><span class="dose-label">Sterblichkeit</span><span class="dose-track"><span class="dose-fill" style="width:21%"></span></span><span class="dose-val">+21 %</span></div>
+      <div class="dose-row"><span class="dose-label">Typ-2-Diabetes</span><span class="dose-track"><span class="dose-fill" style="width:12%"></span></span><span class="dose-val">+12 %</span></div>
+      <div class="target-box">
+        <div class="target-val">≤ 5 Zutaten</div>
+        <div class="target-label">alle aus der eigenen Küche bekannt</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über ultra-verarbeitete Lebensmittel in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;">Jetzt Quiz starten →</a>
+    </div>
+
+  </aside>
+</div>
+
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>🥫 Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu ultra-verarbeiteten Lebensmitteln</p>
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Wie viele Kilokalorien aßen die Teilnehmenden in Kevin Halls Stoffwechselstudie (2019) mit ultra-verarbeiteter Kost pro Tag mehr?",
+      options: ["Etwa 50 kcal", "Etwa 500 kcal", "Etwa 1.500 kcal", "Gar nicht mehr"],
+      correct: 1,
+      feedback: { correct: "✅ Richtig!", wrong: "❌ Nicht ganz.", body: "Rund 500 kcal pro Tag mehr, obwohl Zucker, Fett, Salz und Ballaststoffe im Angebot gleich waren. In zwei Wochen nahmen sie etwa 0,9 kg zu." }
+    },
+    {
+      q: "Welches dieser Lebensmittel zählt laut NOVA-Klassifikation NICHT zu den ultra-verarbeiteten Produkten?",
+      options: ["Abgepacktes Toastbrot", "Fruchtjoghurt mit Aroma", "Tiefkühlerbsen", "Frühstücksflocken"],
+      correct: 2,
+      feedback: { correct: "✅ Genau!", wrong: "❌ Das trifft es nicht.", body: "Tiefkühlgemüse ist nur minimal verarbeitet (NOVA-Gruppe 1). Ultra-verarbeitet sind industrielle Rezepturen mit Zutaten wie modifizierter Stärke, Aromen oder Emulgatoren." }
+    },
+    {
+      q: "Mit wie vielen ungünstigen Gesundheitsfolgen brachte das BMJ-Umbrella-Review (2024) einen hohen Anteil ultra-verarbeiteter Lebensmittel in Verbindung?",
+      options: ["3", "12", "32", "104"],
+      correct: 2,
+      feedback: { correct: "✅ Korrekt!", wrong: "❌ Das war es nicht.", body: "32 Gesundheitsfolgen, auf Basis von 45 Meta-Analysen mit fast 10 Millionen Teilnehmenden. Überzeugend war die Evidenz u. a. für ein rund 50 % höheres Risiko für Herz-Kreislauf-Tod." }
+    },
+    {
+      q: "Was zeigte die UPDATE-Studie in Nature Medicine (2025), in der beide Ernährungsformen den offiziellen Empfehlungen entsprachen?",
+      options: [
+        "Beide Varianten führten zu exakt gleichem Gewichtsverlust",
+        "Nur die Fertigkost-Phase führte zu Gewichtsverlust",
+        "Mit wenig verarbeitetem Essen war der Gewichtsverlust etwa doppelt so hoch",
+        "Niemand nahm ab"
+      ],
+      correct: 2,
+      feedback: { correct: "✅ Gut erkannt!", wrong: "❌ Nicht ganz.", body: "Etwa 2,1 % gegenüber 1,0 % des Körpergewichts nach je acht Wochen. Außerdem berichteten die Teilnehmenden mit wenig verarbeitetem Essen über bessere Kontrolle über Heißhunger." }
+    },
+    {
+      q: "Was ist die wichtigste Einschränkung der meisten Studien zu ultra-verarbeiteten Lebensmitteln?",
+      options: [
+        "Sie wurden nur an Tieren durchgeführt",
+        "Es sind überwiegend Beobachtungsstudien, die Störfaktoren nicht vollständig ausschließen können",
+        "Sie hatten weniger als 100 Teilnehmende",
+        "Sie wurden alle von der Industrie bezahlt"
+      ],
+      correct: 1,
+      feedback: { correct: "✅ Genau richtig!", wrong: "❌ Das ist nicht der Punkt.", body: "Die großen Datensätze zeigen Zusammenhänge. Lebensstilfaktoren wie Rauchen, Bewegung oder Schlaf werden herausgerechnet, aber nie perfekt. Deshalb sind kontrollierte Studien wie die von Hall und Dicken so wertvoll." }
+    }
+  ];
+
+  let currentQ = 0, score = 0, answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      const l = document.createElement('span'); l.className = 'option-letter'; l.textContent = letters[i];
+      const t = document.createElement('span'); t.textContent = opt;
+      btn.appendChild(l); btn.appendChild(t);
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'none'; fb.className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+    btns.forEach(b => b.disabled = true);
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) renderQuestion(); else showResult();
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+    document.getElementById('quiz-result').style.display = 'block';
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Etiketten-Profi!';
+      subtitle = 'Perfekt. Du erkennst ultra-verarbeitete Produkte und kennst die Studienlage samt ihrer Grenzen.';
+      badges = ['🎯 100 % korrekt', '🥫 Etiketten-Profi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem: Scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b => `<span class="result-badge">${b}</span>`).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0; score = 0; answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI-Quiz zu ultra-verarbeiteten Lebensmitteln erreicht! 🥫 Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Ultra-verarbeitete Lebensmittel – TRHI Quiz', text, url: window.location.href }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        const b = document.querySelector('.btn-share'); b.textContent = '✅ Link kopiert'; setTimeout(() => b.textContent = '📤 Ergebnis teilen', 2000);
+      });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

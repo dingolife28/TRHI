@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ballaststoffe und Lebenserwartung: Wie viel reicht wirklich? | TRHI</title>
+  <meta name="description" content="Eine Meta-Analyse mit über 1,6 Millionen Teilnehmenden verbindet mehr Ballaststoffe mit rund 10 % geringerer Gesamtsterblichkeit. Neue NHANES-Daten zeigen, wo der Nutzen am größten ist und was du konkret essen kannst." />
+  <meta name="keywords" content="Ballaststoffe, Lebenserwartung, Herzgesundheit, Vollkorn, Hülsenfrüchte, Meta-Analyse, NHANES, Ernährung" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #2d6a4f;
+      --green-mid: #40916c;
+      --green-light: #52b788;
+      --green-pale: #d8f3dc;
+      --orange: #f4a261;
+      --orange-dark: #e76f51;
+      --text: #1a1a2e;
+      --text-light: #555;
+      --bg: #f8fdf9;
+      --white: #ffffff;
+      --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--green-pale);
+      padding: 0 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%);
+      color: var(--white);
+      padding: 4rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-category {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green-light);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 620px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.65);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* ── STAT BAR ── */
+    .stat-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--green-pale);
+      padding: 1.5rem;
+    }
+    .stat-bar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+    .stat-number span { color: var(--orange); }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    /* ── ARTICLE ── */
+    .article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) {
+      .article-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .article-card { padding: 1.5rem; }
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .article-card p {
+      margin-bottom: 1.2rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .article-card h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-mid);
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    /* Highlight Box */
+    .highlight {
+      background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+      border-left: 4px solid var(--green-dark);
+      border-radius: 0 12px 12px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .highlight strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+    .highlight p {
+      margin: 0;
+      font-size: 0.97rem;
+      color: var(--green-dark);
+    }
+    .highlight-orange {
+      background: linear-gradient(135deg, #fdebd0, #fad7a0);
+      border-left-color: var(--orange-dark);
+    }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    /* Praxistipps */
+    .praxis-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.8rem 0 1.2rem;
+    }
+    .praxis-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--green-pale);
+      font-size: 0.97rem;
+    }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      background: var(--green-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* Tabelle */
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      font-weight: 600;
+    }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .food-table .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-high { background: #d8f3dc; color: var(--green-dark); }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #ffe5d9; color: #9d2c00; }
+
+    /* Wochenplan / Tagesplan */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .plan-day {
+      border: 2px solid var(--green-pale);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: #f8fdf9;
+    }
+    .plan-day-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 0.25rem;
+    }
+    .plan-day-title { font-weight: 700; color: var(--green-dark); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .plan-day-desc { font-size: 0.8rem; color: var(--text-light); }
+
+
+    /* Sources */
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    .disclaimer {
+      background: #f1f3f4;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 1.5rem;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: var(--card-shadow);
+    }
+    .sidebar-card h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-dark);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--green-pale);
+    }
+    .key-fact {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .key-fact-dot {
+      flex-shrink: 0;
+      width: 8px; height: 8px;
+      background: var(--green-light);
+      border-radius: 50%;
+      margin-top: 7px;
+    }
+    .target-box {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: white;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+
+    /* Dosis-Balken */
+    .dose-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.55rem; font-size:0.8rem; }
+    .dose-label { width: 110px; flex-shrink:0; color: var(--text-light); }
+    .dose-track { flex:1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow:hidden; }
+    .dose-fill { height:100%; background: linear-gradient(90deg, var(--green-light), var(--green-dark)); border-radius:6px; }
+    .dose-val { width: 60px; flex-shrink:0; text-align:right; font-weight:700; color: var(--green-dark); }
+
+    /* ── QUIZ ── */
+    .quiz-section {
+      background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%);
+      padding: 4rem 1.5rem;
+      color: white;
+    }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+
+    .quiz-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .quiz-progress-bar-wrap {
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .quiz-progress-bar {
+      background: var(--orange);
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .quiz-question-num {
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: white;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: rgba(82,183,136,0.25);
+      border-color: var(--green-light);
+      transform: translateY(-1px);
+    }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .quiz-feedback .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+
+    .quiz-next-btn {
+      margin-top: 1.2rem;
+      background: var(--orange);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 5px solid var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.83rem;
+    }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry {
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f17;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">🥦 Ernährung im Check</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Ernährung &amp; Langlebigkeit</span>
+    <h1>Ballaststoffe und Lebenserwartung: <em>Wie viel</em> ist genug?</h1>
+    <p class="hero-sub">Mehr als 1,6 Millionen Menschen in 28 Studien: Wer mehr Ballaststoffe isst, lebt statistisch länger. Neue Daten aus den USA zeigen, wo der größte Gewinn liegt und warum der Weg dorthin kleiner ist, als viele denken.</p>
+    <div class="hero-meta">
+      <span>📅 18. Oktober 2026</span>
+      <span>🕑 ca. 6 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">1,6<span> Mio.</span></div>
+      <div class="stat-label">Teilnehmende in 28 Kohortenstudien (Food &amp; Function 2023)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">−10<span> %</span></div>
+      <div class="stat-label">Gesamtsterblichkeit bei hoher vs. niedriger Zufuhr (RR 0,90)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">−31<span> %</span></div>
+      <div class="stat-label">Herz-Kreislauf-Sterblichkeit im höchsten Drittel, postmenopausale Frauen (Maturitas 2025)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">30<span> g</span></div>
+      <div class="stat-label">empfohlene Mindestmenge pro Tag laut DGE</div>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+
+  <article class="article-card">
+
+    <p>Im Schnitt nahmen die Frauen in einer aktuellen US-Auswertung rund 15 Gramm Ballaststoffe pro Tag zu sich. Das ist ungefähr die Hälfte dessen, was Fachgesellschaften empfehlen. Und genau in diesem Bereich, bei den niedrigen Mengen, zeigen die Daten den steilsten Nutzen. Wer von fast null auf einen mittleren Wert kommt, gewinnt statistisch mehr als jemand, der von gut auf perfekt optimiert.</p>
+
+    <h2>Was die großen Übersichtsarbeiten zeigen</h2>
+
+    <p>Eine Meta-Analyse in <em>Food &amp; Function</em> (2023) fasste 28 prospektive Kohortenstudien mit zusammen 1.613.885 Teilnehmenden zusammen. Ergebnis: Eine höhere Ballaststoffzufuhr ging mit einem geringeren Risiko für Gesamt-, Herz-Kreislauf- und Krebssterblichkeit einher. Die Qualität der Evidenz stuften die Autorinnen und Autoren als moderat ein. Eine zweite Meta-Analyse in <em>Frontiers in Nutrition</em> (2023) kam auf ähnliche Werte: Das relative Risiko lag bei 0,90 für die Gesamtsterblichkeit, 0,87 für Herz-Kreislauf-Todesfälle und 0,91 für Krebstodesfälle, jeweils für die höchste im Vergleich zur niedrigsten Zufuhrgruppe.</p>
+
+    <div class="highlight">
+      <strong>Kernbefund</strong>
+      <p>Zwei unabhängige Meta-Analysen landen bei etwa 10 % weniger Gesamtsterblichkeit für Menschen mit hoher Ballaststoffzufuhr. Das ist ein Zusammenhang aus Beobachtungsstudien, kein bewiesener Effekt, aber er ist über viele Länder und Gruppen hinweg stabil.</p>
+    </div>
+
+    <h2>Nicht jede Ballaststoffquelle zählt gleich</h2>
+
+    <p>Die Analyse in <em>Food &amp; Function</em> trennte nach Quellen. Getreide-, Gemüse-, Hülsenfrucht-, lösliche und unlösliche Ballaststoffe hingen mit geringerer Gesamtsterblichkeit zusammen, mit Hazard Ratios zwischen 0,77 (unlösliche Ballaststoffe) und 0,93 (Hülsenfrüchte). Fruchtballaststoffe zeigten dagegen keinen Zusammenhang mit der Gesamtsterblichkeit. Das heißt nicht, dass Obst schlecht wäre, sondern dass der Hauptnutzen eher aus Vollkorn und Gemüse zu kommen scheint. Bei Krebssterblichkeit waren vor allem Getreide-, Gemüse- und unlösliche Ballaststoffe relevant.</p>
+
+    <table class="food-table">
+      <thead>
+        <tr><th>Ballaststoffquelle</th><th>Zusammenhang mit Gesamtsterblichkeit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Unlösliche Ballaststoffe (z. B. Vollkorn, Kleie)</td><td><span class="badge badge-high">HR 0,77</span></td></tr>
+        <tr><td>Hülsenfrüchte</td><td><span class="badge badge-high">HR 0,93</span></td></tr>
+        <tr><td>Getreide, Gemüse, lösliche Ballaststoffe</td><td><span class="badge badge-high">signifikant geringeres Risiko</span></td></tr>
+        <tr><td>Fruchtballaststoffe</td><td><span class="badge badge-mid">kein klarer Zusammenhang</span></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Der größte Gewinn liegt bei den niedrigen Mengen</h2>
+
+    <p>Spannend ist die Dosis-Wirkungs-Kurve. In einer NHANES-Auswertung von 7.708 Frauen nach den Wechseljahren (<em>Maturitas</em>, 2025; mittlere Nachbeobachtung 121 Monate) lag die mittlere Zufuhr bei 14,75 g pro Tag. Unterhalb von 7,9 g pro Tag war jede zusätzliche 5 g mit 7 % weniger Gesamtsterblichkeit verbunden (HR 0,93). Darüber flachte die Kurve ab (HR 0,99). Das höchste Drittel hatte gegenüber dem niedrigsten ein um 15 % geringeres Gesamt- und ein um 31 % geringeres Herz-Kreislauf-Sterberisiko.</p>
+
+    <p>Andere NHANES-Analysen zeigen Ähnliches: Bei 3.259 Erwachsenen mit Diabetes oder Prädiabetes (2025) sank das Herz-Kreislauf-Risiko bis etwa 26,2 g pro Tag um 3 % je zusätzlichem Gramm, darüber war kein weiterer Nutzen sichtbar. Und bei 39.184 Erwachsenen (2025) hatte das höchste Viertel (ab 20,8 g) ein 26 % geringeres Adipositasrisiko und eine um 21 % geringere Gesamtsterblichkeit als das niedrigste (bis 9,1 g).</p>
+
+    <div class="highlight highlight-orange">
+      <strong>Wichtig bei der Einordnung</strong>
+      <p>Die Ernährungsangaben stammen aus 24-Stunden-Erinnerungsprotokollen und sind ungenau. Wer viele Ballaststoffe isst, lebt oft auch sonst gesünder. Die Studien rechnen das heraus, so gut es geht, aber ein Rest bleibt. Die genauen Schwellenwerte (7,9 g, 26 g) sind deshalb Hinweise, keine Grenzen.</p>
+    </div>
+
+    <h2>Warum Ballaststoffe wirken könnten</h2>
+
+    <p>Lösliche Ballaststoffe verlangsamen die Aufnahme von Zucker und binden Gallensäuren, wodurch der LDL-Cholesterinspiegel sinken kann. Unlösliche Ballaststoffe bringen Volumen und fördern die Verdauung. Beide füttern Darmbakterien, die kurzkettige Fettsäuren wie Butyrat bilden, die Entzündungsprozesse beeinflussen. Dazu kommt ein Sättigungseffekt, der beim Gewichtsmanagement hilft. Wie groß der Anteil dieser einzelnen Wege am Gesamteffekt beim Menschen ist, ist offen.</p>
+
+    <h2>So kommst du auf 25 bis 30 Gramm</h2>
+
+    <div class="plan-grid">
+      <div class="plan-day">
+        <div class="plan-day-name">Frühstück</div>
+        <div class="plan-day-title">Haferflocken + Beeren</div>
+        <div class="plan-day-desc">Rund 6–8 g, wenn du Vollkornhaferflocken und eine Handvoll Beeren kombinierst.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Mittag</div>
+        <div class="plan-day-title">Linsen oder Kichererbsen</div>
+        <div class="plan-day-desc">Eine Portion gekochte Hülsenfrüchte liefert oft 8–12 g.</div>
+      </div>
+      <div class="plan-day">
+        <div class="plan-day-name">Abend</div>
+        <div class="plan-day-title">Vollkorn + Gemüse</div>
+        <div class="plan-day-desc">Vollkornbrot oder -nudeln plus zwei Handvoll Gemüse bringen 8–10 g.</div>
+      </div>
+    </div>
+
+    <h3>Fünf Praxistipps</h3>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><div><strong>Tausche eine Weißmehl-Mahlzeit pro Tag gegen Vollkorn.</strong> Das ist die kleinste Veränderung mit spürbarem Effekt, gerade wenn du heute unter 15 g liegst.</div></li>
+      <li><span class="praxis-icon">2</span><div><strong>Iss dreimal pro Woche Hülsenfrüchte.</strong> Aus der Dose geht es genauso, einfach abspülen. Linsen im Eintopf oder Kichererbsen im Salat sind schnell gemacht.</div></li>
+      <li><span class="praxis-icon">3</span><div><strong>Steigere langsam, über zwei bis drei Wochen.</strong> Ein schneller Anstieg bringt Blähungen. Trink dazu ausreichend Wasser, sonst werden Ballaststoffe zum Problem statt zur Hilfe.</div></li>
+      <li><span class="praxis-icon">4</span><div><strong>Lies auf der Verpackung nach.</strong> „Mit Vollkorn“ heißt oft nur ein kleiner Anteil. Achte auf mindestens 6 g Ballaststoffe pro 100 g bei Brot.</div></li>
+      <li><span class="praxis-icon">5</span><div><strong>Ergänze Nüsse und Samen.</strong> Zwei Esslöffel Leinsamen oder Chiasamen im Müsli bringen etwa 4–6 g und passen zu fast jeder Mahlzeit.</div></li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Das Fazit in einem Satz</strong>
+      <p>Wenn du aktuell unter 15 g pro Tag isst, ist jedes zusätzliche Gramm aus Vollkorn, Hülsenfrüchten und Gemüse die wirkungsvollste Ernährungsänderung dieser Woche.</p>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Alle Inhalte dieses Artikels dienen ausschließlich der allgemeinen Information und ersetzen keine individuelle medizinische Beratung. Bei Darmerkrankungen (z. B. Reizdarm, Morbus Crohn, Colitis), Verengungen im Verdauungstrakt, Nierenerkrankungen oder Medikamenteneinnahme besprich größere Ernährungsumstellungen mit deiner Ärztin oder deinem Arzt.
+    </div>
+
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://doi.org/10.1039/d2fo04024g" target="_blank" rel="noopener">Mirrafiei A et al.: Total and different dietary fiber subtypes and the risk of all-cause, cardiovascular, and cancer mortality: a dose-response meta-analysis of prospective cohort studies. Food &amp; Function (2023), doi: 10.1039/d2fo04024g</a></li>
+        <li><a href="https://doi.org/10.3389/fnut.2023.1153165" target="_blank" rel="noopener">Yao F et al.: Dietary intake of total vegetable, fruit, cereal, soluble and insoluble fiber and risk of all-cause, cardiovascular, and cancer mortality. Frontiers in Nutrition (2023), doi: 10.3389/fnut.2023.1153165</a></li>
+        <li><a href="https://doi.org/10.1016/j.maturitas.2025.108752" target="_blank" rel="noopener">Guo Y et al.: Association of dietary fiber intake with all-cause and cardiovascular mortality in postmenopausal U.S. women (NHANES 1999–2018). Maturitas (2025), doi: 10.1016/j.maturitas.2025.108752</a></li>
+        <li><a href="https://doi.org/10.1186/s13098-025-01810-9" target="_blank" rel="noopener">Chen X et al.: Association of dietary fiber intake with all-cause and cardiovascular mortality in diabetes and prediabetes. Diabetology &amp; Metabolic Syndrome (2025), doi: 10.1186/s13098-025-01810-9</a></li>
+        <li><a href="https://doi.org/10.3389/fnut.2025.1602600" target="_blank" rel="noopener">Lai S et al.: Association between dietary fiber intake and obesity in US adults (NHANES 1999–2018). Frontiers in Nutrition (2025), doi: 10.3389/fnut.2025.1602600</a></li>
+        <li><a href="https://www.dge.de" target="_blank" rel="noopener">Deutsche Gesellschaft für Ernährung (DGE): Referenzwerte für die Nährstoffzufuhr, Ballaststoffe (mindestens 30 g/Tag)</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>28 Kohortenstudien, 1,6 Mio. Teilnehmende: etwa 10 % geringere Gesamtsterblichkeit bei hoher Zufuhr</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Steilster Nutzen unter ca. 8 g/Tag: je 5 g mehr, 7 % weniger Sterblichkeit (NHANES, Frauen)</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Fruchtballaststoffe zeigten keinen Zusammenhang mit der Gesamtsterblichkeit</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Beobachtungsdaten: Zusammenhänge, kein Kausalbeweis</div></div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 Hohe vs. niedrige Zufuhr</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Geringeres Sterberisiko im Vergleich (Meta-Analyse, Frontiers 2023):</p>
+      <div class="dose-row"><span class="dose-label">Herz-Kreislauf</span><span class="dose-track"><span class="dose-fill" style="width:13%"></span></span><span class="dose-val">−13 %</span></div>
+      <div class="dose-row"><span class="dose-label">Krebs</span><span class="dose-track"><span class="dose-fill" style="width:9%"></span></span><span class="dose-val">−9 %</span></div>
+      <div class="dose-row"><span class="dose-label">Gesamt</span><span class="dose-track"><span class="dose-fill" style="width:10%"></span></span><span class="dose-val">−10 %</span></div>
+      <div class="target-box">
+        <div class="target-val">25–30 g</div>
+        <div class="target-label">Ziel pro Tag, langsam gesteigert</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über Ballaststoffe, Quellen und Dosis in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;transition:background 0.2s;"
+         onmouseover="this.style.background='#40916c'" onmouseout="this.style.background='#2d6a4f'">
+        Jetzt Quiz starten →
+      </a>
+    </div>
+
+  </aside>
+</div>
+
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>🥦 Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu Ballaststoffen, Quellen und Sterberisiko</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Wie viele Teilnehmende umfasste die Meta-Analyse in Food & Function (2023) zu Ballaststoffen und Sterblichkeit?",
+      options: ["Rund 16.000", "Rund 160.000", "Rund 1,6 Millionen", "Rund 16 Millionen"],
+      correct: 2,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "28 prospektive Kohortenstudien mit zusammen 1.613.885 Teilnehmenden gingen in die Auswertung ein. Die Evidenzqualität wurde als moderat eingestuft."
+      }
+    },
+    {
+      q: "Welche Quelle zeigte keinen Zusammenhang mit der Gesamtsterblichkeit?",
+      options: ["Getreideballaststoffe", "Gemüseballaststoffe", "Hülsenfruchtballaststoffe", "Fruchtballaststoffe"],
+      correct: 3,
+      feedback: {
+        correct: "✅ Genau!",
+        wrong: "❌ Das trifft es nicht.",
+        body: "Fruchtballaststoffe zeigten keinen klaren Zusammenhang mit der Gesamtsterblichkeit. Der Hauptnutzen scheint eher aus Vollkorn und Gemüse zu kommen. Das ist kein Argument gegen Obst."
+      }
+    },
+    {
+      q: "Wo lag laut der NHANES-Auswertung bei postmenopausalen Frauen (Maturitas 2025) der steilste Nutzen?",
+      options: [
+        "Bei Mengen über 40 g pro Tag",
+        "Bei Mengen unter etwa 8 g pro Tag",
+        "Ausschließlich bei Nahrungsergänzungen",
+        "Es gab keine Dosis-Wirkungs-Beziehung"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Das war es nicht.",
+        body: "Unter 7,9 g pro Tag war jede zusätzliche 5 g mit 7 % weniger Gesamtsterblichkeit verbunden. Darüber flachte die Kurve ab."
+      }
+    },
+    {
+      q: "Wie viel Ballaststoffe empfiehlt die DGE mindestens pro Tag?",
+      options: ["10 g", "20 g", "30 g", "60 g"],
+      correct: 2,
+      feedback: {
+        correct: "✅ Gut erkannt!",
+        wrong: "❌ Nicht ganz.",
+        body: "Die Deutsche Gesellschaft für Ernährung empfiehlt mindestens 30 g pro Tag. Im Artikel liegt ein praktisches Ziel bei 25 bis 30 g, langsam gesteigert."
+      }
+    },
+    {
+      q: "Welchen Tipp solltest du beim Steigern der Ballaststoffmenge beachten?",
+      options: [
+        "Möglichst sofort auf 50 g springen",
+        "Langsam über zwei bis drei Wochen steigern und ausreichend trinken",
+        "Nur noch Ballaststoffpulver nehmen",
+        "Auf Hülsenfrüchte verzichten"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Genau richtig!",
+        wrong: "❌ Das ist nicht der Tipp.",
+        body: "Ein schneller Anstieg kann Blähungen und Bauchschmerzen verursachen. Langsam steigern und genug Flüssigkeit trinken hilft dem Darm, sich anzupassen."
+      }
+    }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    document.getElementById('quiz-result').style.display = 'block';
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Ballaststoff-Profi!';
+      subtitle = 'Perfekt. Du kennst die Studienlage zu Ballaststoffen und weißt, wie du sie umsetzt.';
+      badges = ['🎯 100 % korrekt', '🥦 Ballaststoff-Profi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem, scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b => `<span class="result-badge">${b}</span>`).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI Ballaststoff-Quiz erreicht! 🥦 Wusstest du, dass die größte Wirkung schon bei kleinen Mengen entsteht? Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Ballaststoffe – TRHI Quiz', text, url: window.location.href });
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+        alert('Link in die Zwischenablage kopiert! 📋');
+      });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

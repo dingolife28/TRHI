@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaffee und Tee: Wie viele Tassen zur Lebenserwartung passen | TRHI</title>
+  <meta name="description" content="Meta-Analyse mit 1,6 Millionen Menschen und UK-Biobank-Daten mit 498.158 Teilnehmenden: Bis etwa vier Tassen Kaffee täglich gingen mit geringerer Sterblichkeit einher. Was die Studien sagen, wann Vorsicht gilt und was im Becher wirklich zählt." />
+  <meta name="keywords" content="Kaffee, Tee, Lebenserwartung, Sterblichkeit, Herzgesundheit, UK Biobank, Meta-Analyse, Koffein, Prävention" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #2d6a4f; --green-mid: #40916c; --green-light: #52b788; --green-pale: #d8f3dc;
+      --orange: #f4a261; --orange-dark: #e76f51; --text: #1a1a2e; --text-light: #555;
+      --bg: #f8fdf9; --white: #ffffff; --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    nav { background: var(--white); border-bottom: 2px solid var(--green-pale); padding: 0 1.5rem; position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .nav-logo { font-size: 1.2rem; font-weight: 800; color: var(--green-dark); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag { background: var(--green-pale); color: var(--green-dark); padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .hero { background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%); color: var(--white); padding: 4rem 1.5rem 5rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%); pointer-events: none; }
+    .hero-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-category { display: inline-block; background: var(--orange); color: var(--white); padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.2rem; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+    .hero h1 em { font-style: normal; color: var(--green-light); }
+    .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 620px; margin-bottom: 1.8rem; }
+    .hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.83rem; color: rgba(255,255,255,0.65); }
+
+    .stat-bar { background: var(--white); border-bottom: 1px solid var(--green-pale); padding: 1.5rem; }
+    .stat-bar-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .stat-item { text-align: center; max-width: 190px; }
+    .stat-number { font-size: 2rem; font-weight: 800; color: var(--green-dark); line-height: 1; }
+    .stat-number span { color: var(--orange); }
+    .stat-label { font-size: 0.78rem; color: var(--text-light); margin-top: 3px; }
+
+    .article-wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem; display: grid; grid-template-columns: 1fr 280px; gap: 2.5rem; align-items: start; }
+    @media (max-width: 720px) { .article-wrap { grid-template-columns: 1fr; } .sidebar { order: -1; } .article-card { padding: 1.5rem; } }
+    .article-card { background: var(--white); border-radius: 20px; padding: 2.5rem; box-shadow: var(--card-shadow); }
+    .article-card p { margin-bottom: 1.2rem; font-size: 1rem; }
+    .article-card h2 { font-size: 1.4rem; font-weight: 700; color: var(--green-dark); margin: 2rem 0 0.8rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--green-pale); }
+    .article-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--green-mid); margin: 1.2rem 0 0.5rem; }
+
+    .highlight { background: linear-gradient(135deg, #d8f3dc, #b7e4c7); border-left: 4px solid var(--green-dark); border-radius: 0 12px 12px 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; }
+    .highlight strong { display: block; color: var(--green-dark); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+    .highlight p { margin: 0; font-size: 0.97rem; color: var(--green-dark); }
+    .highlight-orange { background: linear-gradient(135deg, #fdebd0, #fad7a0); border-left-color: var(--orange-dark); }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    .praxis-list { list-style: none; padding: 0; margin: 0.8rem 0 1.2rem; }
+    .praxis-list li { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--green-pale); font-size: 0.97rem; }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon { flex-shrink: 0; width: 28px; height: 28px; background: var(--green-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; margin-top: 1px; }
+
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th { background: var(--green-dark); color: white; padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .badge-high { background: #ffe5d9; color: #9d2c00; }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #d8f3dc; color: var(--green-dark); }
+
+
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+    .disclaimer { background: #f1f3f4; border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.8rem; color: var(--text-light); margin-top: 1.5rem; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card { background: var(--white); border-radius: 16px; padding: 1.4rem; box-shadow: var(--card-shadow); }
+    .sidebar-card h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--green-dark); font-weight: 700; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--green-pale); }
+    .key-fact { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.8rem; font-size: 0.85rem; }
+    .key-fact-dot { flex-shrink: 0; width: 8px; height: 8px; background: var(--green-light); border-radius: 50%; margin-top: 7px; }
+    .target-box { background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); color: white; border-radius: 12px; padding: 1rem; text-align: center; margin-top: 0.5rem; }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+    .dose-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; font-size: 0.8rem; }
+    .dose-label { width: 100px; flex-shrink: 0; color: var(--text-light); }
+    .dose-track { flex: 1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow: hidden; }
+    .dose-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--orange-dark)); border-radius: 6px; }
+    .dose-val { width: 52px; flex-shrink: 0; text-align: right; font-weight: 700; color: var(--green-dark); }
+
+    .quiz-section { background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%); padding: 4rem 1.5rem; color: white; }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 0.5rem; text-align: center; }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+    .quiz-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; }
+    .quiz-progress-bar-wrap { background: rgba(255,255,255,0.15); border-radius: 10px; height: 6px; margin-bottom: 1.5rem; overflow: hidden; }
+    .quiz-progress-bar { background: var(--orange); height: 100%; border-radius: 10px; transition: width 0.4s ease; }
+    .quiz-progress-text { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-bottom: 0.4rem; }
+    .quiz-question-num { font-size: 0.8rem; color: var(--orange); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .quiz-question-text { font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: 1.5rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 0.9rem 1.1rem; cursor: pointer; font-size: 0.95rem; color: white; transition: all 0.2s; display: flex; align-items: center; gap: 0.8rem; text-align: left; width: 100%; font-family: inherit; }
+    .quiz-option:hover:not(:disabled) { background: rgba(82,183,136,0.25); border-color: var(--green-light); transform: translateY(-1px); }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+    .quiz-feedback { margin-top: 1.2rem; padding: 1rem; border-radius: 12px; font-size: 0.9rem; display: none; }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+    .quiz-next-btn { margin-top: 1.2rem; background: var(--orange); color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 700; cursor: pointer; display: none; font-family: inherit; transition: background 0.2s, transform 0.2s; }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle { width: 120px; height: 120px; border-radius: 50%; border: 5px solid var(--green-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.5rem; font-weight: 800; }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 14px; font-size: 0.83rem; }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry { padding: 0.75rem 1.8rem; border-radius: 50px; font-size: 0.95rem; font-weight: 700; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s; }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    footer { background: #0d1f17; color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 1rem; font-size: 0.8rem; }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">☕ Ernährung</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Ernährung &amp; Prävention</span>
+    <h1>Kaffee und Tee: <em>Wie viele Tassen</em> passen zur Lebenserwartung?</h1>
+    <p class="hero-sub">Eine Meta-Analyse mit 1,6 Millionen Menschen und eine britische Kohorte mit knapp 500.000 Teilnehmenden zeigen: Die Menge entscheidet. Dazu kommt ein Faktor, der den Effekt schnell zunichtemachen kann.</p>
+    <div class="hero-meta">
+      <span>📅 2. November 2026</span>
+      <span>🕑 ca. 6 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">1,6<span> Mio.</span></div>
+      <div class="stat-label">Teilnehmende in 31 Kohortenstudien (Eur J Epidemiol 2016)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">−14<span> %</span></div>
+      <div class="stat-label">Gesamtsterblichkeit bei bis zu 4 Tassen Kaffee täglich (RR 0,86)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">498.158</div>
+      <div class="stat-label">Teilnehmende der UK Biobank (BMC Medicine 2022)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1,61</div>
+      <div class="stat-label">Hazard Ratio Demenz bei mehr als 1 Glas Zuckergetränk täglich (2025)</div>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+
+  <article class="article-card">
+
+    <p>In der UK Biobank wurden 498.158 Menschen über median 12,1 Jahre beobachtet, 34.699 starben. Das niedrigste Sterberisiko hatten dabei nicht die Abstinenten, sondern Menschen, die etwa eine Tasse Kaffee oder drei Tassen Tee pro Tag tranken. Das Getränk, das viele für eine lässliche Sünde halten, schneidet in großen Datensätzen erstaunlich gut ab, aber nur bis zu einer bestimmten Menge und nur, solange nicht zu viel Zucker im Becher landet.</p>
+
+    <h2>Was die Meta-Analyse zeigt</h2>
+
+    <p>Eine Dosis-Wirkungs-Meta-Analyse im <em>European Journal of Epidemiology</em> (Grosso et al., 2016) fasste 31 prospektive Studien mit 1.610.543 Personen zusammen, darunter 183.991 Todesfälle jeder Ursache. Bei bis zu vier Tassen Kaffee pro Tag lag das relative Risiko für die Gesamtsterblichkeit bei 0,86 und für Herz-Kreislauf-Todesfälle bei 0,85. Mehr als vier Tassen brachten keinen zusätzlichen Vorteil: Die Kurve flacht ab.</p>
+
+    <table class="food-table">
+      <thead>
+        <tr><th>Ergebnis (Meta-Analyse 2016)</th><th>Relatives Risiko</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Gesamtsterblichkeit, bis 4 Tassen/Tag</td><td><span class="badge badge-low">RR 0,86</span></td></tr>
+        <tr><td>Herz-Kreislauf-Sterblichkeit, bis 4 Tassen/Tag</td><td><span class="badge badge-low">RR 0,85</span></td></tr>
+        <tr><td>Nichtrauchende, je zusätzliche Tasse: Gesamtsterblichkeit</td><td><span class="badge badge-low">RR 0,94</span></td></tr>
+        <tr><td>Mehr als 4 Tassen</td><td><span class="badge badge-mid">kein weiterer Vorteil</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight">
+      <strong>Kernbefund</strong>
+      <p>Der Zusammenhang war J- bis U-förmig: Gewinn im niedrigen bis mittleren Bereich, danach Plateau. Rauchen verzerrt das Bild, weil Raucher oft viel Kaffee trinken. Bei Nichtrauchenden war die Beziehung sauberer, mit 6 % geringerem Risiko je zusätzlicher Tasse.</p>
+    </div>
+
+    <h2>Kaffee, Tee oder beides?</h2>
+
+    <p>Die Auswertung von Chen et al. (<em>BMC Medicine</em>, 2022) mit 498.158 UK-Biobank-Teilnehmenden betrachtete beide Getränke einzeln und kombiniert. Für Kaffee war die Kurve J-förmig, für Tee umgekehrt J-förmig. Am niedrigsten war das Risiko bei etwa einer Tasse Kaffee oder drei Tassen Tee täglich. In der Kombination hatten Menschen mit bis zu 1–2 Tassen Kaffee und 2–4 Tassen Tee im Vergleich zu denen, die keins von beidem tranken, ein um 22 Prozent geringeres Risiko für die Gesamtsterblichkeit (HR 0,78), ein um 24 Prozent geringeres für Herz-Kreislauf-Tod (HR 0,76) und ein um 31 Prozent geringeres für Atemwegserkrankungen (HR 0,69).</p>
+
+    <div class="highlight highlight-orange">
+      <strong>Wichtig bei der Einordnung</strong>
+      <p>Das sind Beobachtungsdaten. Wer gar nichts trinkt, tut das manchmal wegen Krankheit, Schlafproblemen oder Herzrhythmusstörungen. Der Vergleich mit „keinem Kaffee“ kann den Nutzen deshalb überzeichnen. Eine Kaffeepflicht lässt sich daraus nicht ableiten.</p>
+    </div>
+
+    <h2>Wann Zurückhaltung sinnvoll ist</h2>
+
+    <p>Bei Bluthochdruck sieht das Bild anders aus. Eine UK-Biobank-Auswertung mit 187.708 Hypertonie-Betroffenen (<em>Postgraduate Medical Journal</em>, 2024; Nachbeobachtung median 13,8 Jahre) fand das niedrigste Sterberisiko bei 1–2 Tassen Kaffee (HR 0,943) oder 3–4 Tassen Tee (HR 0,882) pro Tag. Hoher Kaffeekonsum von etwa sechs Tassen und mehr ging dagegen mit höherem Risiko für Herz-Kreislauf-Tod und -Erkrankung einher, bei Tee nicht.</p>
+
+    <p>Bei Typ-2-Diabetes zeigte eine Meta-Analyse mit zehn Kohorten (Shahinfar et al., 2021) für vier Tassen täglich ein um 21 Prozent geringeres Gesamtsterblichkeitsrisiko (HR 0,79, Evidenz „moderat“). Auch hier gilt: Zucker und Sahne im Becher waren nicht ausgewertet. Als allgemeine Orientierung für gesunde Erwachsene nennt die europäische Lebensmittelbehörde EFSA bis zu 400 Milligramm Koffein pro Tag als unbedenklich, in der Schwangerschaft 200 Milligramm. Das entspricht grob vier bzw. zwei Tassen Filterkaffee.</p>
+
+    <h2>Was im Becher steckt, zählt mehr als die Bohne</h2>
+
+    <p>Eine Kohortenstudie mit 118.963 demenzfreien UK-Biobank-Teilnehmenden (<em>Journal of Nutrition, Health &amp; Aging</em>, 2025; 992 Demenzfälle in 13,45 Jahren) fand: Mehr als ein Glas zuckergesüßtes Getränk täglich ging mit höherem Demenzrisiko einher (HR 1,61). Kaffee und Tee waren mit niedrigerem Risiko verbunden, und das Ersetzen von Zuckergetränken durch Kaffee oder Tee senkte es in der Modellrechnung. Eine zweite UK-Biobank-Arbeit (Kaiser et al., <em>British Journal of Nutrition</em>, 2022) mit 186.811 Personen zeigte: Freie Zucker aus Getränken waren dosisabhängig mit Sterblichkeit verbunden (HR 1,10 bei 50 g/Tag), insbesondere aus Limonade und Fruchtgetränken, nicht aber aus Tee und Kaffee. Die Studie sagt nichts über Sirup-Latte und Co.; ein Getränk mit viel zugesetztem Zucker ist aber im Zweifel ein Zuckergetränk, auch wenn Kaffee drin ist.</p>
+
+    <h2>Fünf Dinge, die du diese Woche tun kannst</h2>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><div><strong>Bleib im Bereich von ein bis vier Tassen.</strong> Das ist der Bereich, in dem die Studien den Vorteil sehen. Mehr bringt in der Meta-Analyse nichts zusätzlich.</div></li>
+      <li><span class="praxis-icon">2</span><div><strong>Mach Tee zum zweiten Standbein.</strong> Drei Tassen Tee waren in der Kohorte mit dem niedrigsten Risiko verbunden, und Tee belastet bei Bluthochdruck die Daten zufolge weniger als hoher Kaffeekonsum.</div></li>
+      <li><span class="praxis-icon">3</span><div><strong>Tausche ein Zuckergetränk gegen ungesüßten Kaffee oder Tee.</strong> Das ist der Tausch, der in der Demenzstudie am deutlichsten wirkte.</div></li>
+      <li><span class="praxis-icon">4</span><div><strong>Trink die letzte Tasse früh am Nachmittag.</strong> Koffein stört bei vielen den Schlaf, und Schlaf zählt für die Gesundheit mindestens so viel. Prüfe es selbst: Eine Woche ohne Kaffee nach 14 Uhr zeigt dir, ob du schneller einschläfst.</div></li>
+      <li><span class="praxis-icon">5</span><div><strong>Miss, was du tatsächlich trinkst.</strong> Ein Becher im Büro fasst oft 300 bis 400 Milliliter. Zähle Tassen zu 150 Millilitern, sonst überschätzt du deine Mengen.</div></li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Das Fazit in einem Satz</strong>
+      <p>Bis etwa vier Tassen ungesüßter Kaffee oder Tee am Tag sprechen die Daten für Unbedenklichkeit und eher für einen kleinen Vorteil, solange der Zucker draußen bleibt und Vorerkrankungen wie Bluthochdruck bedacht werden.</p>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Dieser Artikel dient ausschließlich der allgemeinen Information und ersetzt keine individuelle medizinische Beratung. Bei Bluthochdruck, Herzrhythmusstörungen, Schwangerschaft, Schlafproblemen oder Medikamenteneinnahme besprich deinen Koffeinkonsum mit deiner Ärztin oder deinem Arzt.
+    </div>
+
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://doi.org/10.1007/s10654-016-0202-2" target="_blank" rel="noopener">Grosso G et al.: Coffee consumption and risk of all-cause, cardiovascular, and cancer mortality in smokers and non-smokers: a dose-response meta-analysis. Eur J Epidemiol (2016), doi: 10.1007/s10654-016-0202-2</a></li>
+        <li><a href="https://doi.org/10.1186/s12916-022-02636-2" target="_blank" rel="noopener">Chen Y et al.: Consumption of coffee and tea with all-cause and cause-specific mortality: a prospective cohort study. BMC Medicine (2022), doi: 10.1186/s12916-022-02636-2</a></li>
+        <li><a href="https://doi.org/10.1093/postmj/qgae039" target="_blank" rel="noopener">Zhang S et al.: Is coffee, tea, and red wine consumption beneficial for individuals with hypertension? Postgrad Med J (2024), doi: 10.1093/postmj/qgae039</a></li>
+        <li><a href="https://doi.org/10.1016/j.numecd.2021.05.014" target="_blank" rel="noopener">Shahinfar H et al.: Coffee consumption and cardiovascular diseases and mortality in patients with type 2 diabetes. Nutr Metab Cardiovasc Dis (2021), doi: 10.1016/j.numecd.2021.05.014</a></li>
+        <li><a href="https://doi.org/10.1016/j.jnha.2025.100740" target="_blank" rel="noopener">Kim J-H et al.: Associations of Individual Beverage Types and Substitution with Dementia Risk: A UK Biobank Cohort Study. J Nutr Health Aging (2025), doi: 10.1016/j.jnha.2025.100740</a></li>
+        <li><a href="https://doi.org/10.1017/S0007114522003233" target="_blank" rel="noopener">Kaiser A et al.: Association of all-cause mortality with sugar intake from different sources in the prospective cohort of UK Biobank participants. Br J Nutr (2022), doi: 10.1017/S0007114522003233</a></li>
+        <li><a href="https://doi.org/10.2903/j.efsa.2015.4102" target="_blank" rel="noopener">EFSA NDA Panel: Scientific Opinion on the safety of caffeine. EFSA Journal (2015), doi: 10.2903/j.efsa.2015.4102</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>31 Studien, 1,6 Mio. Menschen: bis 4 Tassen Kaffee mit 14 % geringerer Gesamtsterblichkeit verbunden</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Niedrigstes Risiko in der UK Biobank: ca. 1 Tasse Kaffee oder 3 Tassen Tee</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Bluthochdruck: ab ca. 6 Tassen Kaffee höheres Herz-Kreislauf-Risiko</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Beobachtungsdaten: Zusammenhänge, kein Kausalbeweis</div></div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 Risiko im Vergleich</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Geringere Sterblichkeit gegenüber „kein Kaffee/Tee“ (je Studie):</p>
+      <div class="dose-row"><span class="dose-label">Kaffee ≤4</span><span class="dose-track"><span class="dose-fill" style="width:14%"></span></span><span class="dose-val">−14 %</span></div>
+      <div class="dose-row"><span class="dose-label">Kaffee+Tee</span><span class="dose-track"><span class="dose-fill" style="width:22%"></span></span><span class="dose-val">−22 %</span></div>
+      <div class="dose-row"><span class="dose-label">Diabetes, 4×</span><span class="dose-track"><span class="dose-fill" style="width:21%"></span></span><span class="dose-val">−21 %</span></div>
+      <div class="target-box">
+        <div class="target-val">1–4 Tassen</div>
+        <div class="target-label">ungesüßt, spätestens am frühen Nachmittag</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über Kaffee, Tee und Sterblichkeit in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;">Jetzt Quiz starten →</a>
+    </div>
+
+  </aside>
+</div>
+
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>☕ Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu Kaffee, Tee und Lebenserwartung</p>
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Wie viele Studien und Personen umfasste die Dosis-Wirkungs-Meta-Analyse zu Kaffee und Sterblichkeit (Grosso et al., 2016)?",
+      options: ["5 Studien, 20.000 Personen", "12 Studien, 150.000 Personen", "31 Studien, 1,6 Millionen Personen", "300 Studien, 50 Millionen Personen"],
+      correct: 2,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "Es waren 31 prospektive Studien mit 1.610.543 Personen. Bis zu vier Tassen Kaffee täglich gingen mit einem relativen Risiko von 0,86 für die Gesamtsterblichkeit einher."
+      }
+    },
+    {
+      q: "Bis zu welcher Menge zeigte die Meta-Analyse einen Vorteil, ab der sich die Kurve abflachte?",
+      options: ["Bis 1 Tasse", "Bis etwa 4 Tassen", "Bis 8 Tassen", "Bis 12 Tassen"],
+      correct: 1,
+      feedback: {
+        correct: "✅ Genau!",
+        wrong: "❌ Das trifft es nicht.",
+        body: "Bis etwa vier Tassen am Tag war der Zusammenhang mit geringerer Sterblichkeit sichtbar. Mehr als vier Tassen brachten keinen zusätzlichen Vorteil."
+      }
+    },
+    {
+      q: "Bei welcher Menge war das Sterberisiko in der UK-Biobank-Auswertung (BMC Medicine, 2022) am niedrigsten?",
+      options: ["10 Tassen Kaffee", "Gar kein Kaffee und kein Tee", "5 Tassen Kaffee und 1 Tasse Tee", "Etwa 1 Tasse Kaffee oder 3 Tassen Tee"],
+      correct: 3,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Das war es nicht.",
+        body: "Bei etwa einer Tasse Kaffee oder drei Tassen Tee pro Tag lag das Risiko am niedrigsten. Die Kurve war für Kaffee J-förmig, für Tee umgekehrt J-förmig."
+      }
+    },
+    {
+      q: "Was fand die Auswertung zu Menschen mit Bluthochdruck (Postgraduate Medical Journal, 2024)?",
+      options: [
+        "Etwa sechs Tassen Kaffee und mehr gingen mit höherem Herz-Kreislauf-Risiko einher, bei Tee nicht",
+        "Kaffee war in jeder Menge schützend",
+        "Tee war schädlicher als Kaffee",
+        "Es gab keinerlei Zusammenhang"
+      ],
+      correct: 0,
+      feedback: {
+        correct: "✅ Gut erkannt!",
+        wrong: "❌ Nicht ganz.",
+        body: "1–2 Tassen Kaffee oder 3–4 Tassen Tee waren mit dem niedrigsten Risiko verbunden. Hoher Kaffeekonsum (etwa sechs Tassen und mehr) ging dagegen mit höherem Herz-Kreislauf-Risiko einher."
+      }
+    },
+    {
+      q: "Welcher Tausch wirkte in der UK-Biobank-Demenzstudie (2025) in der Modellrechnung am deutlichsten?",
+      options: [
+        "Kaffee gegen Zuckergetränke ersetzen",
+        "Wasser gegen Limonade ersetzen",
+        "Zuckergetränke gegen Kaffee oder Tee ersetzen",
+        "Tee gegen Kaffee ersetzen"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Genau richtig!",
+        wrong: "❌ Das ist nicht der Punkt.",
+        body: "Mehr als ein Glas Zuckergetränk täglich war mit höherem Demenzrisiko verbunden (HR 1,61). Das Ersetzen durch ungesüßten Kaffee oder Tee senkte das Risiko in der Modellrechnung."
+      }
+    }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      const l = document.createElement('span'); l.className = 'option-letter'; l.textContent = letters[i];
+      const t = document.createElement('span'); t.textContent = opt;
+      btn.appendChild(l); btn.appendChild(t);
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) renderQuestion(); else showResult();
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    document.getElementById('quiz-result').style.display = 'block';
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Kaffee-Kenner!';
+      subtitle = 'Perfekt. Du kennst die Studienlage zu Kaffee und Tee und weißt, worauf es bei der Menge ankommt.';
+      badges = ['🎯 100 % korrekt', '☕ Kaffee-Kenner', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem: Scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b => `<span class="result-badge">${b}</span>`).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0; score = 0; answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI-Quiz zu Kaffee, Tee und Lebenserwartung erreicht! ☕ Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Kaffee, Tee & Lebenserwartung – TRHI Quiz', text, url: window.location.href }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => { alert('Link in die Zwischenablage kopiert! 📋'); });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

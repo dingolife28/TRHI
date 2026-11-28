@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soziale Kontakte und Lebenserwartung: Was Isolation mit dem Herzen macht | TRHI</title>
+  <meta name="description" content="Eine Meta-Analyse mit 308.849 Teilnehmenden und aktuelle UK-Biobank-Daten zeigen: Soziale Isolation erhöht das Sterberisiko stärker als manche Lebensstilfaktoren. Was die Studien sagen und wie du Kontakte praktisch stärkst." />
+  <meta name="keywords" content="soziale Kontakte, Einsamkeit, soziale Isolation, Lebenserwartung, Herzgesundheit, UK Biobank, Meta-Analyse, Prävention" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green-dark: #2d6a4f; --green-mid: #40916c; --green-light: #52b788; --green-pale: #d8f3dc;
+      --orange: #f4a261; --orange-dark: #e76f51; --text: #1a1a2e; --text-light: #555;
+      --bg: #f8fdf9; --white: #ffffff; --card-shadow: 0 4px 24px rgba(45,106,79,0.10);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    nav { background: var(--white); border-bottom: 2px solid var(--green-pale); padding: 0 1.5rem; position: sticky; top: 0; z-index: 100; }
+    .nav-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .nav-logo { font-size: 1.2rem; font-weight: 800; color: var(--green-dark); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-logo span { color: var(--orange); }
+    .nav-tag { background: var(--green-pale); color: var(--green-dark); padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .hero { background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 50%, #2d6a4f 100%); color: var(--white); padding: 4rem 1.5rem 5rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; bottom: -40px; left: -40px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(244,162,97,0.12) 0%, transparent 70%); pointer-events: none; }
+    .hero-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-category { display: inline-block; background: var(--orange); color: var(--white); padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.2rem; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.2; margin-bottom: 1rem; }
+    .hero h1 em { font-style: normal; color: var(--green-light); }
+    .hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.85); max-width: 620px; margin-bottom: 1.8rem; }
+    .hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.83rem; color: rgba(255,255,255,0.65); }
+
+    .stat-bar { background: var(--white); border-bottom: 1px solid var(--green-pale); padding: 1.5rem; }
+    .stat-bar-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .stat-item { text-align: center; max-width: 190px; }
+    .stat-number { font-size: 2rem; font-weight: 800; color: var(--green-dark); line-height: 1; }
+    .stat-number span { color: var(--orange); }
+    .stat-label { font-size: 0.78rem; color: var(--text-light); margin-top: 3px; }
+
+    .article-wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem; display: grid; grid-template-columns: 1fr 280px; gap: 2.5rem; align-items: start; }
+    @media (max-width: 720px) { .article-wrap { grid-template-columns: 1fr; } .sidebar { order: -1; } .article-card { padding: 1.5rem; } }
+    .article-card { background: var(--white); border-radius: 20px; padding: 2.5rem; box-shadow: var(--card-shadow); }
+    .article-card p { margin-bottom: 1.2rem; font-size: 1rem; }
+    .article-card h2 { font-size: 1.4rem; font-weight: 700; color: var(--green-dark); margin: 2rem 0 0.8rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--green-pale); }
+    .article-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--green-mid); margin: 1.2rem 0 0.5rem; }
+
+    .highlight { background: linear-gradient(135deg, #d8f3dc, #b7e4c7); border-left: 4px solid var(--green-dark); border-radius: 0 12px 12px 0; padding: 1.1rem 1.3rem; margin: 1.5rem 0; }
+    .highlight strong { display: block; color: var(--green-dark); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+    .highlight p { margin: 0; font-size: 0.97rem; color: var(--green-dark); }
+    .highlight-orange { background: linear-gradient(135deg, #fdebd0, #fad7a0); border-left-color: var(--orange-dark); }
+    .highlight-orange strong { color: var(--orange-dark); }
+    .highlight-orange p { color: #7d4900; }
+
+    .praxis-list { list-style: none; padding: 0; margin: 0.8rem 0 1.2rem; }
+    .praxis-list li { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--green-pale); font-size: 0.97rem; }
+    .praxis-list li:last-child { border-bottom: none; }
+    .praxis-icon { flex-shrink: 0; width: 28px; height: 28px; background: var(--green-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; margin-top: 1px; }
+
+    .food-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .food-table th { background: var(--green-dark); color: white; padding: 0.6rem 0.8rem; text-align: left; font-weight: 600; }
+    .food-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--green-pale); }
+    .food-table tr:nth-child(even) td { background: #f0faf4; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .badge-high { background: #ffe5d9; color: #9d2c00; }
+    .badge-mid { background: #fff3cd; color: #7d6200; }
+    .badge-low { background: #d8f3dc; color: var(--green-dark); }
+
+
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--green-pale); }
+    .sources h4 { font-size: 0.9rem; color: var(--green-dark); margin-bottom: 0.6rem; }
+    .sources ol { padding-left: 1.2rem; font-size: 0.8rem; color: var(--text-light); }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: var(--green-mid); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+    .disclaimer { background: #f1f3f4; border-radius: 10px; padding: 1rem 1.2rem; font-size: 0.8rem; color: var(--text-light); margin-top: 1.5rem; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+    .sidebar-card { background: var(--white); border-radius: 16px; padding: 1.4rem; box-shadow: var(--card-shadow); }
+    .sidebar-card h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--green-dark); font-weight: 700; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--green-pale); }
+    .key-fact { display: flex; gap: 0.7rem; align-items: flex-start; margin-bottom: 0.8rem; font-size: 0.85rem; }
+    .key-fact-dot { flex-shrink: 0; width: 8px; height: 8px; background: var(--green-light); border-radius: 50%; margin-top: 7px; }
+    .target-box { background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); color: white; border-radius: 12px; padding: 1rem; text-align: center; margin-top: 0.5rem; }
+    .target-val { font-size: 2rem; font-weight: 800; }
+    .target-label { font-size: 0.78rem; opacity: 0.85; margin-top: 2px; }
+    .dose-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; font-size: 0.8rem; }
+    .dose-label { width: 100px; flex-shrink: 0; color: var(--text-light); }
+    .dose-track { flex: 1; background: var(--green-pale); border-radius: 6px; height: 14px; overflow: hidden; }
+    .dose-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--orange), var(--orange-dark)); border-radius: 6px; }
+    .dose-val { width: 52px; flex-shrink: 0; text-align: right; font-weight: 700; color: var(--green-dark); }
+
+    .quiz-section { background: linear-gradient(135deg, #0d3b27 0%, #1b5e40 100%); padding: 4rem 1.5rem; color: white; }
+    .quiz-inner { max-width: 720px; margin: 0 auto; }
+    .quiz-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 0.5rem; text-align: center; }
+    .quiz-subtitle { text-align: center; color: rgba(255,255,255,0.75); margin-bottom: 2rem; font-size: 0.95rem; }
+    .quiz-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; }
+    .quiz-progress-bar-wrap { background: rgba(255,255,255,0.15); border-radius: 10px; height: 6px; margin-bottom: 1.5rem; overflow: hidden; }
+    .quiz-progress-bar { background: var(--orange); height: 100%; border-radius: 10px; transition: width 0.4s ease; }
+    .quiz-progress-text { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-bottom: 0.4rem; }
+    .quiz-question-num { font-size: 0.8rem; color: var(--orange); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .quiz-question-text { font-size: 1.1rem; font-weight: 700; line-height: 1.4; margin-bottom: 1.5rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; }
+    .quiz-option { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 0.9rem 1.1rem; cursor: pointer; font-size: 0.95rem; color: white; transition: all 0.2s; display: flex; align-items: center; gap: 0.8rem; text-align: left; width: 100%; font-family: inherit; }
+    .quiz-option:hover:not(:disabled) { background: rgba(82,183,136,0.25); border-color: var(--green-light); transform: translateY(-1px); }
+    .quiz-option.correct { background: rgba(82,183,136,0.35); border-color: var(--green-light); }
+    .quiz-option.wrong { background: rgba(231,111,81,0.3); border-color: var(--orange-dark); }
+    .quiz-option:disabled { cursor: default; }
+    .option-letter { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+    .quiz-feedback { margin-top: 1.2rem; padding: 1rem; border-radius: 12px; font-size: 0.9rem; display: none; }
+    .quiz-feedback.correct { background: rgba(82,183,136,0.2); border: 1px solid rgba(82,183,136,0.4); }
+    .quiz-feedback.wrong { background: rgba(231,111,81,0.2); border: 1px solid rgba(231,111,81,0.4); }
+    .feedback-title { font-weight: 700; margin-bottom: 0.3rem; }
+    .quiz-next-btn { margin-top: 1.2rem; background: var(--orange); color: white; border: none; padding: 0.8rem 2rem; border-radius: 50px; font-size: 1rem; font-weight: 700; cursor: pointer; display: none; font-family: inherit; transition: background 0.2s, transform 0.2s; }
+    .quiz-next-btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+    .result-circle { width: 120px; height: 120px; border-radius: 50%; border: 5px solid var(--green-light); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.5rem; font-weight: 800; }
+    .result-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .result-subtitle { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .result-badges { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .result-badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 5px 14px; font-size: 0.83rem; }
+    .result-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-share, .btn-retry { padding: 0.75rem 1.8rem; border-radius: 50px; font-size: 0.95rem; font-weight: 700; cursor: pointer; border: none; font-family: inherit; transition: all 0.2s; }
+    .btn-share { background: var(--orange); color: white; }
+    .btn-share:hover { background: var(--orange-dark); }
+    .btn-retry { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.3); }
+    .btn-retry:hover { background: rgba(255,255,255,0.25); }
+
+    footer { background: #0d1f17; color: rgba(255,255,255,0.5); text-align: center; padding: 2rem 1rem; font-size: 0.8rem; }
+    footer a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">TRH<span>I</span></a>
+    <span class="nav-tag">🤝 Soziale Gesundheit</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-category">Prävention &amp; Herzgesundheit</span>
+    <h1>Soziale Kontakte und Lebenserwartung: <em>Was Isolation</em> mit dem Herzen macht</h1>
+    <p class="hero-sub">Über 450.000 Menschen in einer britischen Kohorte, 148 Studien in einer Meta-Analyse: Wer kaum Kontakte hat, stirbt statistisch früher. Die Daten zeigen auch, ab wann es kritisch wird und was schon kleine Routinen ändern können.</p>
+    <div class="hero-meta">
+      <span>📅 25. Oktober 2026</span>
+      <span>🕑 ca. 6 Min. Lesezeit</span>
+      <span>🔬 Evidenzbasiert</span>
+    </div>
+  </div>
+</header>
+
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-number">308.849</div>
+      <div class="stat-label">Teilnehmende in 148 Studien (PLoS Medicine 2010)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">+29<span> %</span></div>
+      <div class="stat-label">Sterberisiko bei sozialer Isolation (Meta-Analyse 2015)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1,77</div>
+      <div class="stat-label">Hazard Ratio: allein lebend und nie Besuch (UK Biobank, BMC Medicine 2023)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1×<span> /Monat</span></div>
+      <div class="stat-label">Schwelle: seltener als monatlich Besuch war mit höherem Risiko verbunden</div>
+    </div>
+  </div>
+</div>
+
+<div class="article-wrap">
+
+  <article class="article-card">
+
+    <p>In einer Auswertung der UK Biobank mit 458.146 Menschen hatten diejenigen, die allein lebten und nie Besuch von Freunden oder Familie bekamen, ein um 77 Prozent höheres Sterberisiko als Menschen mit täglichem Besuch, die nicht allein lebten. Das ist ein größerer Abstand, als man bei vielen klassischen Risikofaktoren erwartet. Und es geht nicht um Gefühle, sondern um Sterberegister.</p>
+
+    <h2>Was die großen Übersichtsarbeiten zeigen</h2>
+
+    <p>Die Psychologin Julianne Holt-Lunstad wertete 2010 in <em>PLoS Medicine</em> 148 Studien mit zusammen 308.849 Teilnehmenden aus. Menschen mit stärkeren sozialen Beziehungen hatten eine um 50 Prozent höhere Überlebenswahrscheinlichkeit (OR 1,50). Am stärksten war der Zusammenhang bei komplexen Maßen der sozialen Einbindung (OR 1,91), am schwächsten beim bloßen Merkmal „allein leben“ (OR 1,19, nicht signifikant). Eine zweite Meta-Analyse derselben Gruppe (<em>Perspectives on Psychological Science</em>, 2015) rechnete Störfaktoren heraus und kam auf 29 Prozent höhere Sterblichkeit bei sozialer Isolation, 26 Prozent bei Einsamkeit und 32 Prozent beim Alleinleben.</p>
+
+    <table class="food-table">
+      <thead>
+        <tr><th>Merkmal (Meta-Analyse 2015)</th><th>Erhöhte Sterbewahrscheinlichkeit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Soziale Isolation (objektiv wenig Kontakte)</td><td><span class="badge badge-high">+29 %</span></td></tr>
+        <tr><td>Einsamkeit (subjektives Gefühl)</td><td><span class="badge badge-mid">+26 %</span></td></tr>
+        <tr><td>Alleinleben</td><td><span class="badge badge-high">+32 %</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="highlight">
+      <strong>Kernbefund</strong>
+      <p>Objektive Isolation und gefühlte Einsamkeit sind zwei verschiedene Dinge, und beide hängen mit früherem Tod zusammen. Die Autorinnen und Autoren sehen die Größenordnung vergleichbar mit etablierten Risikofaktoren. Es handelt sich um Beobachtungsdaten: Kranke Menschen ziehen sich auch eher zurück.</p>
+    </div>
+
+    <h2>Es gibt eine Schwelle, und sie ist niedriger als gedacht</h2>
+
+    <p>Die Glasgower Auswertung der UK Biobank (<em>BMC Medicine</em>, 2023; mittlere Nachbeobachtung 12,6 Jahre, 33.135 Todesfälle) prüfte fünf Merkmale gleichzeitig: sich einer nahestehenden Person anvertrauen können, Einsamkeitsgefühl, Besuchsfrequenz, wöchentliche Gruppenaktivität und Alleinleben. Alle hingen unabhängig mit der Sterblichkeit zusammen. Auffällig war die Besuchsfrequenz: Wer Freunde oder Familie seltener als einmal im Monat sah, hatte ein höheres Risiko, es gab also eine Art Schwelleneffekt.</p>
+
+    <p>Besonders aufschlussreich ist die Kombination. Im Vergleich zu „täglicher Besuch, nicht allein lebend“ lag die Gesamtsterblichkeit bei „täglicher Besuch, aber allein lebend“ um 19 Prozent höher (HR 1,19), bei „nie Besuch, aber nicht allein lebend“ um 33 Prozent (HR 1,33) und bei „nie Besuch und allein lebend“ um 77 Prozent (HR 1,77). Wer in beiden Dimensionen isoliert war, hatte außerdem ein um 63 Prozent höheres Risiko, an einer Herz-Kreislauf-Erkrankung zu sterben (HR 1,63).</p>
+
+    <div class="highlight highlight-orange">
+      <strong>Wichtig bei der Einordnung</strong>
+      <p>Allein zu leben ist kein Urteil. Entscheidend war, ob zusätzlich Kontakte fehlen. Wer allein wohnt, aber regelmäßig Menschen sieht, liegt in den Daten deutlich näher an der Referenzgruppe als an der Hochrisikogruppe.</p>
+    </div>
+
+    <h2>Männer und Frauen unterscheiden sich</h2>
+
+    <p>Eine Auswertung mit 322.558 UK-Biobank-Teilnehmenden (<em>Public Health</em>, 2025) fand bei Männern ein höheres Risiko durch soziale Isolation als bei Frauen: Für die Gesamtsterblichkeit lag das Hazard Ratio bei 1,41 (Männer) gegenüber 1,25 (Frauen), für Herz-Kreislauf-Todesfälle bei 1,61 gegenüber 1,31. Gefühlte Einsamkeit war dagegen nur bei Frauen mit höherer Gesamtsterblichkeit verbunden (HR 1,12), bei Männern nicht (HR 1,01). Die Kombination aus Isolation und Einsamkeit ergab das höchste Risiko, vor allem für das Herz.</p>
+
+    <h2>Isolation schlägt manche Lebensstilfaktoren</h2>
+
+    <p>Eine <em>JAMA-Network-Open</em>-Studie (2024) mit 398.972 Personen ohne Krebs oder Herz-Kreislauf-Erkrankung zu Beginn untersuchte Menschen mit Adipositas. Wer weniger isoliert war, hatte ein geringeres Sterberisiko: Mit Isolationsindex 0 lag das Hazard Ratio bei 0,74 im Vergleich zu Index 2 oder höher. Die Autoren berichten, dass soziale Isolation für die Vorhersage der Sterblichkeit höher rangierte als Alkohol, körperliche Aktivität und gesunde Ernährung. Das heißt nicht, dass Bewegung unwichtig wäre. Es heißt, dass Kontakte in Präventionsgesprächen bisher zu selten vorkommen.</p>
+
+    <h2>Warum Kontakte das Herz beeinflussen könnten</h2>
+
+    <p>Diskutiert werden mehrere Wege: Menschen mit Netzwerk bewegen sich eher, gehen früher zum Arzt und nehmen Medikamente zuverlässiger. Hinzu kommen Stressreaktionen: Anhaltende Einsamkeit wird mit erhöhter Stressachsen-Aktivität und Entzündungsmarkern in Verbindung gebracht. Welcher Weg beim Menschen wie viel erklärt, ist offen. Die Studien zeigen den Zusammenhang, nicht den Mechanismus.</p>
+
+    <h2>Fünf Dinge, die du diese Woche tun kannst</h2>
+
+    <ul class="praxis-list">
+      <li><span class="praxis-icon">1</span><div><strong>Lege eine feste Monatsgrenze fest.</strong> Die Daten zeigen die Schwelle bei „seltener als einmal im Monat“. Trage dir zwei feste Termine pro Monat mit Freunden oder Familie in den Kalender, bevor etwas dazwischenkommt.</div></li>
+      <li><span class="praxis-icon">2</span><div><strong>Verbinde Kontakt mit Bewegung.</strong> Ein wöchentlicher Spaziergang zu zweit oder ein Lauftreff erfüllt zwei Dinge in einer Stunde: Gehen und Gesellschaft.</div></li>
+      <li><span class="praxis-icon">3</span><div><strong>Such dir eine Gruppe mit festem Termin.</strong> Chor, Sportverein, Ehrenamt oder Spielrunde: Wöchentliche Gruppenaktivität war eines der fünf untersuchten Merkmale, und feste Termine funktionieren besser als gute Vorsätze.</div></li>
+      <li><span class="praxis-icon">4</span><div><strong>Pflege eine Vertrauensperson.</strong> „Sich anvertrauen können“ war ein eigenes Merkmal. Ein Gespräch pro Woche, in dem es um mehr als Organisatorisches geht, zählt.</div></li>
+      <li><span class="praxis-icon">5</span><div><strong>Wenn du allein lebst: Besuch gezielt einplanen.</strong> Allein wohnen plus regelmäßige Kontakte war in den Daten deutlich besser als allein wohnen ohne Besuch. Lade jemanden zum Kochen ein oder geh zu Nachbarn.</div></li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Das Fazit in einem Satz</strong>
+      <p>Wer sich einmal im Monat mit niemandem trifft, liegt in den Daten bereits im Risikobereich; zwei feste Termine pro Monat sind eine der günstigsten Präventionsmaßnahmen, die es gibt.</p>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Medizinischer Hinweis:</strong> Dieser Artikel dient ausschließlich der allgemeinen Information und ersetzt keine individuelle medizinische oder psychologische Beratung. Wenn Einsamkeit, gedrückte Stimmung oder Antriebslosigkeit dich länger belasten, sprich mit deiner Hausärztin, deinem Hausarzt oder einer Beratungsstelle.
+    </div>
+
+    <div class="sources">
+      <h4>📚 Quellen &amp; weiterführende Literatur</h4>
+      <ol>
+        <li><a href="https://doi.org/10.1371/journal.pmed.1000316" target="_blank" rel="noopener">Holt-Lunstad J, Smith TB, Layton JB: Social relationships and mortality risk: a meta-analytic review. PLoS Medicine (2010), doi: 10.1371/journal.pmed.1000316</a></li>
+        <li><a href="https://doi.org/10.1177/1745691614568352" target="_blank" rel="noopener">Holt-Lunstad J et al.: Loneliness and social isolation as risk factors for mortality: a meta-analytic review. Perspectives on Psychological Science (2015), doi: 10.1177/1745691614568352</a></li>
+        <li><a href="https://doi.org/10.1186/s12916-023-03055-7" target="_blank" rel="noopener">Foster HME et al.: Social connection and mortality in UK Biobank: a prospective cohort analysis. BMC Medicine (2023), doi: 10.1186/s12916-023-03055-7</a></li>
+        <li><a href="https://doi.org/10.1016/j.puhe.2025.105831" target="_blank" rel="noopener">Vallée A: Sex differences in the impact of social isolation and loneliness on mortality. Public Health (2025), doi: 10.1016/j.puhe.2025.105831</a></li>
+        <li><a href="https://doi.org/10.1001/jamanetworkopen.2023.52824" target="_blank" rel="noopener">Zhou J et al.: Improvement of Social Isolation and Loneliness and Excess Mortality Risk in People With Obesity. JAMA Network Open (2024), doi: 10.1001/jamanetworkopen.2023.52824</a></li>
+        <li><a href="https://doi.org/10.7189/jogh.15.04241" target="_blank" rel="noopener">Zhou Y et al.: Association of loneliness and social isolation with excess risk of cardiovascular events in people with obesity. Journal of Global Health (2025), doi: 10.7189/jogh.15.04241</a></li>
+      </ol>
+    </div>
+  </article>
+
+  <aside class="sidebar">
+
+    <div class="sidebar-card">
+      <h4>⚡ Schnell-Fakten</h4>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>148 Studien, 308.849 Teilnehmende: 50 % höhere Überlebenswahrscheinlichkeit bei starken Beziehungen</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Schwelle: Besuch seltener als monatlich war mit höherem Risiko verbunden</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Männer: stärkerer Effekt durch Isolation; Frauen: auch Einsamkeitsgefühl relevant</div></div>
+      <div class="key-fact"><div class="key-fact-dot"></div><div>Beobachtungsdaten: Zusammenhänge, kein Kausalbeweis</div></div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>📊 Erhöhtes Sterberisiko</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Gesamtsterblichkeit im Vergleich (Meta-Analyse 2015):</p>
+      <div class="dose-row"><span class="dose-label">Isolation</span><span class="dose-track"><span class="dose-fill" style="width:29%"></span></span><span class="dose-val">+29 %</span></div>
+      <div class="dose-row"><span class="dose-label">Einsamkeit</span><span class="dose-track"><span class="dose-fill" style="width:26%"></span></span><span class="dose-val">+26 %</span></div>
+      <div class="dose-row"><span class="dose-label">Alleinleben</span><span class="dose-track"><span class="dose-fill" style="width:32%"></span></span><span class="dose-val">+32 %</span></div>
+      <div class="target-box">
+        <div class="target-val">2× pro Monat</div>
+        <div class="target-label">fester Termin mit Freunden oder Familie</div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <h4>🧪 Quiz starten</h4>
+      <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:0.8rem;">Teste dein Wissen über soziale Kontakte und Gesundheit in 5 Fragen.</p>
+      <a href="#quiz" style="display:block;background:var(--green-dark);color:white;text-align:center;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;text-decoration:none;">Jetzt Quiz starten →</a>
+    </div>
+
+  </aside>
+</div>
+
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <h2>🤝 Teste dein Wissen</h2>
+    <p class="quiz-subtitle">5 Fragen zu sozialen Kontakten, Einsamkeit und Sterberisiko</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress-text">
+        <span id="quiz-q-label">Frage 1 von 5</span>
+        <span id="quiz-score-live">0 Punkte</span>
+      </div>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+      </div>
+
+      <div id="quiz-content">
+        <div class="quiz-question-num" id="q-num">FRAGE 1</div>
+        <div class="quiz-question-text" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+        <div class="quiz-feedback" id="q-feedback">
+          <div class="feedback-title" id="q-feedback-title"></div>
+          <div id="q-feedback-body"></div>
+        </div>
+        <button class="quiz-next-btn" id="quiz-next">Weiter →</button>
+      </div>
+
+      <div class="quiz-result" id="quiz-result">
+        <div class="result-circle" id="result-circle"></div>
+        <div class="result-title" id="result-title"></div>
+        <div class="result-subtitle" id="result-subtitle"></div>
+        <div class="result-badges" id="result-badges"></div>
+        <div class="result-actions">
+          <button class="btn-share" onclick="shareResult()">📤 Ergebnis teilen</button>
+          <button class="btn-retry" onclick="restartQuiz()">🔄 Nochmal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 TRHI – The Real Health Insurance | <a href="https://trhi.net/datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Wie viele Studien und Teilnehmende umfasste die Meta-Analyse von Holt-Lunstad et al. (PLoS Medicine, 2010)?",
+      options: ["14 Studien, 3.000 Personen", "148 Studien, 308.849 Personen", "48 Studien, 30.000 Personen", "300 Studien, 3 Millionen Personen"],
+      correct: 1,
+      feedback: {
+        correct: "✅ Richtig!",
+        wrong: "❌ Nicht ganz.",
+        body: "148 Studien mit zusammen 308.849 Teilnehmenden gingen ein. Menschen mit stärkeren sozialen Beziehungen hatten eine um 50 % höhere Überlebenswahrscheinlichkeit (OR 1,50)."
+      }
+    },
+    {
+      q: "Welches Merkmal war in der Meta-Analyse von 2015 mit dem höchsten Sterberisiko verbunden?",
+      options: ["Soziale Isolation (+29 %)", "Einsamkeit (+26 %)", "Alleinleben (+32 %)", "Kein Unterschied zwischen den Merkmalen"],
+      correct: 2,
+      feedback: {
+        correct: "✅ Genau!",
+        wrong: "❌ Das trifft es nicht.",
+        body: "Alleinleben lag bei +32 %, soziale Isolation bei +29 % und Einsamkeit bei +26 %. Die Unterschiede sind klein; alle drei Merkmale hingen deutlich mit höherer Sterblichkeit zusammen."
+      }
+    },
+    {
+      q: "Ab welcher Besuchshäufigkeit zeigte die UK-Biobank-Auswertung (BMC Medicine, 2023) ein höheres Risiko?",
+      options: ["Seltener als täglich", "Seltener als wöchentlich", "Seltener als einmal im Monat", "Erst bei weniger als einmal im Jahr"],
+      correct: 2,
+      feedback: {
+        correct: "✅ Korrekt!",
+        wrong: "❌ Das war es nicht.",
+        body: "Besuche von Freunden oder Familie seltener als monatlich waren mit höherem Sterberisiko verbunden. Die Autorinnen und Autoren sprechen von einem möglichen Schwelleneffekt."
+      }
+    },
+    {
+      q: "Was zeigte die Auswertung von 2025 (Public Health) zu Männern und Frauen?",
+      options: [
+        "Einsamkeitsgefühl erhöhte die Sterblichkeit nur bei Männern",
+        "Isolation wirkte nur bei Frauen",
+        "Isolation war bei Männern stärker, Einsamkeit erhöhte die Gesamtsterblichkeit nur bei Frauen",
+        "Es gab keinerlei Geschlechtsunterschiede"
+      ],
+      correct: 2,
+      feedback: {
+        correct: "✅ Gut erkannt!",
+        wrong: "❌ Nicht ganz.",
+        body: "Soziale Isolation war bei beiden Geschlechtern relevant, bei Männern mit höherem Effekt (HR 1,41 vs. 1,25). Gefühlte Einsamkeit hing nur bei Frauen mit höherer Gesamtsterblichkeit zusammen (HR 1,12)."
+      }
+    },
+    {
+      q: "Was ist laut Artikel beim Thema Alleinleben die wichtigste Erkenntnis?",
+      options: [
+        "Allein zu leben ist immer der größte Risikofaktor",
+        "Entscheidend ist, ob zusätzlich Kontakte fehlen",
+        "Allein Lebende sollten Besuch vermeiden",
+        "Nur Gruppenaktivitäten zählen"
+      ],
+      correct: 1,
+      feedback: {
+        correct: "✅ Genau richtig!",
+        wrong: "❌ Das ist nicht der Punkt.",
+        body: "Allein zu leben mit regelmäßigem Besuch lag bei HR 1,19, nie Besuch und allein leben bei HR 1,77. Kontakte machen den großen Unterschied."
+      }
+    }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-num').textContent = `FRAGE ${currentQ + 1}`;
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('quiz-q-label').textContent = `Frage ${currentQ + 1} von ${questions.length}`;
+    document.getElementById('quiz-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+
+    const optEl = document.getElementById('q-options');
+    optEl.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option';
+      const l = document.createElement('span'); l.className = 'option-letter'; l.textContent = letters[i];
+      const t = document.createElement('span'); t.textContent = opt;
+      btn.appendChild(l); btn.appendChild(t);
+      btn.addEventListener('click', () => selectAnswer(i));
+      optEl.appendChild(btn);
+    });
+
+    document.getElementById('q-feedback').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('quiz-next').style.display = 'none';
+    answered = false;
+  }
+
+  function selectAnswer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[currentQ];
+    const btns = document.querySelectorAll('.quiz-option');
+    btns.forEach(b => b.disabled = true);
+
+    const isCorrect = idx === q.correct;
+    if (isCorrect) score++;
+
+    btns[idx].classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) btns[q.correct].classList.add('correct');
+
+    const fb = document.getElementById('q-feedback');
+    fb.style.display = 'block';
+    fb.className = `quiz-feedback ${isCorrect ? 'correct' : 'wrong'}`;
+    document.getElementById('q-feedback-title').textContent = isCorrect ? q.feedback.correct : q.feedback.wrong;
+    document.getElementById('q-feedback-body').textContent = q.feedback.body;
+
+    document.getElementById('quiz-score-live').textContent = `${score} Punkt${score !== 1 ? 'e' : ''}`;
+    const next = document.getElementById('quiz-next');
+    next.style.display = 'block';
+    next.textContent = currentQ < questions.length - 1 ? 'Weiter →' : 'Ergebnis ansehen 🎯';
+  }
+
+  document.getElementById('quiz-next').addEventListener('click', () => {
+    currentQ++;
+    if (currentQ < questions.length) renderQuestion(); else showResult();
+  });
+
+  function showResult() {
+    document.getElementById('quiz-content').style.display = 'none';
+    document.getElementById('quiz-bar').style.width = '100%';
+    document.getElementById('quiz-q-label').textContent = 'Quiz abgeschlossen';
+    document.getElementById('quiz-score-live').textContent = `${score}/${questions.length} Punkte`;
+
+    document.getElementById('quiz-result').style.display = 'block';
+    const circle = document.getElementById('result-circle');
+    circle.textContent = `${score}/${questions.length}`;
+
+    let title, subtitle, badges;
+    if (score === 5) {
+      title = '🏆 Verbindungs-Profi!';
+      subtitle = 'Perfekt. Du kennst die Studienlage zu sozialen Kontakten und weißt, was du daraus machen kannst.';
+      badges = ['🎯 100 % korrekt', '🤝 Verbindungs-Profi', '📊 Studienleser'];
+      circle.style.borderColor = '#52b788';
+    } else if (score >= 3) {
+      title = '💪 Solides Wissen!';
+      subtitle = 'Gute Basis. Ein paar Details aus dem Artikel fehlen dir noch zur vollen Punktzahl.';
+      badges = ['✅ Gut informiert', `📊 ${score}/5 Punkte`];
+      circle.style.borderColor = '#f4a261';
+    } else {
+      title = '📚 Noch Lernpotenzial!';
+      subtitle = 'Kein Problem: Scroll nach oben, lies den Artikel und starte das Quiz neu.';
+      badges = ['🔄 Nochmal versuchen', '📖 Artikel lesen'];
+      circle.style.borderColor = '#e76f51';
+    }
+
+    document.getElementById('result-title').textContent = title;
+    document.getElementById('result-subtitle').textContent = subtitle;
+    document.getElementById('result-badges').innerHTML = badges.map(b => `<span class="result-badge">${b}</span>`).join('');
+  }
+
+  function restartQuiz() {
+    currentQ = 0; score = 0; answered = false;
+    document.getElementById('quiz-content').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    document.getElementById('quiz-score-live').textContent = '0 Punkte';
+    renderQuestion();
+  }
+
+  function shareResult() {
+    const text = `Ich habe ${score}/5 Punkte im TRHI-Quiz zu sozialen Kontakten und Gesundheit erreicht! 🤝 Teste dein Wissen:`;
+    if (navigator.share) {
+      navigator.share({ title: 'Soziale Kontakte & Gesundheit – TRHI Quiz', text, url: window.location.href }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => { alert('Link in die Zwischenablage kopiert! 📋'); });
+    }
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>
