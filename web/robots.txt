@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trhi.net/sitemap.xml
