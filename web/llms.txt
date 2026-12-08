@@ -1,0 +1,22 @@
+# TRHI – The Real Health Insurance
+
+> Deutschsprachiger Gesundheits-Blog aus Wien: Bewegung, Ernaehrung und
+> Mind-Body, auf Basis aktueller Studien verstaendlich erklaert.
+> Leitgedanke: Move · Mind · Nourish.
+
+## Worum es geht
+Praevention als das, was jeder selbst in der Hand hat — kurze, alltagstaugliche
+Gewohnheiten statt Perfektion. Kein Diaetprogramm, kein erhobener Zeigefinger.
+
+## Inhalte
+Rund zwei Dutzend Artikel, unter anderem zu VO2max, Krafttraining, Schlaf,
+Ballaststoffen, Kaffee und Tee, Sauna, Kaeltetherapie und Nahrungsergaenzung.
+Jeder Artikel nennt seine Quellen (BMJ, BJSM, Lancet, Cochrane und andere).
+
+## Hinweis
+Die Artikel dienen der allgemeinen Information und ersetzen keinen Arztbesuch.
+
+## Seiten
+- Blog: https://trhi.net/blog/
+- Startseite: https://trhi.net/
+- Datenschutz: https://trhi.net/datenschutz
